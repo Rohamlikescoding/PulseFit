@@ -7,6 +7,7 @@ import { Exercise } from '../types/workout';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
 import { ExerciseSearchSkeleton } from './skeleton/PageSkeleton';
 import { Check, Dumbbell, Globe, Info, Key, Loader2, Search, X } from 'lucide-react';
+import { resolveGifUrl } from '../lib/exerciseAnimation';
 
 interface ExerciseSearchModalProps {
   isOpen: boolean;
@@ -190,7 +191,7 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                       >
                         {exercise.gifUrl ? (
                           <img
-                            src={exercise.gifUrl}
+                            src={resolveGifUrl(exercise.gifUrl)}
                             alt={exercise.name}
                             referrerPolicy="no-referrer"
                             className="h-full w-full object-cover group-hover:scale-105 transition-transform"

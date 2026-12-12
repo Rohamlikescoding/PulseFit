@@ -71,15 +71,10 @@ export async function prefetchExerciseDetail(id: string) {
 }
 
 /**
- * Prefetch GIF animation media ahead of user opening details
+ * Kept for API compatibility; animations are now generated client-side
  */
-export function prefetchAnimationMedia(id: string) {
-  if (typeof window === 'undefined' || !id) return;
-  const link = document.createElement('link');
-  link.rel = 'prefetch';
-  link.as = 'image';
-  link.href = `/api/exercises/animation?id=${encodeURIComponent(id)}`;
-  document.head.appendChild(link);
+export function prefetchAnimationMedia(_id: string) {
+  // No-op: animations are generated in the browser as data: URIs (nothing to fetch).
 }
 
 /**

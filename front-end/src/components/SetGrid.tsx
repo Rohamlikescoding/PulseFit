@@ -3,6 +3,7 @@
 import React from 'react';
 import { ExerciseLog } from '../types/workout';
 import { Check, Dumbbell, Info, Minus, Plus, Trash2 } from 'lucide-react';
+import { resolveGifUrl } from '../lib/exerciseAnimation';
 
 interface SetGridProps {
   exerciseIndex: number;
@@ -45,7 +46,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
           >
             {gifUrl ? (
               <img
-                src={gifUrl}
+                src={resolveGifUrl(gifUrl)}
                 alt={exerciseLog.name || 'Exercise'}
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform"

@@ -6,6 +6,7 @@ import { Exercise, PlannedExercise, Routine, Weekday, WorkoutDay } from '../type
 import { ExerciseSearchModal } from './ExerciseSearchModal';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
 import { AlertCircle, ArrowLeft, Check, Dumbbell, Info, Minus, Plus, Trash2 } from 'lucide-react';
+import { resolveGifUrl } from '../lib/exerciseAnimation';
 
 interface RoutineBuilderProps {
   initialRoutine?: Routine | null;
@@ -399,7 +400,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                           >
                             {planned.gifUrl ? (
                               <img
-                                src={planned.gifUrl}
+                                src={resolveGifUrl(planned.gifUrl)}
                                 alt={planned.name}
                                 referrerPolicy="no-referrer"
                                 className="h-full w-full object-cover group-hover:scale-105 transition-transform"

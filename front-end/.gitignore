@@ -9,3 +9,8 @@ coverage/
 .next/
 # Auth (dev)
 .data/
+out/
+*.tsbuildinfo  
+coverage/
+test-results.json
+out-extra/

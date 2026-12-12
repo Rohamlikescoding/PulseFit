@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
+import { withBase } from '../lib/basePath';
 
 interface Props {
   children: ReactNode;
@@ -75,7 +76,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <span>Try Again</span>
               </button>
               <a
-                href="/"
+                href={withBase("/")}
                 className="w-full py-2.5 px-4 text-xs font-semibold rounded-xl bg-[#202823] hover:bg-[#273229] text-[#dde4de] border border-[#273229] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Home className="w-4 h-4 text-[#d9c3a5]" />

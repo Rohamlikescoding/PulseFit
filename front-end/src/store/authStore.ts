@@ -3,9 +3,9 @@ import { authApi } from '../lib/auth/client';
 import type { ClientSession } from '../types/auth';
 
 /**
- * Client-side cache of the server session (the httpOnly cookie is the source of truth).
- * Deliberately NOT persisted: it is re-fetched from /api/auth/me on every page load,
- * so it can never drift from the real cookie and causes no hydration mismatch.
+ * Client-side cache of the session (the localStorage session is the source of truth).
+ * Deliberately NOT persisted here: it is re-read from the localStorage session on every page load,
+ * so it can never drift from the stored session and causes no hydration mismatch.
  */
 interface AuthState {
   status: 'loading' | 'ready';

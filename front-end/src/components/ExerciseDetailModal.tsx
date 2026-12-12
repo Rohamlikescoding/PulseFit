@@ -27,12 +27,17 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { resolveGifUrl } from '../lib/exerciseAnimation';
 
 interface ExerciseDetailModalProps {
   exerciseId: string | null;
   initialExercise?: Exercise | null;
   onClose: () => void;
 }
+
+// Cache-bust only real URLs; data: URIs must stay untouched.
+const withReloadKey = (url: string, key: number) =>
+  url.startsWith('data:') ? url : `${url}${url.includes('?') ? '&' : '?'}r=${key}`;
 
 export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
   exerciseId,
@@ -237,7 +242,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   {exercise.gifUrl && !imageHasError ? (
                     <img
                       key={`${exercise.gifUrl}-${imageReloadKey}`}
-                      src={`${exercise.gifUrl}${exercise.gifUrl.includes('?') ? '&' : '?'}r=${imageReloadKey}`}
+                      src={withReloadKey(resolveGifUrl(exercise.gifUrl), imageReloadKey)}
                       alt={`${exercise.name} demonstration`}
                       className={`max-h-full max-w-full object-contain mx-auto transition-opacity duration-300 ${
                         isImageLoaded ? 'opacity-100' : 'opacity-0'

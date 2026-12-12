@@ -101,7 +101,6 @@ export const SignupStepper: React.FC<{ next: string }> = ({ next }) => {
     }
     setSession(res.session);
     router.replace(next.startsWith('/coach') ? '/' : next);
-    router.refresh();
   };
 
   return (

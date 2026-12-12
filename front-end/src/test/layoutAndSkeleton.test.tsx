@@ -48,7 +48,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit Sanctuary')).toBeInTheDocument();
+      expect(screen.getByText('PulseFit')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /Overview/i })).toBeInTheDocument();
       expect(screen.getByRole('tab', { name: /Sanctuary/i })).toBeInTheDocument();
       expect(screen.getByRole('tab', { name: /Routines/i })).toBeInTheDocument();
@@ -64,8 +64,8 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit Sanctuary')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Routines & Floor/i })).toBeInTheDocument();
+      expect(screen.getByText('PulseFit')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^Routines$/i })).toBeInTheDocument();
       expect(screen.getByRole('tab', { name: /Routines/i })).toBeInTheDocument();
     });
 
@@ -79,9 +79,9 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit Sanctuary')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Zen Timer/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Zen Timer/i })).toBeInTheDocument();
+      expect(screen.getByText('PulseFit')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^Timer$/i })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /Timer/i })).toBeInTheDocument();
     });
 
     it('renders top Nav and floating bottom bar on Dashboard & Analytics page', () => {
@@ -94,8 +94,8 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit Sanctuary')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Analytics & Equilibrium/i })).toBeInTheDocument();
+      expect(screen.getByText('PulseFit')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^Analytics$/i })).toBeInTheDocument();
       expect(screen.getByRole('tab', { name: /Analytics/i })).toBeInTheDocument();
     });
   });

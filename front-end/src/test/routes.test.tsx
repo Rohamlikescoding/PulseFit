@@ -33,7 +33,7 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('heading', { name: /Sanctuary Equilibrium Gauge/i })
+          screen.getByRole('heading', { name: /Mindful Training Sanctuary/i })
         ).toBeInTheDocument();
       });
       expect(screen.getByText(/Active Routine Split/i)).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Botanical Sanctuary · Interval Engine/i)
+          screen.getByText(/Interval Engine/i)
         ).toBeInTheDocument();
       });
       expect(screen.getByRole('button', { name: /Start Flow/i })).toBeInTheDocument();
@@ -88,19 +88,19 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       // Click routines
       setMockPathname('/workouts');
       rerender(<Nav key="/workouts" />);
-      const routinesLink = screen.getByRole('link', { name: /Routines & Floor/i });
+      const routinesLink = screen.getByRole('link', { name: /^Routines$/i });
       expect(routinesLink).toHaveClass('font-bold');
 
       // Click timer
       setMockPathname('/timer');
       rerender(<Nav key="/timer" />);
-      const timerLink = screen.getByRole('link', { name: /Zen Timer/i });
+      const timerLink = screen.getByRole('link', { name: /^Timer$/i });
       expect(timerLink).toHaveClass('font-bold');
 
       // Click dashboard
       setMockPathname('/dashboard');
       rerender(<Nav key="/dashboard" />);
-      const dashboardLink = screen.getByRole('link', { name: /Analytics & Equilibrium/i });
+      const dashboardLink = screen.getByRole('link', { name: /^Analytics$/i });
       expect(dashboardLink).toHaveClass('font-bold');
     });
 
@@ -118,7 +118,7 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       setMockPathname('/timer');
       rerender(<FloatingBar key="/timer" />);
-      const timerTab = screen.getByRole('tab', { name: /Zen Timer/i });
+      const timerTab = screen.getByRole('tab', { name: /Timer/i });
       expect(timerTab).toHaveClass('font-bold');
 
       setMockPathname('/dashboard');

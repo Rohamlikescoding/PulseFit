@@ -19,10 +19,15 @@ concurrency:
   group: github-pages
   cancel-in-progress: true
 
+defaults:
+  run:
+    working-directory: front-end
+
 jobs:
   deploy:
-    name: Build and Deploy
+    name: Test, build and deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     environment:
       name: github-pages
@@ -40,12 +45,29 @@ jobs:
           cache-dependency-path: front-end/package-lock.json
 
       - name: Install dependencies
-        working-directory: front-end
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
+      # A failing test stops the deploy here.
+      - name: Tests with coverage
+        run: npm run test:ci
+
+      - name: Test & coverage summary + coverage badge
+        if: always()
+        run: node scripts/ci-report.mjs --badge out-extra
+
       - name: Build static export
-        working-directory: front-end
         run: npm run build
+        env:
+          # Served at https://<username>.github.io/PulseFit/
+          NEXT_PUBLIC_BASE_PATH: /PulseFit
+
+      - name: Add coverage badge data and .nojekyll to the site
+        run: |
+          cp out-extra/coverage-badge.json out/coverage-badge.json
+          touch out/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

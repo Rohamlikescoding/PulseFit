@@ -1,3 +1,9 @@
+[![CI](https://github.com/Rohamlikescoding/PulseFit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rohamlikescoding/PulseFit/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Rohamlikescoding/PulseFit/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Rohamlikescoding/PulseFit/actions/workflows/deploy.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2FRohamlikescoding.github.io%2FPulseFit%2Fcoverage-badge.json)](https://github.com/Rohamlikescoding/PulseFit/actions/workflows/deploy.yml)
+
+Live: https://Rohamlikescoding.github.io/PulseFit/
+
 # PulseFit Sanctuary
 
 > **Mindful Conditioning, Biophilic Athletic Training, and Personal Fitness Tracking**
@@ -54,19 +60,23 @@ Most fitness applications are either overly gamified with loud notifications or 
 ## 2. Complete Feature Walkthrough
 
 ### 🌿 Sanctuary Hub (`MainView`)
+
 The primary launchpad of the application:
+
 - **Daily Training Readiness & Streak Tracker**: Displays consecutive workout days and active weekly streak count with biophilic badge styling.
 - **Sanctuary Equilibrium Gauge**: A composite biophilic wellness score (0–100) dynamically calculated from weekly training volume, rest compliance, and session completion consistency.
-- **"Today's Training Sanctuary" Quick-Launch**: Automatically inspects the active routine split, determines today's scheduled weekday workout (e.g. *Monday Upper Power* or *Legs & Core*), and lets athletes start a live session in one click. If today is a rest day, it provides active recovery suggestions.
+- **"Today's Training Sanctuary" Quick-Launch**: Automatically inspects the active routine split, determines today's scheduled weekday workout (e.g. _Monday Upper Power_ or _Legs & Core_), and lets athletes start a live session in one click. If today is a rest day, it provides active recovery suggestions.
 - **Quick Links**: Direct shortcuts to the Zen Timer, active split manager, and volume analytics.
 
 ### 🏋️ Routines & Split Planner (`WorkoutsView`)
+
 - **Custom Split Creation**: Build multi-day weekly programs (e.g., Push / Pull / Legs, Upper / Lower, 4-Day Hypertrophy, or Full Body).
 - **Day-of-Week Mapping**: Assign workouts to specific days (Monday through Sunday) with automatic rest-day detection.
 - **Prescribed Exercises**: Add movements from the master exercise library, define target sets (e.g. 3–5 sets), prescribed rep ranges (e.g. 8–12), and optimal rest intervals.
 - **Active Routine Activation**: Maintain multiple routines in your library (e.g. Hypertrophy, Strength Peak, Deload) and switch the currently active program with a single toggle.
 
 ### ⚡ Gym Floor Session Logger (`SessionLogger` & `SetGrid`)
+
 - **Live Set-by-Set Logging**: Streamlined numerical inputs for load (kg or lb) and completed reps.
 - **Previous Performance Ghosting**: Displays the exact load and reps achieved on the same set in previous workouts for progressive overload feedback.
 - **One-Tap Checkmarks**: Marking a set as completed records the set timestamp, adds to the total volume counter, and triggers the rest timer.
@@ -74,29 +84,33 @@ The primary launchpad of the application:
 - **Celebration Feedback**: Completing all prescribed sets and saving triggers a celebratory canvas confetti burst and updates the user's weekly streak.
 
 ### ⏱️ Dual-Loop Zen Interval Timer (`TimerView`)
+
 - **Dual-Ring Visualization**:
   - **Outer Continuous Ring**: Displays total workout elapsed duration.
   - **Inner Interval Ring**: Displays the current rest or work loop countdown.
 - **Web Audio API Sound Engine**: Zero-asset procedural synthesis creates peaceful Tibetan bowl and wooden block chimes for countdowns and interval transitions.
 - **Quick Presets**:
-  - *Tabata*: 20s Work / 10s Rest (8 rounds)
-  - *HIIT Circuit*: 45s Work / 15s Rest
-  - *Strength Rest*: 90s standard or 180s heavy compound recovery
-  - *Mindful Flow*: Continuous paced breathing intervals
+  - _Tabata_: 20s Work / 10s Rest (8 rounds)
+  - _HIIT Circuit_: 45s Work / 15s Rest
+  - _Strength Rest_: 90s standard or 180s heavy compound recovery
+  - _Mindful Flow_: Continuous paced breathing intervals
 - **Custom Timer Configuration**: Adjust work time, rest time, and total target rounds with interactive wheel controls.
 
 ### 📊 Analytics & Progression Center (`DashboardView`)
+
 - **52-Week Consistency Heatmap**: GitHub-style activity grid visualizing training frequency and volume density over the past calendar year.
 - **1RM & Weight Progression Curves (`ProgressionLineChart`)**: Interactive Recharts time-series graph tracking load progression and estimated 1-rep maximums for any selected exercise.
 - **Muscle Group Volume Distribution (`VolumePieChart`)**: Donut chart breaking down weekly sets and volume across Chest, Back, Legs, Shoulders, Arms, and Core.
 - **Biometric Preferences**: Toggle between Kilograms (`kg`) and Pounds (`lb`), configure default rest intervals, and switch visual themes.
 
 ### 📖 Exercise Catalog & Detail Modal
+
 - **Comprehensive Database**: Over 100 preloaded exercises categorized by body part, target muscle, mechanics (compound vs isolation), and equipment.
 - **WorkoutAPI Integration**: Real-time search and fallback to live exercise APIs for animated GIF movement demonstrations and biomechanical coaching tips.
 - **Exercise Detail Cards**: In-depth modal breaking down primary muscles, secondary synergists, equipment requirements, form execution cues, and injury prevention advice.
 
 ### 🎨 Editorial Design System & Dual Themes
+
 - **Consistent Typography**:
   - **Serif Editorial**: `Newsreader` font with historical ligatures and small caps applied to main view titles, card headings, and modal headers.
   - **Clean Sans**: `Plus Jakarta Sans` / `Hanken Grotesk` for ergonomic UI controls and labels.
@@ -134,15 +148,15 @@ PulseFit Sanctuary is engineered with a modular, lightweight frontend architectu
 
 ### Technology Matrix
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| **Framework** | Next.js 15 (App Router) + React 19 + TypeScript | File-based routing, route handlers, and type-safe application logic |
-| **Styling** | Tailwind CSS v4 | Modern token-based CSS variables and biophilic styling |
-| **State Management** | Zustand 5 | Decoupled stores with typed selector subscriptions and persistence |
-| **Visual Charts** | Recharts 3 | Responsive SVG line charts, area charts, and volume donuts |
-| **Icons** | Lucide React | Feather-light SVG iconography |
-| **Audio** | Web Audio API | Zero-latency procedural sound generation (no external MP3/WAV assets) |
-| **Feedback** | Canvas Confetti | Celebration effects upon completing workout sessions |
+| Layer                | Technology                                      | Purpose                                                               |
+| -------------------- | ----------------------------------------------- | --------------------------------------------------------------------- |
+| **Framework**        | Next.js 15 (App Router) + React 19 + TypeScript | File-based routing, route handlers, and type-safe application logic   |
+| **Styling**          | Tailwind CSS v4                                 | Modern token-based CSS variables and biophilic styling                |
+| **State Management** | Zustand 5                                       | Decoupled stores with typed selector subscriptions and persistence    |
+| **Visual Charts**    | Recharts 3                                      | Responsive SVG line charts, area charts, and volume donuts            |
+| **Icons**            | Lucide React                                    | Feather-light SVG iconography                                         |
+| **Audio**            | Web Audio API                                   | Zero-latency procedural sound generation (no external MP3/WAV assets) |
+| **Feedback**         | Canvas Confetti                                 | Celebration effects upon completing workout sessions                  |
 
 ---
 
@@ -165,7 +179,7 @@ PulseFit Sanctuary is engineered with a modular, lightweight frontend architectu
 │   ├── timer/page.tsx               # "/timer"     -> TimerView
 │   ├── dashboard/page.tsx           # "/dashboard" -> DashboardView
 │   ├── loading.tsx, error.tsx, not-found.tsx   # Shared (and per-route) fallbacks
-│   └── api/exercises/               # Route handlers: catalog proxy + animation (WorkoutAPI)
+│   └── (no api/ — static export, all data is client-side)
 │
 └── src/
     ├── components/                  # UI components (views/, charts/, skeletons/)
@@ -181,14 +195,15 @@ PulseFit Sanctuary is engineered with a modular, lightweight frontend architectu
 ## 5. Getting Started & Development
 
 ### Prerequisites
-- **Node.js**: Version 18.0.0 or higher
+
+- **Node.js**: Version 22.0.0 or higher
 - **npm**: Version 9.0.0 or higher
 
 ### Installation & Local Run
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/pulsefit-sanctuary.git
+git clone https://github.com/Rohamlikescoding/pulsefit-sanctuary.git
 cd pulsefit-sanctuary
 
 # 2. Install dependencies
@@ -213,7 +228,7 @@ npm test
 npm run build
 
 # Serve the production build locally
-npm run start
+npm run preview   # serves the static ./out folder
 ```
 
 ### Environment Variables
@@ -224,10 +239,11 @@ Copy `.env.example` to create your local `.env.local` configuration:
 cp .env.example .env.local
 ```
 
-| Variable | Description | Default / Example |
-|---|---|---|
-| `WORKOUT_API_KEY` | *(Optional)* API key for live WorkoutAPI exercise queries and GIFs | `""` |
-| `NEXT_PUBLIC_API_BASE_URL` | *(Optional)* Base URL of your backend REST API (Django, Node, etc.) | `"http://127.0.0.1:8000/api"` |
+| Variable                                                    | Description                                                         | Default / Example             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------- |
+| `NEXT_PUBLIC_BASE_PATH`                                     | Sub-path for GitHub Pages project sites (`/<repo-name>`)            | `""` dev / `"/PulseFit"` prod |
+| `NEXT_PUBLIC_COACH_USERNAME` / `NEXT_PUBLIC_COACH_PASSWORD` | Demo coach login (public in the bundle)                             | `admin` / `admin123`          |
+| `NEXT_PUBLIC_API_BASE_URL`                                  | _(Optional)_ Base URL of your backend REST API (Django, Node, etc.) | `"http://127.0.0.1:8000/api"` |
 
 ---
 
@@ -260,118 +276,128 @@ PulseFit Sanctuary manages all workout routines, set logs, and user preferences 
 ### Exhaustive Database Fields Specification
 
 #### 1. `users` Table
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique user identifier (e.g., `a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11`) |
-| `email` | `VARCHAR(255)` | Unique, Not Null | User login email (e.g., `athlete@sanctuary.app`) |
-| `password_hash` | `VARCHAR(255)` | Not Null | Hashed password string (e.g., Argon2 or bcrypt) |
-| `display_name` | `VARCHAR(100)` | Nullable | User's preferred name (e.g., `Alex Morgan`) |
-| `avatar_url` | `TEXT` | Nullable | Profile image URL |
-| `created_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Timestamp when user registered |
-| `updated_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Timestamp of last profile update |
+
+| Field Name      | Type                       | Constraints           | Description & Example                                                 |
+| --------------- | -------------------------- | --------------------- | --------------------------------------------------------------------- |
+| `id`            | `UUID` / `BIGINT`          | Primary Key, Auto-gen | Unique user identifier (e.g., `a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11`) |
+| `email`         | `VARCHAR(255)`             | Unique, Not Null      | User login email (e.g., `athlete@sanctuary.app`)                      |
+| `password_hash` | `VARCHAR(255)`             | Not Null              | Hashed password string (e.g., Argon2 or bcrypt)                       |
+| `display_name`  | `VARCHAR(100)`             | Nullable              | User's preferred name (e.g., `Alex Morgan`)                           |
+| `avatar_url`    | `TEXT`                     | Nullable              | Profile image URL                                                     |
+| `created_at`    | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`       | Timestamp when user registered                                        |
+| `updated_at`    | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`       | Timestamp of last profile update                                      |
 
 #### 2. `user_settings` Table
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `user_id` | `UUID` / `BIGINT` | Primary Key, FK -> `users(id)` ON DELETE CASCADE | Associated user |
-| `weight_unit` | `VARCHAR(10)` | Not Null, Default `'kg'`, CHECK `IN ('kg', 'lb')` | Selected unit for gym floor weight tracking (`kg` or `lb`) |
-| `default_loop_duration` | `INTEGER` | Not Null, Default `90` | Default rest / interval loop duration in seconds |
-| `theme` | `VARCHAR(20)` | Not Null, Default `'dark'`, CHECK `IN ('dark', 'light', 'system')` | Visual theme preference |
-| `updated_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Timestamp of last setting change |
+
+| Field Name              | Type                       | Constraints                                                        | Description & Example                                      |
+| ----------------------- | -------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `user_id`               | `UUID` / `BIGINT`          | Primary Key, FK -> `users(id)` ON DELETE CASCADE                   | Associated user                                            |
+| `weight_unit`           | `VARCHAR(10)`              | Not Null, Default `'kg'`, CHECK `IN ('kg', 'lb')`                  | Selected unit for gym floor weight tracking (`kg` or `lb`) |
+| `default_loop_duration` | `INTEGER`                  | Not Null, Default `90`                                             | Default rest / interval loop duration in seconds           |
+| `theme`                 | `VARCHAR(20)`              | Not Null, Default `'dark'`, CHECK `IN ('dark', 'light', 'system')` | Visual theme preference                                    |
+| `updated_at`            | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`                                                    | Timestamp of last setting change                           |
 
 #### 3. `exercises` Table (Master Exercise Catalog & WorkoutAPI Cache)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `VARCHAR(64)` | Primary Key | Canonical exercise slug or WorkoutAPI ID (e.g., `ex_barbell_bench_press`) |
-| `name` | `VARCHAR(255)` | Not Null, Indexed | Display name of the exercise (e.g., `Barbell Bench Press`) |
-| `body_part` | `VARCHAR(100)` | Not Null, Indexed | Primary anatomical category (e.g., `chest`, `back`, `legs`, `shoulders`, `arms`, `waist`, `cardio`) |
-| `target` | `VARCHAR(100)` | Nullable, Indexed | Specific target muscle (e.g., `pectorals`, `lats`, `quadriceps`) |
-| `equipment` | `VARCHAR(100)` | Nullable | Equipment required (e.g., `barbell`, `dumbbell`, `cable`, `body weight`) |
-| `gif_url` | `TEXT` | Nullable | Direct URL to animated demonstration GIF |
-| `difficulty` | `VARCHAR(50)` | Nullable | Skill tier: `beginner`, `intermediate`, or `advanced` |
-| `mechanics` | `VARCHAR(50)` | Nullable | Kinetic classification: `compound` or `isolation` |
-| `force` | `VARCHAR(50)` | Nullable | Direction of force: `push`, `pull`, or `static` |
-| `secondary_muscles` | `JSONB` / Array | Default `[]` | Secondary synergist muscles (e.g., `["triceps", "anterior deltoids"]`) |
-| `instructions` | `JSONB` / Array | Default `[]` | Step-by-step form execution instructions (array of text strings) |
-| `tips` | `JSONB` / Array | Default `[]` | Biomechanical cues and injury prevention guidelines |
-| `created_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Catalog creation date |
+
+| Field Name          | Type                       | Constraints       | Description & Example                                                                               |
+| ------------------- | -------------------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `id`                | `VARCHAR(64)`              | Primary Key       | Canonical exercise slug or WorkoutAPI ID (e.g., `ex_barbell_bench_press`)                           |
+| `name`              | `VARCHAR(255)`             | Not Null, Indexed | Display name of the exercise (e.g., `Barbell Bench Press`)                                          |
+| `body_part`         | `VARCHAR(100)`             | Not Null, Indexed | Primary anatomical category (e.g., `chest`, `back`, `legs`, `shoulders`, `arms`, `waist`, `cardio`) |
+| `target`            | `VARCHAR(100)`             | Nullable, Indexed | Specific target muscle (e.g., `pectorals`, `lats`, `quadriceps`)                                    |
+| `equipment`         | `VARCHAR(100)`             | Nullable          | Equipment required (e.g., `barbell`, `dumbbell`, `cable`, `body weight`)                            |
+| `gif_url`           | `TEXT`                     | Nullable          | Direct URL to animated demonstration GIF                                                            |
+| `difficulty`        | `VARCHAR(50)`              | Nullable          | Skill tier: `beginner`, `intermediate`, or `advanced`                                               |
+| `mechanics`         | `VARCHAR(50)`              | Nullable          | Kinetic classification: `compound` or `isolation`                                                   |
+| `force`             | `VARCHAR(50)`              | Nullable          | Direction of force: `push`, `pull`, or `static`                                                     |
+| `secondary_muscles` | `JSONB` / Array            | Default `[]`      | Secondary synergist muscles (e.g., `["triceps", "anterior deltoids"]`)                              |
+| `instructions`      | `JSONB` / Array            | Default `[]`      | Step-by-step form execution instructions (array of text strings)                                    |
+| `tips`              | `JSONB` / Array            | Default `[]`      | Biomechanical cues and injury prevention guidelines                                                 |
+| `created_at`        | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`   | Catalog creation date                                                                               |
 
 #### 4. `routines` Table (Weekly Workout Programs)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique routine ID |
-| `user_id` | `UUID` / `BIGINT` | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | Routine owner |
-| `name` | `VARCHAR(255)` | Not Null | Routine title (e.g., `Push / Pull / Legs Hypertrophy`) |
-| `days_per_week` | `SMALLINT` | Not Null, CHECK `BETWEEN 1 AND 7` | Target training frequency per week (`1` through `7`) |
-| `is_active` | `BOOLEAN` | Default `false` | Flag indicating if this routine is the currently active program on the dashboard |
-| `created_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Creation timestamp |
-| `updated_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Last modified timestamp |
+
+| Field Name      | Type                       | Constraints                                            | Description & Example                                                            |
+| --------------- | -------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `id`            | `UUID` / `BIGINT`          | Primary Key, Auto-gen                                  | Unique routine ID                                                                |
+| `user_id`       | `UUID` / `BIGINT`          | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | Routine owner                                                                    |
+| `name`          | `VARCHAR(255)`             | Not Null                                               | Routine title (e.g., `Push / Pull / Legs Hypertrophy`)                           |
+| `days_per_week` | `SMALLINT`                 | Not Null, CHECK `BETWEEN 1 AND 7`                      | Target training frequency per week (`1` through `7`)                             |
+| `is_active`     | `BOOLEAN`                  | Default `false`                                        | Flag indicating if this routine is the currently active program on the dashboard |
+| `created_at`    | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`                                        | Creation timestamp                                                               |
+| `updated_at`    | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`                                        | Last modified timestamp                                                          |
 
 #### 5. `workout_days` Table (Scheduled Days within a Routine)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique workout day ID |
-| `routine_id` | `UUID` / `BIGINT` | Not Null, FK -> `routines(id)` ON DELETE CASCADE, Indexed | Parent routine |
-| `weekday` | `SMALLINT` | Not Null, CHECK `BETWEEN 0 AND 6` | Day of week (`0`=Sunday, `1`=Monday, ..., `6`=Saturday) |
-| `name` | `VARCHAR(255)` | Not Null | Day label (e.g., `Monday Upper Power`, `Legs & Core`) |
-| `sort_order` | `INTEGER` | Default `0` | Order of appearance |
+
+| Field Name   | Type              | Constraints                                               | Description & Example                                   |
+| ------------ | ----------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| `id`         | `UUID` / `BIGINT` | Primary Key, Auto-gen                                     | Unique workout day ID                                   |
+| `routine_id` | `UUID` / `BIGINT` | Not Null, FK -> `routines(id)` ON DELETE CASCADE, Indexed | Parent routine                                          |
+| `weekday`    | `SMALLINT`        | Not Null, CHECK `BETWEEN 0 AND 6`                         | Day of week (`0`=Sunday, `1`=Monday, ..., `6`=Saturday) |
+| `name`       | `VARCHAR(255)`    | Not Null                                                  | Day label (e.g., `Monday Upper Power`, `Legs & Core`)   |
+| `sort_order` | `INTEGER`         | Default `0`                                               | Order of appearance                                     |
 
 #### 6. `planned_exercises` Table (Prescribed Exercises per Workout Day)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique planned exercise ID |
-| `workout_day_id` | `UUID` / `BIGINT` | Not Null, FK -> `workout_days(id)` ON DELETE CASCADE, Indexed | Parent workout day |
-| `exercise_id` | `VARCHAR(64)` | Nullable, FK -> `exercises(id)` ON DELETE SET NULL | Link to master exercise catalog |
-| `exercise_name` | `VARCHAR(255)` | Not Null | Name snapshot (e.g., `Barbell Incline Bench Press`) |
-| `gif_url` | `TEXT` | Nullable | Thumbnail / GIF media URL |
-| `target_sets` | `INTEGER` | Not Null, Default `3`, CHECK `BETWEEN 1 AND 10` | Planned target sets for this session (e.g., `3` or `4`) |
-| `sort_order` | `INTEGER` | Default `0` | Exercise execution sequence |
+
+| Field Name       | Type              | Constraints                                                   | Description & Example                                   |
+| ---------------- | ----------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
+| `id`             | `UUID` / `BIGINT` | Primary Key, Auto-gen                                         | Unique planned exercise ID                              |
+| `workout_day_id` | `UUID` / `BIGINT` | Not Null, FK -> `workout_days(id)` ON DELETE CASCADE, Indexed | Parent workout day                                      |
+| `exercise_id`    | `VARCHAR(64)`     | Nullable, FK -> `exercises(id)` ON DELETE SET NULL            | Link to master exercise catalog                         |
+| `exercise_name`  | `VARCHAR(255)`    | Not Null                                                      | Name snapshot (e.g., `Barbell Incline Bench Press`)     |
+| `gif_url`        | `TEXT`            | Nullable                                                      | Thumbnail / GIF media URL                               |
+| `target_sets`    | `INTEGER`         | Not Null, Default `3`, CHECK `BETWEEN 1 AND 10`               | Planned target sets for this session (e.g., `3` or `4`) |
+| `sort_order`     | `INTEGER`         | Default `0`                                                   | Exercise execution sequence                             |
 
 #### 7. `session_logs` Table (Completed Gym Floor Sessions)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique completed session ID |
-| `user_id` | `UUID` / `BIGINT` | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | Athlete who performed the workout |
-| `routine_id` | `UUID` / `BIGINT` | Nullable, FK -> `routines(id)` ON DELETE SET NULL | Routine this session was logged against |
-| `date` | `DATE` | Not Null, Indexed | Calendar date (`YYYY-MM-DD`, e.g., `2026-10-01`) for heatmaps & streaks |
-| `routine_name` | `VARCHAR(255)` | Nullable | Snapshot of routine name at time of workout |
-| `workout_day_name` | `VARCHAR(255)` | Nullable | Snapshot of scheduled day name (e.g., `Monday Upper Power`) |
-| `started_at` | `TIMESTAMP WITH TIME ZONE` | Nullable | Timestamp when first set started |
-| `completed_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`, Nullable | Exact completion timestamp |
-| `duration_seconds` | `INTEGER` | Default `0` | Total duration elapsed in seconds |
-| `notes` | `TEXT` | Nullable | Personal workout feedback or reflections |
+
+| Field Name         | Type                       | Constraints                                            | Description & Example                                                   |
+| ------------------ | -------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `id`               | `UUID` / `BIGINT`          | Primary Key, Auto-gen                                  | Unique completed session ID                                             |
+| `user_id`          | `UUID` / `BIGINT`          | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | Athlete who performed the workout                                       |
+| `routine_id`       | `UUID` / `BIGINT`          | Nullable, FK -> `routines(id)` ON DELETE SET NULL      | Routine this session was logged against                                 |
+| `date`             | `DATE`                     | Not Null, Indexed                                      | Calendar date (`YYYY-MM-DD`, e.g., `2026-10-01`) for heatmaps & streaks |
+| `routine_name`     | `VARCHAR(255)`             | Nullable                                               | Snapshot of routine name at time of workout                             |
+| `workout_day_name` | `VARCHAR(255)`             | Nullable                                               | Snapshot of scheduled day name (e.g., `Monday Upper Power`)             |
+| `started_at`       | `TIMESTAMP WITH TIME ZONE` | Nullable                                               | Timestamp when first set started                                        |
+| `completed_at`     | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`, Nullable                              | Exact completion timestamp                                              |
+| `duration_seconds` | `INTEGER`                  | Default `0`                                            | Total duration elapsed in seconds                                       |
+| `notes`            | `TEXT`                     | Nullable                                               | Personal workout feedback or reflections                                |
 
 #### 8. `exercise_logs` Table (Exercises Performed in a Session)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique exercise log ID |
-| `session_id` | `UUID` / `BIGINT` | Not Null, FK -> `session_logs(id)` ON DELETE CASCADE, Indexed | Parent session |
-| `exercise_id` | `VARCHAR(64)` | Nullable | Canonical exercise identifier |
-| `name` | `VARCHAR(255)` | Not Null | Display name (e.g., `Romanian Deadlift`) |
-| `body_part` | `VARCHAR(100)` | Nullable | Body part category used for volume distribution analytics (e.g., `legs`, `chest`) |
-| `sort_order` | `INTEGER` | Default `0` | Sequence in workout session |
+
+| Field Name    | Type              | Constraints                                                   | Description & Example                                                             |
+| ------------- | ----------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `id`          | `UUID` / `BIGINT` | Primary Key, Auto-gen                                         | Unique exercise log ID                                                            |
+| `session_id`  | `UUID` / `BIGINT` | Not Null, FK -> `session_logs(id)` ON DELETE CASCADE, Indexed | Parent session                                                                    |
+| `exercise_id` | `VARCHAR(64)`     | Nullable                                                      | Canonical exercise identifier                                                     |
+| `name`        | `VARCHAR(255)`    | Not Null                                                      | Display name (e.g., `Romanian Deadlift`)                                          |
+| `body_part`   | `VARCHAR(100)`    | Nullable                                                      | Body part category used for volume distribution analytics (e.g., `legs`, `chest`) |
+| `sort_order`  | `INTEGER`         | Default `0`                                                   | Sequence in workout session                                                       |
 
 #### 9. `set_logs` Table (Individual Sets with Load, Reps, and Status)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique set record ID |
-| `exercise_log_id` | `UUID` / `BIGINT` | Not Null, FK -> `exercise_logs(id)` ON DELETE CASCADE, Indexed | Parent exercise log |
-| `set_order` | `INTEGER` | Default `0` | Set number in sequence (`1`, `2`, `3`, etc.) |
-| `reps` | `INTEGER` | Not Null, Default `0`, CHECK `>= 0` | Repetitions completed (e.g., `10`) |
-| `weight` | `NUMERIC(7, 2)` | Not Null, Default `0.00`, CHECK `>= 0` | Load lifted in configured weight unit (e.g., `82.50`) |
-| `completed` | `BOOLEAN` | Default `true` | Checkpoint status (checked tick mark on gym floor) |
-| `rpe` | `NUMERIC(3, 1)` | Nullable, CHECK `BETWEEN 1.0 AND 10.0` | Rate of Perceived Exertion (optional) |
-| `created_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Timestamp when set was logged |
+
+| Field Name        | Type                       | Constraints                                                    | Description & Example                                 |
+| ----------------- | -------------------------- | -------------------------------------------------------------- | ----------------------------------------------------- |
+| `id`              | `UUID` / `BIGINT`          | Primary Key, Auto-gen                                          | Unique set record ID                                  |
+| `exercise_log_id` | `UUID` / `BIGINT`          | Not Null, FK -> `exercise_logs(id)` ON DELETE CASCADE, Indexed | Parent exercise log                                   |
+| `set_order`       | `INTEGER`                  | Default `0`                                                    | Set number in sequence (`1`, `2`, `3`, etc.)          |
+| `reps`            | `INTEGER`                  | Not Null, Default `0`, CHECK `>= 0`                            | Repetitions completed (e.g., `10`)                    |
+| `weight`          | `NUMERIC(7, 2)`            | Not Null, Default `0.00`, CHECK `>= 0`                         | Load lifted in configured weight unit (e.g., `82.50`) |
+| `completed`       | `BOOLEAN`                  | Default `true`                                                 | Checkpoint status (checked tick mark on gym floor)    |
+| `rpe`             | `NUMERIC(3, 1)`            | Nullable, CHECK `BETWEEN 1.0 AND 10.0`                         | Rate of Perceived Exertion (optional)                 |
+| `created_at`      | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`                                                | Timestamp when set was logged                         |
 
 #### 10. `zen_timer_sessions` Table (Dual-Loop Timer Logs)
-| Field Name | Type | Constraints | Description & Example |
-|---|---|---|---|
-| `id` | `UUID` / `BIGINT` | Primary Key, Auto-gen | Unique timer session ID |
-| `user_id` | `UUID` / `BIGINT` | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | User |
-| `total_duration_ms` | `BIGINT` | Not Null | Total elapsed duration of outer continuous ring in milliseconds |
-| `total_loops` | `INTEGER` | Default `0` | Number of interval loops completed |
-| `loop_history` | `JSONB` / Array | Default `[]` | Recorded lap array (e.g., `[{"loop": 1, "durationMs": 90000}]`) |
-| `recorded_at` | `TIMESTAMP WITH TIME ZONE` | Default `NOW()` | Session timestamp |
+
+| Field Name          | Type                       | Constraints                                            | Description & Example                                           |
+| ------------------- | -------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- |
+| `id`                | `UUID` / `BIGINT`          | Primary Key, Auto-gen                                  | Unique timer session ID                                         |
+| `user_id`           | `UUID` / `BIGINT`          | Not Null, FK -> `users(id)` ON DELETE CASCADE, Indexed | User                                                            |
+| `total_duration_ms` | `BIGINT`                   | Not Null                                               | Total elapsed duration of outer continuous ring in milliseconds |
+| `total_loops`       | `INTEGER`                  | Default `0`                                            | Number of interval loops completed                              |
+| `loop_history`      | `JSONB` / Array            | Default `[]`                                           | Recorded lap array (e.g., `[{"loop": 1, "durationMs": 90000}]`) |
+| `recorded_at`       | `TIMESTAMP WITH TIME ZONE` | Default `NOW()`                                        | Session timestamp                                               |
 
 ---
 
@@ -504,10 +530,12 @@ CREATE INDEX idx_zen_timer_user ON zen_timer_sessions(user_id);
 PulseFit Sanctuary is fully decoupled: it operates seamlessly in standalone browser mode with `localStorage`, and can effortlessly sync with an external REST backend.
 
 ### Django + PostgreSQL Guide
+
 For complete implementation with Python Django, Django REST Framework (DRF), and PostgreSQL:
 👉 [**Read the Django + PostgreSQL Backend Guide (`DJANGO_BACKEND_GUIDE.md`)**](./DJANGO_BACKEND_GUIDE.md)
 
 The guide includes:
+
 - Production `settings.py` (CORS, JWT authentication, PostgreSQL pooling)
 - Complete `workouts/models.py` matching the schema above
 - DRF nested serializers in `workouts/serializers.py`
@@ -518,18 +546,18 @@ The guide includes:
 
 ### REST API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/auth/register/` | Register new user account |
-| `POST` | `/api/auth/token/` | Obtain JWT access and refresh tokens |
-| `GET` / `PUT` | `/api/settings/` | Retrieve or update user preferences (unit, theme, rest) |
-| `GET` / `POST` | `/api/routines/` | List user routines or create a new routine split |
-| `PUT` | `/api/routines/{id}/activate/` | Set the active routine split for the athlete |
-| `GET` / `POST` | `/api/sessions/` | List workout history or submit a completed gym session |
-| `GET` | `/api/sessions/recent/` | Fetch recent sessions to populate ghost weights on set grids |
-| `GET` | `/api/analytics/streak/` | Calculate training streaks and 52-week activity heatmap |
-| `GET` | `/api/analytics/progression/?exerciseId={id}` | Retrieve historical 1RM and volume curves for an exercise |
-| `GET` | `/api/exercises/` | Search master exercise catalog with muscle & equipment filters |
+| Method         | Endpoint                                      | Description                                                    |
+| -------------- | --------------------------------------------- | -------------------------------------------------------------- |
+| `POST`         | `/api/auth/register/`                         | Register new user account                                      |
+| `POST`         | `/api/auth/token/`                            | Obtain JWT access and refresh tokens                           |
+| `GET` / `PUT`  | `/api/settings/`                              | Retrieve or update user preferences (unit, theme, rest)        |
+| `GET` / `POST` | `/api/routines/`                              | List user routines or create a new routine split               |
+| `PUT`          | `/api/routines/{id}/activate/`                | Set the active routine split for the athlete                   |
+| `GET` / `POST` | `/api/sessions/`                              | List workout history or submit a completed gym session         |
+| `GET`          | `/api/sessions/recent/`                       | Fetch recent sessions to populate ghost weights on set grids   |
+| `GET`          | `/api/analytics/streak/`                      | Calculate training streaks and 52-week activity heatmap        |
+| `GET`          | `/api/analytics/progression/?exerciseId={id}` | Retrieve historical 1RM and volume curves for an exercise      |
+| `GET`          | `/api/exercises/`                             | Search master exercise catalog with muscle & equipment filters |
 
 ---
 
@@ -539,17 +567,24 @@ To connect a remote backend, add a typed HTTP client such as `src/lib/api.ts` (n
 
 ```typescript
 // src/lib/api.ts
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || '/api';
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api";
 
-export async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = localStorage.getItem('access_token');
+export async function apiRequest<T>(
+  endpoint: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const token = localStorage.getItem("access_token");
   const headers = new Headers(options.headers || {});
-  headers.set('Content-Type', 'application/json');
+  headers.set("Content-Type", "application/json");
   if (token) {
-    headers.set('Authorization', `Bearer ${token}`);
+    headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${BASE_URL}${endpoint}`, { credentials: 'include', ...options, headers });
+  const response = await fetch(`${BASE_URL}${endpoint}`, {
+    credentials: "include",
+    ...options,
+    headers,
+  });
   if (!response.ok) {
     throw new Error(`API Error ${response.status}: ${await response.text()}`);
   }
@@ -558,7 +593,9 @@ export async function apiRequest<T>(endpoint: string, options: RequestInit = {})
 ```
 
 #### Syncing Zustand Store with Remote Backend
+
 To connect the local store to your backend:
+
 1. Set `NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:8000/api"` in `.env.local`.
 2. In `src/store/workoutStore.ts`, trigger `apiRequest('/sessions/', { method: 'POST', body: JSON.stringify(session) })` inside `saveSessionLog()`.
 3. Keep optimistic updates so that even if the network drops on the gym floor, the user experiences instantaneous UI feedback.
@@ -568,12 +605,17 @@ To connect the local store to your backend:
 ### Offline-First Gym Reliability
 
 Gym basements often suffer from poor cellular connectivity. PulseFit Sanctuary addresses this with:
+
 - **Zero-Latency Local Persistence**: All active routines, ongoing session sets, and preferences write immediately to `localStorage`.
 - **Outbox Queue Pattern**: When offline, completed sessions are stored in an indexed outbox array and automatically flushed to the server once `window.addEventListener('online')` fires.
 - **Audio Without Network**: Web Audio API bells and countdown chimes are generated procedurally on the device CPU, requiring zero network bandwidth.
 
 ---
 
-## 9. License
+## Deploying to GitHub Pages
 
-This project is licensed under the MIT License. Feel free to customize, extend, and build your ideal training sanctuary.
+The app is a fully static, client-rendered export (`output: 'export'`). There are no API routes, middleware or server components; accounts and sessions are demo-only and stored in `localStorage`.
+
+1. Push to `main`. In the repo go to **Settings → Pages → Source: GitHub Actions**.
+2. `.github/workflows/deploy.yml` (at the repo root) typechecks, runs the tests, builds `front-end/` with `NEXT_PUBLIC_BASE_PATH=/PulseFit` and publishes `./out`. A failing test or type error stops the deploy. `ci.yml` runs the same checks on pull requests and other pushes.
+3. Local check: `NEXT_PUBLIC_BASE_PATH=/PulseFit npm run build && npm run preview`.

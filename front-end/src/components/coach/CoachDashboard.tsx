@@ -19,7 +19,6 @@ export const CoachDashboard: React.FC<{ coachName: string }> = ({ coachName }) =
   const handleLogout = async () => {
     await logout();
     router.replace('/login?role=coach');
-    router.refresh();
   };
 
   const attention = COACH_CLIENTS.filter((c) => c.status === 'needs-attention').length;

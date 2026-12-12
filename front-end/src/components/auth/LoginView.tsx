@@ -51,7 +51,6 @@ export const LoginView: React.FC<{ initialRole: Role; next: string }> = ({
           ? "/"
           : next;
     router.replace(dest);
-    router.refresh();
   };
 
   const isCoach = role === "coach";
