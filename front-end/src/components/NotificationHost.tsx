@@ -68,7 +68,10 @@ export const NotificationHost: React.FC<NotificationHostProps> = ({ onNavigateTa
   };
 
   return (
-    <aside aria-label="اعلان‌های تمرین" className="fixed top-20 end-4 start-4 sm:end-auto sm:start-6 sm:w-96 z-50 pointer-events-auto">
+    <aside
+      aria-label="اعلان‌های تمرین"
+      className="fixed bottom-24 end-4 start-4 z-50 pointer-events-auto sm:static sm:mx-auto sm:mb-0 sm:w-full sm:max-w-3xl sm:px-8 sm:pt-4"
+    >
       <Notification
         title="امروز روز تمرینه!"
         message={`«${todaysWorkout.name}» در برنامهٔ فعالتون (${activeRoutine.name}) برای امروز تعیین شده. تمرین امروز را باز کنم؟`}

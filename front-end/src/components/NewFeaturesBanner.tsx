@@ -49,7 +49,7 @@ export const NewFeaturesBanner: React.FC = () => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={dismiss}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-[color:var(--color-bg-app)]/85" onClick={dismiss}>
       <div
         role="dialog"
         aria-modal="true"
@@ -62,10 +62,10 @@ export const NewFeaturesBanner: React.FC = () => {
         </button>
 
         <div className="space-y-1 pe-8">
-          <span className="text-xs font-mono text-[#9dd3a4] flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-accent-brand">
             <Sparkles className="h-3.5 w-3.5" /> تازه‌ها
           </span>
-          <h2 id="new-features-title" className="text-xl font-extrabold font-serif-editorial">
+          <h2 id="new-features-title" className="mt-1 text-xl font-extrabold">
             مربی و حساب کاربری اضافه شد
           </h2>
         </div>
@@ -73,7 +73,7 @@ export const NewFeaturesBanner: React.FC = () => {
         <ul className="space-y-3">
           {FEATURES.map(({ icon: Icon, title, desc }) => (
             <li key={title} className="flex gap-3">
-              <span className="h-9 w-9 shrink-0 rounded-xl bg-[#74a87c]/15 border border-[#74a87c]/25 text-[#9dd3a4] flex items-center justify-center">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent-token bg-accent-subtle text-accent-brand">
                 <Icon className="h-4 w-4" />
               </span>
               <span>

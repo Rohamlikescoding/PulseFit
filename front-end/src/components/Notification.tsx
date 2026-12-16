@@ -24,7 +24,7 @@ export const Notification: React.FC<NotificationProps> = ({
     <div
       role="alert"
       aria-live="assertive"
-      className="w-full max-w-md card-token border-accent-token p-4 shadow-2xl backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-top-4"
+      className="w-full max-w-md card-token border-accent-token p-4 transition-opacity duration-200"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -32,7 +32,7 @@ export const Notification: React.FC<NotificationProps> = ({
             <Bell className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-token-primary ">{title}</h3>
+            <h3 className="text-sm font-semibold text-token-primary">{title}</h3>
             <p className="text-xs text-token-secondary leading-relaxed">{message}</p>
           </div>
         </div>
@@ -42,7 +42,7 @@ export const Notification: React.FC<NotificationProps> = ({
             type="button"
             onClick={onClose}
             aria-label="بستن اعلان"
-            className="text-token-muted hover:text-token-primary p-1 rounded-lg transition-colors"
+            className="relative -m-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-token-muted transition-colors hover:text-token-primary cursor-pointer after:absolute after:-inset-1 after:content-['']"
           >
             <X className="h-4 w-4" />
           </button>
@@ -53,7 +53,7 @@ export const Notification: React.FC<NotificationProps> = ({
         <div className="mt-4 flex items-center justify-start gap-2">
           {actions.map((action, idx) => {
             let style =
-              'px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all active:scale-95';
+              'relative inline-flex min-h-[36px] items-center px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer after:absolute after:-inset-1 after:content-[\'\']';
             if (action.variant === 'primary' || !action.variant) {
               style += ' btn-primary-token';
             } else if (action.variant === 'secondary') {

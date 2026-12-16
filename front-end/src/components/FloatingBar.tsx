@@ -20,14 +20,7 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
 }) => {
   const pathname = usePathname();
   const isRunning = useTimerStore((s) => s.isRunning);
-  const { activeSession, settings } = useWorkoutStore();
-
-  const isLight =
-    settings.theme === "light" ||
-    (settings.theme === "system" &&
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches);
+  const { activeSession } = useWorkoutStore();
 
   const tabs: {
     id: TabSection;
@@ -46,7 +39,7 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
     <nav
       role="navigation"
       aria-label="ناوبری پایین"
-      className="fixed bottom-4 inset-x-0 mx-auto z-40 w-[calc(100%-2rem)] max-w-md px-2 py-1.5 bg-surface/95 border border-token shadow-2xl backdrop-blur-2xl rounded-2xl transition-all md:hidden"
+      className="fixed bottom-4 inset-x-0 mx-auto z-40 w-[calc(100%-2rem)] max-w-md px-2 py-1.5 bg-surface border border-token rounded-2xl transition-colors md:hidden"
     >
       <div className="grid grid-cols-4 gap-1 items-center" role="tablist">
         {tabs.map((tab) => {
@@ -78,34 +71,21 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
                 if (tab.to === "/workouts")
                   prefetchExercisesData().catch(() => {});
               }}
-              className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all duration-150 min-h-[44px] cursor-pointer ${
+              className={`relative flex min-h-[44px] flex-col items-center justify-center rounded-lg px-1 py-2 transition-colors duration-150 cursor-pointer ${
                 isActive
-                  ? isLight
-                    ? "bg-[#ece8df] text-[#1d1b18] font-bold shadow-sm"
-                    : "bg-[#74a87c]/18 text-[#9dd3a4] font-bold shadow-sm"
+                  ? "bg-accent-subtle text-accent-brand font-bold"
                   : "text-token-muted hover:text-token-primary hover:bg-surface-tertiary/40"
               }`}
             >
               <div className="relative">
-                <Icon
-                  className={`h-5 w-5 transition-transform ${
-                    isActive
-                      ? isLight
-                        ? "scale-110 text-[#1d1b18]"
-                        : "scale-110 text-[#9dd3a4]"
-                      : ""
-                  }`}
-                />
+                <Icon className="h-5 w-5" />
                 {showDot && (
                   <span
+                    aria-hidden="true"
                     className={`absolute -top-1 -end-1 h-2 w-2 rounded-full ring-2 ring-surface ${
                       tab.id === "timer"
-                        ? isLight
-                          ? "bg-[#466645] animate-pulse"
-                          : "bg-[#9dd3a4] animate-pulse"
-                        : isLight
-                          ? "bg-[#c56d36]"
-                          : "bg-[#d9c3a5]"
+                        ? "bg-accent-brand"
+                        : "bg-accent-bamboo"
                     }`}
                   />
                 )}

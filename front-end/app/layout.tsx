@@ -1,8 +1,18 @@
 import type { Metadata } from 'next';
+import { Vazirmatn } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import { AppShell } from '../src/components/AppShell';
 import { ScrollToTop } from '../src/components/ScrollToTop';
+
+// Self-hosted at build time: no render-blocking request to fonts.googleapis.com,
+// no font swap shift. The variable feeds --font-sans in globals.css.
+const vazirmatn = Vazirmatn({
+  subsets: ['arabic', 'latin'],
+  display: 'swap',
+  variable: '--font-vazirmatn',
+  fallback: ['Vazir', 'Tahoma', 'Segoe UI', 'sans-serif'],
+});
 
 export const metadata: Metadata = {
   title: 'پالس‌فیت | تمرین هوشمند، حرکت آگاهانه',
@@ -16,16 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fa" dir="rtl" className="dark" data-theme="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-screen bg-app text-token-primary selection:bg-[#74a87c]/30 selection:text-[#9dd3a4] transition-colors duration-200">
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`dark ${vazirmatn.variable}`}
+      data-theme="dark"
+    >
+      <body className="min-h-screen bg-app text-token-primary transition-colors duration-200">
         <Providers>
           <ScrollToTop />
           <AppShell>{children}</AppShell>

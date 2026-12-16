@@ -3,9 +3,9 @@ import { MainView } from "../src/components/views/MainView";
 import { HomeSkeleton } from "../src/components/skeletons/HomeSkeleton";
 
 export const metadata = {
-  title: "PulseFit — Overview",
+  title: "پالس‌فیت | نمای امروز",
   description:
-    "Track daily training streaks, today’s workout, and sanctuary equilibrium.",
+    "ریتم تمرین، جلسهٔ امروز و حجم تمرین‌تان را در یک نگاه ببینید.",
 };
 
 export default function HomePage() {
