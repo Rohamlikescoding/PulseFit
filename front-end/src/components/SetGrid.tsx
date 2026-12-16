@@ -4,6 +4,8 @@ import React from 'react';
 import { ExerciseLog } from '../types/workout';
 import { Check, Dumbbell, Info, Minus, Plus, Trash2 } from 'lucide-react';
 import { resolveGifUrl } from '../lib/exerciseAnimation';
+import { faNumber, weightUnitLabel } from '../lib/fa';
+import { bodyPartLabel } from '../lib/faLabels';
 
 interface SetGridProps {
   exerciseIndex: number;
@@ -41,13 +43,13 @@ export const SetGrid: React.FC<SetGridProps> = ({
           <button
             type="button"
             onClick={onOpenDetails}
-            className="relative h-13 w-13 shrink-0 rounded-2xl overflow-hidden bg-surface-secondary hover:ring-2 hover:ring-[#74a87c] border border-token flex items-center justify-center transition-all cursor-pointer group text-left shadow-sm"
-            title="Inspect form guide, biomechanics, and animated demonstration"
+            className="relative h-13 w-13 shrink-0 rounded-2xl overflow-hidden bg-surface-secondary hover:ring-2 hover:ring-[#74a87c] border border-token flex items-center justify-center transition-all cursor-pointer group text-start shadow-sm"
+            title="راهنمای اجرا، عضلات درگیر و نمایش انیمیشنی حرکت را ببینید"
           >
             {gifUrl ? (
               <img
                 src={resolveGifUrl(gifUrl)}
-                alt={exerciseLog.name || 'Exercise'}
+                alt={exerciseLog.name || 'حرکت'}
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                 loading="lazy"
@@ -63,30 +65,30 @@ export const SetGrid: React.FC<SetGridProps> = ({
             <button
               type="button"
               onClick={onOpenDetails}
-              className="text-left font-bold text-token-primary hover:text-[#9dd3a4] text-base truncate block transition-colors cursor-pointer group flex items-center gap-2"
-              title="Click to view full exercise form guide & demonstration"
+              className="text-start font-bold text-token-primary hover:text-[#9dd3a4] text-base truncate block transition-colors cursor-pointer group flex items-center gap-2"
+              title="راهنمای کامل اجرا و نمایش حرکت را ببینید"
             >
-              <span className="truncate">{exerciseLog.name || 'Exercise'}</span>
-              <span className="text-[10px] font-mono font-medium text-[#d9c3a5] opacity-80 group-hover:opacity-100 transition-opacity">
-                (Guide)
+              <span className="truncate">{exerciseLog.name || 'حرکت'}</span>
+              <span className="text-xs font-mono font-medium text-[#d9c3a5] opacity-80 group-hover:opacity-100 transition-opacity">
+                (راهنما)
               </span>
             </button>
             <div className="flex items-center gap-2 text-xs text-token-muted mt-0.5">
               <span>
-                {exerciseLog.sets.length} {exerciseLog.sets.length === 1 ? 'set' : 'sets'}
+                {faNumber(exerciseLog.sets.length)} ست
               </span>
               {completedSetsCount > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="text-[#9dd3a4] font-medium font-mono">
-                    {completedSetsCount}/{exerciseLog.sets.length} done
+                    {faNumber(completedSetsCount)} از {faNumber(exerciseLog.sets.length)} انجام شد
                   </span>
                 </>
               )}
               {exerciseLog.bodyPart && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="capitalize">{exerciseLog.bodyPart}</span>
+                  <span>{bodyPartLabel(exerciseLog.bodyPart)}</span>
                 </>
               )}
             </div>
@@ -99,10 +101,10 @@ export const SetGrid: React.FC<SetGridProps> = ({
               type="button"
               onClick={onOpenDetails}
               className="px-3 py-2 text-xs rounded-xl bg-surface-secondary hover:bg-surface-tertiary border border-token text-token-secondary hover:text-[#9dd3a4] flex items-center gap-1.5 transition-colors cursor-pointer min-h-[44px]"
-              title="View biomechanics, muscle map, and demonstration"
+              title="عضلات درگیر، نقشهٔ عضلات و نمایش حرکت را ببینید"
             >
               <Info className="h-4 w-4 text-[#74a87c]" />
-              <span className="hidden sm:inline font-medium">Form Guide</span>
+              <span className="hidden sm:inline font-medium">راهنمای اجرا</span>
             </button>
           )}
 
@@ -112,21 +114,21 @@ export const SetGrid: React.FC<SetGridProps> = ({
             className="px-3.5 py-2 text-xs btn-secondary-token rounded-xl flex items-center gap-1.5 shrink-0 min-h-[44px] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 text-[#d9c3a5]" />
-            <span>Add Set</span>
+            <span>افزودن ست</span>
           </button>
         </div>
       </div>
 
       {/* Grid of Sets with Botanical Tactile Checkpoints */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full text-start border-collapse">
           <thead>
-            <tr className="text-[11px] font-mono font-semibold tracking-wider text-token-muted border-b border-token">
-              <th className="py-2 px-2 w-12 text-center">DONE</th>
-              <th className="py-2 px-2 w-14">SET</th>
-              <th className="py-2 px-2">REPS</th>
-              <th className="py-2 px-2">LOAD ({weightUnit.toUpperCase()})</th>
-              <th className="py-2 px-2 w-12 text-right">ACTION</th>
+            <tr className="text-xs font-mono font-semibold text-token-muted border-b border-token">
+              <th className="py-2 px-2 w-12 text-center">انجام</th>
+              <th className="py-2 px-2 w-14">ست</th>
+              <th className="py-2 px-2">تکرار</th>
+              <th className="py-2 px-2">وزنه ({weightUnitLabel(weightUnit)})</th>
+              <th className="py-2 px-2 w-12 text-end">حذف</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-token/40">
@@ -146,9 +148,9 @@ export const SetGrid: React.FC<SetGridProps> = ({
                     <button
                       type="button"
                       onClick={() => onToggleComplete?.(sIdx)}
-                      aria-label={isChecked ? `Mark set ${sIdx + 1} incomplete` : `Complete set ${sIdx + 1}`}
+                      aria-label={isChecked ? `ست ${faNumber(sIdx + 1)} را انجام‌نشده کن` : `ست ${faNumber(sIdx + 1)} را انجام‌شده کن`}
                       className={`checkpoint-box ${isChecked ? 'checked' : ''} min-w-[24px]`}
-                      title="Tap to confirm set completion"
+                      title="برای تأیید انجام ست بزنید"
                     >
                       {isChecked && <Check className="h-3.5 w-3.5 text-[#0e1511] stroke-[3]" />}
                     </button>
@@ -157,7 +159,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                   {/* Set Index */}
                   <td className="py-3 px-2">
                     <span className="inline-flex items-center justify-center h-6 w-6 rounded-md bg-surface-secondary text-xs font-mono font-bold text-token-secondary border border-token">
-                      {sIdx + 1}
+                      {faNumber(sIdx + 1)}
                     </span>
                   </td>
 
@@ -167,7 +169,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                       <div className="flex items-center gap-1.5 max-w-[144px]">
                         <button
                           type="button"
-                          aria-label={`Decrease reps for set ${sIdx + 1}`}
+                          aria-label={`کم کردن تکرار ست ${faNumber(sIdx + 1)}`}
                           onClick={() =>
                             onUpdateSet(sIdx, Math.max(0, set.reps - 1), set.weight)
                           }
@@ -184,7 +186,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                             const val = parseInt(e.target.value, 10);
                             onUpdateSet(sIdx, isNaN(val) ? 0 : val, set.weight);
                           }}
-                          aria-label={`Reps for set ${sIdx + 1}`}
+                          aria-label={`تکرار ست ${faNumber(sIdx + 1)}`}
                           className={`w-14 py-1.5 px-1 text-center input-token rounded-xl text-sm font-mono font-bold ${
                             set.reps < 0 || set.reps > 250
                               ? 'border-[#ffb4ab] text-[#ffb4ab] bg-[#ffb4ab]/10 focus:ring-[#ffb4ab]'
@@ -193,7 +195,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                         />
                         <button
                           type="button"
-                          aria-label={`Increase reps for set ${sIdx + 1}`}
+                          aria-label={`زیاد کردن تکرار ست ${faNumber(sIdx + 1)}`}
                           onClick={() =>
                             onUpdateSet(sIdx, set.reps + 1, set.weight)
                           }
@@ -203,8 +205,8 @@ export const SetGrid: React.FC<SetGridProps> = ({
                         </button>
                       </div>
                       {(set.reps < 0 || set.reps > 250) && (
-                        <span className="text-[10px] text-[#ffb4ab] font-mono mt-0.5">
-                          Reps must be 0–250
+                        <span className="text-xs text-[#ffb4ab] font-mono mt-0.5">
+                          تکرار باید بین ۰ تا ۲۵۰ باشه
                         </span>
                       )}
                     </div>
@@ -216,7 +218,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                       <div className="flex items-center gap-1.5 max-w-[154px]">
                         <button
                           type="button"
-                          aria-label={`Decrease weight for set ${sIdx + 1}`}
+                          aria-label={`کم کردن وزنه ست ${faNumber(sIdx + 1)}`}
                           onClick={() =>
                             onUpdateSet(
                               sIdx,
@@ -238,7 +240,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                             const val = parseFloat(e.target.value);
                             onUpdateSet(sIdx, set.reps, isNaN(val) ? 0 : val);
                           }}
-                          aria-label={`Weight for set ${sIdx + 1} in ${weightUnit}`}
+                          aria-label={`وزنه ست ${faNumber(sIdx + 1)} به ${weightUnitLabel(weightUnit)}`}
                           className={`w-16 py-1.5 px-1 text-center input-token rounded-xl text-sm font-mono font-bold ${
                             set.weight < 0 || set.weight > 999
                               ? 'border-[#ffb4ab] text-[#ffb4ab] bg-[#ffb4ab]/10 focus:ring-[#ffb4ab]'
@@ -247,7 +249,7 @@ export const SetGrid: React.FC<SetGridProps> = ({
                         />
                         <button
                           type="button"
-                          aria-label={`Increase weight for set ${sIdx + 1}`}
+                          aria-label={`زیاد کردن وزنه ست ${faNumber(sIdx + 1)}`}
                           onClick={() =>
                             onUpdateSet(
                               sIdx,
@@ -261,20 +263,20 @@ export const SetGrid: React.FC<SetGridProps> = ({
                         </button>
                       </div>
                       {(set.weight < 0 || set.weight > 999) && (
-                        <span className="text-[10px] text-[#ffb4ab] font-mono mt-0.5">
-                          Load must be 0–999 {weightUnit}
+                        <span className="text-xs text-[#ffb4ab] font-mono mt-0.5">
+                          وزنه باید بین ۰ تا ۹۹۹ {weightUnitLabel(weightUnit)} باشه
                         </span>
                       )}
                     </div>
                   </td>
 
                   {/* Remove Set */}
-                  <td className="py-3 px-2 text-right">
+                  <td className="py-3 px-2 text-end">
                     <button
                       type="button"
                       disabled={exerciseLog.sets.length <= 1}
                       onClick={() => onRemoveSet(sIdx)}
-                      aria-label={`Delete set ${sIdx + 1}`}
+                      aria-label={`حذف ست ${faNumber(sIdx + 1)}`}
                       className="p-2 rounded-xl text-token-muted hover:text-[#ffb4ab] hover:bg-[#ffb4ab]/10 disabled:opacity-25 disabled:hover:text-token-muted disabled:hover:bg-transparent transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />

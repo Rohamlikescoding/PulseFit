@@ -5,8 +5,9 @@ import { AppShell } from '../src/components/AppShell';
 import { ScrollToTop } from '../src/components/ScrollToTop';
 
 export const metadata: Metadata = {
-  title: 'PulseFit Sanctuary — Personal Training & Movement Craft',
-  description: 'Mindful training center, customizable routines, interval flow timer, and consistency analytics.',
+  title: 'پالس‌فیت | تمرین هوشمند، حرکت آگاهانه',
+  description:
+    'برنامه تمرینی شخصی، ثبت ست‌ها هنگام تمرین، تایمر تناوبی و آمار پیشرفت، همه در یک اپ ساده و آرام.',
 };
 
 export default function RootLayout({
@@ -15,12 +16,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" data-theme="dark">
+    <html lang="fa" dir="rtl" className="dark" data-theme="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

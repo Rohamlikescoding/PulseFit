@@ -16,7 +16,7 @@ export const HomeSkeleton: React.FC = () => {
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading Overview - sanctuary home overview"
+      aria-label="در حال بارگذاری صفحهٔ خانه"
       className="space-y-6 max-w-4xl mx-auto"
     >
       {/* Header Greeting & Action */}
@@ -94,7 +94,7 @@ export const HomeSkeleton: React.FC = () => {
           ))}
         </div>
       </div>
-      <span className="sr-only">Loading sanctuary dashboard content...</span>
+      <span className="sr-only">در حال بارگذاری صفحهٔ خانه…</span>
     </div>
   );
 };

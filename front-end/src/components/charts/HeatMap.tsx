@@ -1,8 +1,17 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { formatDateIso } from '../../lib/schedule';
 import { SessionLog } from '../../types/workout';
+import {
+  JALALI_MONTHS,
+  WEEKDAY_NAMES_FA,
+  WEEKDAY_SHORT_FA,
+  WEEK_ORDER,
+  faNumber,
+  formatJalaliFull,
+  toJalali,
+} from '../../lib/fa';
 
 interface HeatMapProps {
   sessionLogs: SessionLog[];
@@ -55,8 +64,10 @@ export const HeatMap: React.FC<HeatMapProps> = ({
     const ref = new Date(referenceDate);
     const dayOfWeek = ref.getDay();
 
+    // Persian week: Saturday first, Friday last. Each column is one week.
+    const daysUntilFriday = (5 - dayOfWeek + 7) % 7;
     const endDate = new Date(ref);
-    endDate.setDate(ref.getDate() + (6 - dayOfWeek));
+    endDate.setDate(ref.getDate() + daysUntilFriday);
 
     const totalDays = 52 * 7;
     const startDate = new Date(endDate);
@@ -79,17 +90,18 @@ export const HeatMap: React.FC<HeatMapProps> = ({
         count: data?.count || 0,
         totalSets: data?.totalSets || 0,
         totalVolume: data?.totalVolume || 0,
-        dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
+        dayName: WEEKDAY_NAMES_FA[d.getDay()],
       };
 
       currentWeek.push(cell);
 
       if (currentWeek.length === 7) {
         const weekIndex = weeksArray.length;
-        const firstDayOfMonth = currentWeek[0].date.getMonth();
+        // Month labels follow the Jalali calendar.
+        const firstDayOfMonth = toJalali(currentWeek[0].date).month;
         if (firstDayOfMonth !== lastMonth) {
           months.push({
-            label: currentWeek[0].date.toLocaleDateString('en-US', { month: 'short' }),
+            label: JALALI_MONTHS[firstDayOfMonth - 1],
             weekIndex,
           });
           lastMonth = firstDayOfMonth;
@@ -113,6 +125,14 @@ export const HeatMap: React.FC<HeatMapProps> = ({
     return count;
   }, [weeks]);
 
+  // In RTL the newest weeks sit at the far end (left). Start the scroller there so
+  // today is visible on narrow screens.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (el) el.scrollLeft = -el.scrollWidth;
+  }, [weeks]);
+
   const getCellColor = (sets: number) => {
     if (sets === 0) return 'bg-surface-secondary border border-token';
     if (sets <= 4) return 'bg-[#74a87c]/30 border border-[#74a87c]/40';
@@ -125,42 +145,39 @@ export const HeatMap: React.FC<HeatMapProps> = ({
     <div className="card-token p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-bold text-token-primary tracking-tight">
-            Workout Activity Heat Map
+          <h2 className="text-base font-bold text-token-primary ">
+            نقشهٔ فعالیت تمرین
           </h2>
           <p className="text-xs text-token-muted mt-0.5">
-            52-week training consistency derived from your session logs
+            پیوستگی تمرین‌های ۵۲ هفتهٔ گذشته
           </p>
         </div>
 
         <div className="flex items-center gap-3 text-xs">
           <span className="font-mono text-accent-brand font-bold">
-            {activeDaysCount} Days Active
+            {faNumber(activeDaysCount)} روز فعال
           </span>
           <div className="flex items-center gap-1">
-            <span className="text-token-subtle text-[10px]">Less</span>
+            <span className="text-token-subtle text-xs">کمتر</span>
             <span className="h-2.5 w-2.5 rounded-sm bg-surface-secondary border border-token" />
             <span className="h-2.5 w-2.5 rounded-sm bg-[#74a87c]/30" />
             <span className="h-2.5 w-2.5 rounded-sm bg-[#74a87c]/60" />
             <span className="h-2.5 w-2.5 rounded-sm bg-[#74a87c]" />
-            <span className="text-token-subtle text-[10px]">More</span>
+            <span className="text-token-subtle text-xs">بیشتر</span>
           </div>
         </div>
       </div>
 
       {/* Grid container with horizontal scroll */}
-      <div className="overflow-x-auto pb-2">
-        <div className="inline-block min-w-[720px] select-none">
+      <div ref={scrollerRef} className="overflow-x-auto pb-2">
+        <div className="inline-block min-w-[880px] select-none">
           {/* Months header */}
-          <div className="flex text-[10px] text-token-muted mb-1 pl-8 font-mono">
+          <div className="relative h-5 mb-1 ms-8 text-xs text-token-muted">
             {monthLabels.map((m, idx) => (
               <span
                 key={idx}
-                style={{
-                  position: 'relative',
-                  left: `${m.weekIndex * 13.5}px`,
-                  marginRight: '12px',
-                }}
+                className="absolute whitespace-nowrap"
+                style={{ insetInlineStart: `${m.weekIndex * 16}px` }}
               >
                 {m.label}
               </span>
@@ -170,12 +187,15 @@ export const HeatMap: React.FC<HeatMapProps> = ({
           {/* Grid rows */}
           <div className="flex gap-2">
             {/* Weekday indicators */}
-            <div className="flex flex-col gap-[3px] text-[9px] text-token-muted font-mono pt-[1px] w-6 shrink-0 text-right pr-1">
-              <span>Sun</span>
-              <span className="mt-[6px]">Mon</span>
-              <span className="mt-[6px]">Wed</span>
-              <span className="mt-[6px]">Fri</span>
-              <span className="mt-[6px]">Sat</span>
+            <div
+              className="flex flex-col gap-[3px] text-[11px] leading-[13px] text-token-muted w-6 shrink-0 text-center"
+              aria-hidden="true"
+            >
+              {WEEK_ORDER.map((wd, i) => (
+                <span key={wd} className="h-[13px]">
+                  {i % 2 === 0 ? WEEKDAY_SHORT_FA[wd] : ''}
+                </span>
+              ))}
             </div>
 
             {/* Weeks columns */}
@@ -183,17 +203,17 @@ export const HeatMap: React.FC<HeatMapProps> = ({
               {weeks.map((week, wIdx) => (
                 <div key={wIdx} className="flex flex-col gap-[3px]">
                   {week.map((day) => {
-                    const titleText = `${day.dateIso}: ${
+                    const titleText = `${formatJalaliFull(day.date)}: ${
                       day.totalSets > 0
-                        ? `${day.totalSets} sets, ${Math.round(day.totalVolume)} volume`
-                        : 'No workouts'
+                        ? `${faNumber(day.totalSets)} ست، حجم ${faNumber(Math.round(day.totalVolume))}`
+                        : 'تمرینی نبوده'
                     }`;
 
                     return (
                       <div
                         key={day.dateIso}
                         title={titleText}
-                        className={`h-[11px] w-[11px] rounded-[2px] transition-all hover:scale-125 hover:z-20 cursor-pointer ${getCellColor(
+                        className={`h-[13px] w-[13px] rounded-[3px] transition-all hover:scale-125 hover:z-20 cursor-pointer ${getCellColor(
                           day.totalSets
                         )}`}
                       />

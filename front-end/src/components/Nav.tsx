@@ -75,7 +75,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
         <Link
           href="/"
           onClick={() => onSelectTab?.("main")}
-          className="text-lg font-bold tracking-tight text-token-primary hover:text-accent-brand transition-colors flex items-center gap-2.5 text-left cursor-pointer"
+          className="text-lg font-bold text-token-primary hover:text-accent-brand transition-colors flex items-center gap-2.5 text-start cursor-pointer"
         >
           <span
             className={`flex h-7 w-7 items-center justify-center rounded-xl font-bold text-sm shadow-sm transition-colors ${
@@ -86,15 +86,15 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
           >
             <Leaf className="h-4 w-4 fill-current" />
           </span>
-          <span className="font-extrabold tracking-tight font-serif-editorial text-xl sm:text-2xl">
-            PulseFit
+          <span className="font-extrabold font-serif-editorial text-xl sm:text-2xl">
+            پالس‌فیت
           </span>
         </Link>
 
         {/* Zone 2: 4 nav links, single-line, clean text links */}
         <nav
           className="hidden md:flex items-center gap-8 text-sm font-medium"
-          aria-label="Main Navigation"
+          aria-label="ناوبری اصلی"
         >
           <Link
             href="/"
@@ -103,7 +103,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
             onFocus={() => handlePrefetch("/")}
             className={getNavLinkClass(isRouteActive("/", "main"))}
           >
-            Overview
+            خانه
           </Link>
           <Link
             href="/workouts"
@@ -112,7 +112,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
             onFocus={() => handlePrefetch("/workouts")}
             className={getNavLinkClass(isRouteActive("/workouts", "workouts"))}
           >
-            Routines
+            برنامه‌ها
           </Link>
           <Link
             href="/timer"
@@ -121,7 +121,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
             onFocus={() => handlePrefetch("/timer")}
             className={`${getNavLinkClass(isRouteActive("/timer", "timer"))} flex items-center gap-1.5`}
           >
-            <span>Timer</span>
+            <span>تایمر</span>
             {isRunning && (
               <span
                 className={`inline-block h-2 w-2 rounded-full animate-pulse ${
@@ -139,7 +139,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
               isRouteActive("/dashboard", "dashboard"),
             )}
           >
-            Analytics
+            آمار
           </Link>
         </nav>
 
@@ -150,7 +150,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
             type="button"
             onClick={toggleTheme}
             aria-label={
-              isLight ? "Switch to dark sanctuary" : "Switch to light sanctuary"
+              isLight ? "تغییر به حالت تیره" : "تغییر به حالت روشن"
             }
             className="p-2.5 rounded-xl text-token-secondary hover:text-token-primary hover:bg-surface-tertiary border border-token transition-colors cursor-pointer"
           >
@@ -171,7 +171,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
                     className="px-3 py-2 text-xs font-semibold rounded-xl btn-secondary-token flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Coach app</span>
+                    <span className="hidden sm:inline">پنل مربی</span>
                   </Link>
                 ) : (
                   <span
@@ -184,8 +184,8 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
                 <button
                   type="button"
                   onClick={() => logout()}
-                  aria-label="Log out"
-                  title="Log out"
+                  aria-label="خروج از حساب"
+                  title="خروج از حساب"
                   className="p-2.5 rounded-xl text-token-secondary hover:text-token-primary hover:bg-surface-tertiary border border-token transition-colors cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
@@ -197,7 +197,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
                 className="px-3.5 py-2 text-xs font-semibold rounded-xl btn-secondary-token flex items-center gap-1.5 whitespace-nowrap"
               >
                 <LogIn className="h-3.5 w-3.5" />
-                <span>Log in</span>
+                <span>ورود</span>
               </Link>
             ))}
 
@@ -210,7 +210,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
               className="px-4 py-2 text-xs font-bold rounded-xl btn-primary-token flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <Dumbbell className="h-3.5 w-3.5" />
-              <span>In Session</span>
+              <span>در حال تمرین</span>
             </Link>
           ) : (
             <Link
@@ -220,7 +220,7 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
               onFocus={() => handlePrefetch("/workouts")}
               className="px-4 py-2 text-xs font-semibold rounded-xl btn-secondary-token whitespace-nowrap cursor-pointer"
             >
-              Begin Session
+              شروع تمرین
             </Link>
           )}
 
@@ -228,14 +228,14 @@ export const Nav: React.FC<NavProps> = ({ currentTab, onSelectTab }) => {
             <Link
               href="/timer"
               onClick={() => onSelectTab?.("timer")}
-              aria-label="Open Running Timer"
+              aria-label="باز کردن تایمر فعال"
               className="px-3 py-1.5 text-xs font-mono font-medium rounded-xl bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 flex items-center gap-1.5 hover:bg-[#74a87c]/25 transition-colors cursor-pointer"
             >
               <TimerIcon
                 className="h-3.5 w-3.5 animate-spin"
                 style={{ animationDuration: "6s" }}
               />
-              <span>Flow Active</span>
+              <span>تایمر فعاله</span>
             </Link>
           )}
         </div>

@@ -8,7 +8,7 @@ import { ExerciseDetailSkeleton } from './skeleton/PageSkeleton';
 import {
   Activity,
   AlertCircle,
-  ArrowLeft,
+  ArrowRight,
   Award,
   CheckCircle2,
   ChevronRight,
@@ -28,6 +28,15 @@ import {
   Zap,
 } from 'lucide-react';
 import { resolveGifUrl } from '../lib/exerciseAnimation';
+import { faNumber, weightUnitLabel } from '../lib/fa';
+import {
+  bodyPartLabel,
+  difficultyLabel,
+  equipmentLabel,
+  forceLabel,
+  mechanicsLabel,
+  muscleLabel,
+} from '../lib/faLabels';
 
 interface ExerciseDetailModalProps {
   exerciseId: string | null;
@@ -77,7 +86,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
         } else if (initialExercise) {
           setExercise(initialExercise);
         } else {
-          setError('Exercise details could not be retrieved from Workout API.');
+          setError('اطلاعات این حرکت از WorkoutAPI دریافت نشد.');
         }
         setIsLoading(false);
       })
@@ -86,7 +95,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
         if (initialExercise) {
           setExercise(initialExercise);
         } else {
-          setError('Failed to connect to Workout API. Check network or API configuration.');
+          setError('اتصال به WorkoutAPI برقرار نشد. اینترنت و تنظیمات API را بررسی کنید.');
         }
         setIsLoading(false);
       });
@@ -161,40 +170,40 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
               type="button"
               onClick={onClose}
               className="p-2.5 rounded-xl text-token-muted hover:text-token-primary hover:bg-surface-secondary border border-token/60 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
-              aria-label="Back to workout"
+              aria-label="بازگشت به تمرین"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Back</span>
+              <ArrowRight className="h-4 w-4" />
+              <span className="hidden sm:inline">بازگشت</span>
             </button>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#9dd3a4]">
-                  Exercise Details & Form Guide
+                <span className="text-xs font-mono font-bold text-[#9dd3a4]">
+                  جزئیات و راهنمای اجرا
                 </span>
                 {apiStatus.apiKeyConfigured ? (
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 font-semibold">
+                  <span className="hidden sm:inline-flex items-center gap-1 text-xs font-mono px-1.5 py-0.2 rounded bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 font-semibold">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#9dd3a4] animate-pulse" />
-                    WorkoutAPI Live
+                    اتصال زندهٔ WorkoutAPI
                   </span>
                 ) : (
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-tertiary text-token-muted border border-token">
-                    Curated Biomechanics
+                  <span className="hidden sm:inline-flex items-center gap-1 text-xs font-mono px-1.5 py-0.2 rounded bg-surface-tertiary text-token-muted border border-token">
+                    راهنمای انتخاب‌شده
                   </span>
                 )}
               </div>
               <h2
                 id="exercise-detail-title"
-                className="text-base sm:text-xl font-extrabold text-token-primary tracking-tight truncate mt-0.5 font-serif-editorial"
+                className="text-base sm:text-xl font-extrabold text-token-primary truncate mt-0.5 font-serif-editorial"
               >
-                {exercise?.name || 'Loading Exercise Details...'}
+                {exercise?.name || 'در حال بارگذاری جزئیات حرکت…'}
               </h2>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            aria-label="Close exercise details"
+            aria-label="بستن جزئیات حرکت"
             className="p-2 rounded-xl text-token-muted hover:text-token-primary hover:bg-surface-secondary border border-transparent hover:border-token transition-colors shrink-0"
           >
             <X className="h-5 w-5" />
@@ -207,7 +216,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs text-token-muted px-1 font-mono">
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#74a87c]" />
-                <span>Loading exercise biomechanics & demonstration...</span>
+                <span>در حال بارگذاری راهنمای حرکت و انیمیشن…</span>
               </div>
               <ExerciseDetailSkeleton />
             </div>
@@ -231,7 +240,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                 }}
                 className="px-3 py-1 rounded-lg text-xs font-bold bg-[#93000a] text-[#ffdad6] hover:bg-[#690005] transition-colors"
               >
-                Retry
+                تلاش دوباره
               </button>
             </div>
           ) : exercise ? (
@@ -243,7 +252,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                     <img
                       key={`${exercise.gifUrl}-${imageReloadKey}`}
                       src={withReloadKey(resolveGifUrl(exercise.gifUrl), imageReloadKey)}
-                      alt={`${exercise.name} demonstration`}
+                      alt={`نمایش حرکت ${exercise.name}`}
                       className={`max-h-full max-w-full object-contain mx-auto transition-opacity duration-300 ${
                         isImageLoaded ? 'opacity-100' : 'opacity-0'
                       }`}
@@ -265,10 +274,10 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-token-muted p-4 text-center bg-[#161d19]/90 gap-2.5">
                       <Loader2 className="h-8 w-8 text-[#9dd3a4] animate-spin" />
                       <span className="text-xs font-mono font-medium text-token-primary">
-                        Loading Exercise Animation...
+                        در حال بارگذاری انیمیشن حرکت…
                       </span>
-                      <span className="text-[10px] text-token-muted font-mono">
-                        Streaming from Workout API
+                      <span className="text-xs text-token-muted font-mono">
+                        دریافت از WorkoutAPI
                       </span>
                     </div>
                   )}
@@ -278,7 +287,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-token-muted p-4 text-center bg-[#161d19] gap-2">
                       <Dumbbell className="h-10 w-10 text-token-muted opacity-40 mb-1" />
                       <span className="text-xs font-semibold text-token-primary">
-                        Demonstration Animation Offline
+                        انیمیشن حرکت در دسترس نیست
                       </span>
                       <button
                         type="button"
@@ -289,7 +298,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                         }}
                         className="mt-1 px-3 py-1 rounded-lg text-xs font-mono font-bold bg-[#74a87c]/20 text-[#9dd3a4] border border-[#74a87c]/30 hover:bg-[#74a87c]/30 transition-colors"
                       >
-                        Reload GIF Animation
+                        بارگذاری دوبارهٔ انیمیشن
                       </button>
                     </div>
                   )}
@@ -297,14 +306,14 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   {/* Animated Badge Indicator */}
                   {isImageLoaded && (
                     <>
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-surface/90 backdrop-blur-md border border-token text-[10px] font-mono font-bold text-token-primary flex items-center gap-1.5 shadow-sm">
+                      <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-surface/90 backdrop-blur-md border border-token text-xs font-mono font-bold text-token-primary flex items-center gap-1.5 shadow-sm">
                         <span className="h-2 w-2 rounded-full bg-[#74a87c] animate-pulse" />
-                        <span>Workout API · Form Animation</span>
+                        <span>WorkoutAPI · انیمیشن اجرای حرکت</span>
                       </div>
 
-                      <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#0e1511]/80 backdrop-blur-md text-[10px] font-mono text-[#dde4de] flex items-center gap-1 shadow-sm border border-token">
+                      <div className="absolute bottom-3 end-3 px-2.5 py-1 rounded-lg bg-[#0e1511]/80 backdrop-blur-md text-xs font-mono text-[#dde4de] flex items-center gap-1 shadow-sm border border-token">
                         <RotateCcw className="h-3 w-3 text-[#d9c3a5]" />
-                        <span>Continuous Loop</span>
+                        <span>تکرار پیوسته</span>
                       </div>
                     </>
                   )}
@@ -315,16 +324,16 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   <div className="p-2.5 rounded-xl bg-surface-secondary border border-token flex items-center gap-2">
                     <Zap className="h-4 w-4 text-accent-brand shrink-0" />
                     <div>
-                      <span className="font-semibold text-token-primary block text-[11px]">Recommended Tempo</span>
-                      <span className="text-[10px] text-token-muted font-mono">2s eccentric descent · 1s pause · 1s concentric</span>
+                      <span className="font-semibold text-token-primary block text-xs">ریتم پیشنهادی</span>
+                      <span className="text-xs text-token-muted font-mono">۲ ثانیه پایین آوردن · ۱ ثانیه مکث · ۱ ثانیه بالا آوردن</span>
                     </div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-surface-secondary border border-token flex items-center gap-2">
                     <Wind className="h-4 w-4 text-accent-brand shrink-0" />
                     <div>
-                      <span className="font-semibold text-token-primary block text-[11px]">Breathing Pattern</span>
-                      <span className="text-[10px] text-token-muted">Exhale on effort (concentric), inhale on return</span>
+                      <span className="font-semibold text-token-primary block text-xs">الگوی تنفس</span>
+                      <span className="text-xs text-token-muted">هنگام فشار (بالا آوردن) بازدم، هنگام برگشت دم</span>
                     </div>
                   </div>
                 </div>
@@ -332,61 +341,61 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
 
               {/* 2. Metadata Tags & Target Muscles (Things the API Returns) */}
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-token-muted block">
-                  Exercise Anatomy & Specifications
+                <span className="text-xs font-mono font-bold text-token-muted block">
+                  مشخصات حرکت
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
                   <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Body Part
+                    <span className="text-xs font-mono text-token-muted block">
+                      بخش بدن
                     </span>
-                    <span className="text-xs font-bold text-token-primary capitalize mt-0.5 block truncate">
-                      {exercise.bodyPart}
-                    </span>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Primary Target
-                    </span>
-                    <span className="text-xs font-bold text-accent-brand capitalize mt-0.5 block truncate">
-                      {exercise.target || 'General'}
+                    <span className="text-xs font-bold text-token-primary mt-0.5 block truncate">
+                      {bodyPartLabel(exercise.bodyPart)}
                     </span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Equipment
+                    <span className="text-xs font-mono text-token-muted block">
+                      عضلهٔ اصلی
                     </span>
-                    <span className="text-xs font-bold text-token-primary capitalize mt-0.5 block truncate">
-                      {exercise.equipment || 'Dumbbell'}
-                    </span>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Difficulty
-                    </span>
-                    <span className="text-xs font-bold text-token-primary capitalize mt-0.5 block truncate">
-                      {exercise.difficulty || 'Intermediate'}
+                    <span className="text-xs font-bold text-accent-brand mt-0.5 block truncate">
+                      {exercise.target ? muscleLabel(exercise.target) : 'عمومی'}
                     </span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Mechanics
+                    <span className="text-xs font-mono text-token-muted block">
+                      وسیله
                     </span>
-                    <span className="text-xs font-bold text-token-primary capitalize mt-0.5 block truncate">
-                      {exercise.mechanics || 'Compound'}
+                    <span className="text-xs font-bold text-token-primary mt-0.5 block truncate">
+                      {equipmentLabel(exercise.equipment || 'dumbbell')}
                     </span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                    <span className="text-[10px] font-mono uppercase text-token-muted block">
-                      Force
+                    <span className="text-xs font-mono text-token-muted block">
+                      سطح دشواری
                     </span>
-                    <span className="text-xs font-bold text-token-primary capitalize mt-0.5 block truncate">
-                      {exercise.force || 'Push'}
+                    <span className="text-xs font-bold text-token-primary mt-0.5 block truncate">
+                      {difficultyLabel(exercise.difficulty || 'intermediate')}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-surface-secondary border border-token">
+                    <span className="text-xs font-mono text-token-muted block">
+                      نوع حرکت
+                    </span>
+                    <span className="text-xs font-bold text-token-primary mt-0.5 block truncate">
+                      {mechanicsLabel(exercise.mechanics || 'compound')}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-surface-secondary border border-token">
+                    <span className="text-xs font-mono text-token-muted block">
+                      جهت نیرو
+                    </span>
+                    <span className="text-xs font-bold text-token-primary mt-0.5 block truncate">
+                      {forceLabel(exercise.force || 'push')}
                     </span>
                   </div>
                 </div>
@@ -397,16 +406,16 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                 <div className="space-y-1.5">
                   <span className="text-xs font-semibold text-token-secondary flex items-center gap-1.5">
                     <Target className="h-3.5 w-3.5 text-accent-brand" />
-                    <span>Secondary Synergist Muscles Activated</span>
+                    <span>عضله‌های کمکی درگیر</span>
                   </span>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {exercise.secondaryMuscles.map((muscle, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-surface-secondary border border-token text-xs text-token-secondary capitalize flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-surface-secondary border border-token text-xs text-token-secondary flex items-center gap-1"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-accent-brand" />
-                        <span>{muscle}</span>
+                        <span>{muscleLabel(muscle)}</span>
                       </span>
                     ))}
                   </div>
@@ -418,7 +427,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                 <div className="flex items-center gap-2 border-b border-token pb-2">
                   <CheckCircle2 className="h-4 w-4 text-[#74a87c]" />
                   <h3 className="text-sm font-bold text-token-primary">
-                    Step-by-Step Execution Guide
+                    راهنمای مرحله‌به‌مرحلهٔ اجرا
                   </h3>
                 </div>
 
@@ -429,16 +438,16 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                         key={sIdx}
                         className="flex items-start gap-3 p-3 rounded-xl bg-surface-secondary border border-token/70 text-xs text-token-secondary leading-relaxed"
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-subtle text-accent-brand font-mono font-bold text-[11px] border border-accent-token">
-                          {sIdx + 1}
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-subtle text-accent-brand font-mono font-bold text-xs border border-accent-token">
+                          {faNumber(sIdx + 1)}
                         </span>
                         <span className="mt-0.5">{step}</span>
                       </li>
                     ))}
                   </ol>
                 ) : (
-                  <p className="text-xs text-token-muted italic">
-                    Standard lifting mechanics apply. Maintain controlled tempo and focus on the target muscle contraction.
+                  <p className="text-xs text-token-muted">
+                    اصول معمول تمرین با وزنه برقراره؛ با ریتم کنترل‌شده تمرین کنید و روی انقباض عضلهٔ هدف تمرکز کنید.
                   </p>
                 )}
               </div>
@@ -448,12 +457,12 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                 <div className="space-y-2.5 p-4 rounded-2xl bg-accent-subtle border border-accent-token">
                   <div className="flex items-center gap-2 text-xs font-bold text-accent-brand">
                     <Lightbulb className="h-4 w-4" />
-                    <span>Pro Form Tips & Coaching Cues</span>
+                    <span>نکته‌های اجرای صحیح</span>
                   </div>
                   <ul className="space-y-1.5 text-xs text-token-secondary leading-relaxed">
                     {exercise.tips.map((tip, tIdx) => (
                       <li key={tIdx} className="flex items-start gap-2">
-                        <span className="text-accent-brand mt-0.5">▸</span>
+                        <span className="text-accent-brand mt-0.5">◂</span>
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -467,38 +476,38 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   <div className="flex items-center justify-between border-b border-token pb-2">
                     <span className="text-xs font-bold text-token-primary flex items-center gap-1.5">
                       <Trophy className="h-4 w-4 text-accent-brand" />
-                      <span>Your Personal Training Record for {exercise.name}</span>
+                      <span>رکورد شما در {exercise.name}</span>
                     </span>
-                    <span className="text-[11px] font-mono text-token-muted">
-                      {personalStats.sessionsCount} session{personalStats.sessionsCount > 1 ? 's' : ''} logged
+                    <span className="text-xs font-mono text-token-muted">
+                      {faNumber(personalStats.sessionsCount)} جلسه ثبت شده
                     </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-[10px] font-mono uppercase text-token-muted block">
-                        Personal Best
+                      <span className="text-xs font-mono text-token-muted block">
+                        بهترین رکورد
                       </span>
                       <span className="text-sm font-black font-mono text-accent-brand mt-0.5 block">
-                        {personalStats.maxWeight} {settings.weightUnit}
+                        {faNumber(personalStats.maxWeight, { maxFraction: 1 })} {weightUnitLabel(settings.weightUnit)}
                       </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-[10px] font-mono uppercase text-token-muted block">
-                        Total Sets
+                      <span className="text-xs font-mono text-token-muted block">
+                        کل ست‌ها
                       </span>
                       <span className="text-sm font-black font-mono text-token-primary mt-0.5 block">
-                        {personalStats.totalSets}
+                        {faNumber(personalStats.totalSets)}
                       </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-[10px] font-mono uppercase text-token-muted block">
-                        Total Volume
+                      <span className="text-xs font-mono text-token-muted block">
+                        حجم کل
                       </span>
                       <span className="text-sm font-black font-mono text-token-primary mt-0.5 block">
-                        {personalStats.totalVolume.toLocaleString()} {settings.weightUnit}
+                        {faNumber(personalStats.totalVolume)} {weightUnitLabel(settings.weightUnit)}
                       </span>
                     </div>
                   </div>
@@ -511,7 +520,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
         {/* Footer */}
         <div className="p-3.5 sm:p-4 border-t border-token bg-surface flex items-center justify-between gap-3">
           <div className="text-xs text-token-muted hidden sm:block">
-            Powered by Workout API & Curated Biomechanical Guides
+            داده‌ها از WorkoutAPI و راهنمای اجرای انتخاب‌شده
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
@@ -519,7 +528,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
               onClick={onClose}
               className="w-full sm:w-auto px-6 py-2.5 rounded-xl btn-primary-token text-xs flex items-center justify-center gap-2 shadow-sm"
             >
-              <span>Back to Workout</span>
+              <span>بازگشت به تمرین</span>
             </button>
           </div>
         </div>

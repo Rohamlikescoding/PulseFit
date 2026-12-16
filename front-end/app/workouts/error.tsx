@@ -17,10 +17,10 @@ export default function WorkoutsError({
       </div>
       <div className="space-y-2">
         <h2 className="text-xl font-bold font-serif-editorial text-token-primary">
-          Unable to Load Routines & Floor
+          برنامه‌ها بارگذاری نشد
         </h2>
         <p className="text-xs text-token-secondary max-w-md mx-auto">
-          {error?.message || 'An unexpected error occurred while preparing your training routines.'}
+          {error?.message || 'هنگام آماده‌سازی برنامه‌های تمرین خطایی رخ داد.'}
         </p>
       </div>
       <button
@@ -29,7 +29,7 @@ export default function WorkoutsError({
         className="px-5 py-2.5 rounded-xl btn-primary-token text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md"
       >
         <RotateCcw className="h-4 w-4" />
-        <span>Try Again</span>
+        <span>تلاش دوباره</span>
       </button>
     </div>
   );

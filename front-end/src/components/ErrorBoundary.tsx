@@ -46,20 +46,20 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div className="space-y-2">
-              <span className="text-[11px] font-mono tracking-widest uppercase text-[#9dd3a4]">
-                Sanctuary Guard
+              <span className="text-xs font-mono text-[#9dd3a4]">
+                خطای برنامه
               </span>
-              <h1 className="text-xl sm:text-2xl font-extrabold font-serif-editorial text-[#dde4de] tracking-tight">
-                Something went wrong
+              <h1 className="text-xl sm:text-2xl font-extrabold font-serif-editorial text-[#dde4de] ">
+                مشکلی پیش اومد
               </h1>
               <p className="text-xs sm:text-sm text-[#a8b3a9] leading-relaxed">
-                An unexpected interface error occurred. Your training history and current routine data remain safely preserved.
+                یک خطای غیرمنتظره رخ داد. تاریخچهٔ تمرین و برنامهٔ فعلی شما سالم مونده.
               </p>
             </div>
 
             {this.state.error?.message && (
-              <div className="p-3 rounded-xl bg-[#0e1511] border border-[#273229] text-left">
-                <span className="text-[10px] font-mono text-[#74a87c] block uppercase">Error Details</span>
+              <div className="p-3 rounded-xl bg-[#0e1511] border border-[#273229] text-start">
+                <span className="text-xs font-mono text-[#74a87c] block ">جزئیات خطا</span>
                 <p className="text-xs font-mono text-[#ffb4ab] break-words mt-1">
                   {this.state.error.message}
                 </p>
@@ -73,14 +73,14 @@ export class ErrorBoundary extends Component<Props, State> {
                 className="w-full py-2.5 px-4 text-xs font-bold rounded-xl bg-[#74a87c] hover:bg-[#85b98d] text-[#0e1511] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98"
               >
                 <RefreshCw className="w-4 h-4" />
-                <span>Try Again</span>
+                <span>تلاش دوباره</span>
               </button>
               <a
                 href={withBase("/")}
                 className="w-full py-2.5 px-4 text-xs font-semibold rounded-xl bg-[#202823] hover:bg-[#273229] text-[#dde4de] border border-[#273229] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Home className="w-4 h-4 text-[#d9c3a5]" />
-                <span>Return to Sanctuary</span>
+                <span>بازگشت به خانه</span>
               </a>
             </div>
           </div>

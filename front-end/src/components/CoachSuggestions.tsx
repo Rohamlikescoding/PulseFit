@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { Check, Sparkles, Star, Users } from 'lucide-react';
 import { COACHES, type CoachProfile } from '../data/coachesData';
 import { useAuthStore } from '../store/authStore';
+import { faNumber } from '../lib/fa';
 
 const initials = (name: string) =>
-  name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+  name.split(' ').map((p) => p[0]).slice(0, 2).join('\u200c');
 
 const CoachPhoto: React.FC<{ coach: CoachProfile }> = ({ coach }) => {
   const [failed, setFailed] = useState(false);
@@ -54,20 +55,20 @@ export const CoachSuggestions: React.FC = () => {
 
       <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-brand flex items-center gap-1.5">
+          <span className="text-xs font-mono font-bold text-accent-brand flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5" />
-            {goal ? 'Matched to your goal' : 'Suggested coaches'}
+            {goal ? 'متناسب با هدف شما' : 'مربی‌های پیشنهادی'}
           </span>
-          <h2 id="coach-banner-title" className="text-xl font-extrabold tracking-tight text-token-primary font-serif-editorial mt-0.5">
-            Train with a coach
+          <h2 id="coach-banner-title" className="text-xl font-extrabold text-token-primary font-serif-editorial mt-0.5">
+            با مربی تمرین کنید
           </h2>
           <p className="text-xs text-token-muted mt-0.5">
-            Get a plan built around you and someone to keep you accountable.
+            برنامه‌ای مخصوص خودتون بگیرید و کسی را داشته باشید که پیگیرتون باشه.
           </p>
         </div>
         {!session && (
           <Link href="/login?next=/workouts" className="text-xs font-semibold text-accent-brand hover:underline self-start sm:self-auto">
-            Log in to get personalised matches →
+            برای پیشنهاد اختصاصی وارد بشید ←
           </Link>
         )}
       </div>
@@ -82,10 +83,10 @@ export const CoachSuggestions: React.FC = () => {
                 <CoachPhoto coach={coach} />
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-token-primary truncate">{coach.name}</h3>
-                  <p className="text-[11px] text-token-muted leading-snug">{coach.title}</p>
+                  <p className="text-xs text-token-muted leading-snug">{coach.title}</p>
                   {(isMatch || (!goal && i === 0)) && (
-                    <span className="inline-block mt-1.5 text-[10px] font-mono uppercase font-bold bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 px-1.5 py-0.5 rounded">
-                      {isMatch ? 'Top match' : 'Popular'}
+                    <span className="inline-block mt-1.5 text-xs font-mono font-bold bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 px-1.5 py-0.5 rounded">
+                      {isMatch ? 'بیشترین تطابق' : 'محبوب'}
                     </span>
                   )}
                 </div>
@@ -93,14 +94,14 @@ export const CoachSuggestions: React.FC = () => {
 
               <div className="flex flex-wrap gap-1.5">
                 {coach.specialties.map((s) => (
-                  <span key={s} className="text-[10px] text-token-secondary bg-surface border border-token px-2 py-0.5 rounded-md">{s}</span>
+                  <span key={s} className="text-xs text-token-secondary bg-surface border border-token px-2 py-0.5 rounded-md">{s}</span>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-token-muted font-mono">
-                <span className="flex items-center gap-1"><Star className="h-3 w-3 fill-current text-[#d9c3a5]" />{coach.rating} ({coach.reviews})</span>
-                <span className="flex items-center gap-1"><Users className="h-3 w-3" />{coach.clients}</span>
-                <span>${coach.pricePerMonth}/mo</span>
+              <div className="flex items-center justify-between text-xs text-token-muted font-mono">
+                <span className="flex items-center gap-1"><Star className="h-3 w-3 fill-current text-[#d9c3a5]" />{faNumber(coach.rating, { maxFraction: 1 })} ({faNumber(coach.reviews)})</span>
+                <span className="flex items-center gap-1"><Users className="h-3 w-3" />{faNumber(coach.clients)}</span>
+                <span>{faNumber(coach.pricePerMonth)} تومان / ماه</span>
               </div>
 
               {session ? (
@@ -110,11 +111,11 @@ export const CoachSuggestions: React.FC = () => {
                   onClick={() => toggle(coach.id)}
                   className={`mt-auto min-h-[44px] rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer ${isRequested ? 'btn-secondary-token' : 'btn-primary-token'}`}
                 >
-                  {isRequested ? (<><Check className="h-3.5 w-3.5" /> Request sent</>) : 'Request coaching'}
+                  {isRequested ? (<><Check className="h-3.5 w-3.5" /> درخواست ارسال شد</>) : 'درخواست مربیگری'}
                 </button>
               ) : (
                 <Link href="/login?next=/workouts" className="mt-auto min-h-[44px] rounded-xl text-xs btn-secondary-token flex items-center justify-center">
-                  Log in to connect
+                  برای ارتباط وارد بشید
                 </Link>
               )}
             </li>

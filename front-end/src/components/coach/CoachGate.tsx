@@ -22,7 +22,7 @@ export function CoachGate() {
   if (status !== 'ready' || !session || session.role !== 'coach') {
     return (
       <div role="status" aria-live="polite" className="min-h-[40vh] flex items-center justify-center text-xs text-token-muted">
-        Checking access…
+        در حال بررسی دسترسی…
       </div>
     );
   }

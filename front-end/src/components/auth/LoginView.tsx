@@ -62,24 +62,24 @@ export const LoginView: React.FC<{ initialRole: Role; next: string }> = ({
           <div className="mx-auto h-10 w-10 rounded-xl bg-[#74a87c] text-[#0e1511] flex items-center justify-center mb-3">
             <Leaf className="h-5 w-5 fill-current" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight font-serif-editorial">
-            Welcome back
+          <h1 className="text-2xl font-extrabold font-serif-editorial">
+            خوش برگشتید
           </h1>
           <p className="text-xs text-token-muted">
-            Log in to sync your training with coaches.
+            وارد بشید تا تمرین‌هاتون با مربی‌ها هماهنگ بشه.
           </p>
         </div>
 
         {/* Pill switcher */}
         <div
           role="tablist"
-          aria-label="Login type"
+          aria-label="نوع ورود"
           className="grid grid-cols-2 p-1 rounded-full bg-surface-secondary border border-token mb-6"
         >
           {(
             [
-              ["user", "User", User],
-              ["coach", "Coach", ShieldCheck],
+              ["user", "کاربر", User],
+              ["coach", "مربی", ShieldCheck],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -102,11 +102,12 @@ export const LoginView: React.FC<{ initialRole: Role; next: string }> = ({
 
         <form onSubmit={submit} className="space-y-4" noValidate>
           <Field
-            label={isCoach ? "Coach username" : "Email"}
+            label={isCoach ? "نام کاربری مربی" : "ایمیل"}
             htmlFor="identifier"
           >
             <input
               id="identifier"
+              dir="ltr"
               className={inputClass}
               type={isCoach ? "text" : "email"}
               autoComplete={isCoach ? "username" : "email"}
@@ -116,9 +117,10 @@ export const LoginView: React.FC<{ initialRole: Role; next: string }> = ({
               required
             />
           </Field>
-          <Field label="Password" htmlFor="password">
+          <Field label="رمز عبور" htmlFor="password">
             <input
               id="password"
+              dir="ltr"
               className={inputClass}
               type="password"
               autoComplete="current-password"
@@ -143,30 +145,29 @@ export const LoginView: React.FC<{ initialRole: Role; next: string }> = ({
             className="w-full min-h-[52px] rounded-2xl btn-primary-token text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-            <span>{isCoach ? "Enter coach app" : "Log in"}</span>
+            <span>{isCoach ? "ورود به پنل مربی" : "ورود"}</span>
           </button>
         </form>
 
         {isCoach ? (
-          <p className="text-[11px] text-token-muted text-center mt-5">
-            Coach accounts are issued by PulseFit. Self-service coach sign-up
-            isn’t available yet.
+          <p className="text-xs text-token-muted text-center mt-5">
+            حساب مربی‌ها را پالس‌فیت می‌سازه. ثبت‌نام خودکار مربی هنوز فعال نیست.
           </p>
         ) : (
           <p className="text-xs text-token-muted text-center mt-5">
-            New here?{" "}
+            تازه اومدید؟{" "}
             <Link
               href={`/signup${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}
               className="font-semibold text-accent-brand hover:underline"
             >
-              Create an account
+              ساخت حساب
             </Link>
           </p>
         )}
 
-        <p className="text-[11px] text-token-muted text-center mt-4">
+        <p className="text-xs text-token-muted text-center mt-4">
           <Link href="/" className="hover:text-token-primary">
-            Continue without an account →
+            ادامه بدون حساب ←
           </Link>
         </p>
       </AuthCard>

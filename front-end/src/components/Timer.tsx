@@ -3,6 +3,7 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 import { useTimerStore, type ExerciseLap } from "../store/timerStore";
 import { useWorkoutStore } from "../store/workoutStore";
+import { fa, faNumber } from "../lib/fa";
 import {
   Clock,
   Dumbbell,
@@ -18,6 +19,16 @@ import {
 } from "lucide-react";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** Display-only: Latin clock text -> Persian digits with «٫» as the decimal mark. */
+const faClockText = (s: string) => fa(s).replace(".", "٫");
+
+const BREATH_PHASE_FA = {
+  Inhale: "دم",
+  Hold: "نگه‌داشتن",
+  Exhale: "بازدم",
+  Pause: "مکث",
+} as const;
 
 const INNER_RADIUS = 88;
 const OUTER_RADIUS = 110;
@@ -48,9 +59,9 @@ function readClock(now: number): ClockSnapshot {
   const t = Math.floor((mainMs % 1000) / 100);
 
   return {
-    loopMain: `${pad2(Math.floor(loopMs / 60000))}:${pad2(Math.floor((loopMs % 60000) / 1000))}`,
-    loopTenth: `.${Math.floor((loopMs % 1000) / 100)}`,
-    total: `${h > 0 ? `${pad2(h)}:` : ""}${pad2(m)}:${pad2(sec)}.${t}`,
+    loopMain: fa(`${pad2(Math.floor(loopMs / 60000))}:${pad2(Math.floor((loopMs % 60000) / 1000))}`),
+    loopTenth: `٫${fa(Math.floor((loopMs % 1000) / 100))}`,
+    total: faClockText(`${h > 0 ? `${pad2(h)}:` : ""}${pad2(m)}:${pad2(sec)}.${t}`),
     innerOffset: INNER_CIRC - ((loopMs % 60000) / 60000) * INNER_CIRC,
     outerOffset: OUTER_CIRC - ((mainMs % 60000) / 60000) * OUTER_CIRC,
   };
@@ -95,11 +106,11 @@ const StatusLine = memo(function StatusLine({
       }`}
     >
       <Wind className="h-3.5 w-3.5" />
-      <span>Box Cadence: {phase} (4s)</span>
+      <span>ریتم تنفس: {BREATH_PHASE_FA[phase]} ({fa(4)} ثانیه)</span>
     </div>
   ) : (
-    <span className="text-[11px] text-token-muted font-medium mt-1">
-      {isRunning ? "Continuous movement stream" : "Ready to begin"}
+    <span className="text-xs text-token-muted font-medium mt-1">
+      {isRunning ? "حرکت پیوسته" : "آمادهٔ شروع"}
     </span>
   );
 });
@@ -247,7 +258,7 @@ const TimerDial = memo(function TimerDial({
       {/* Central timer information display */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
         <div
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider mb-2 border ${
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold mb-2 border ${
             isLight
               ? "bg-[#f1ede5] border-[#cdc5bc] text-[#1c1c16]"
               : "bg-[#161d19] border-[#74a87c]/30 text-[#9dd3a4]"
@@ -256,17 +267,17 @@ const TimerDial = memo(function TimerDial({
           <Dumbbell
             className={`h-3 w-3 ${isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"}`}
           />
-          <span>Exercise Loop #{currentExerciseNumber}</span>
+          <span>دور {faNumber(currentExerciseNumber)}</span>
         </div>
 
         {/* Big loop timer (MM:SS.s) */}
-        <div className="flex items-baseline justify-center font-mono font-bold tracking-tight text-token-primary tabular-nums">
+        <div dir="ltr" className="flex items-baseline justify-center font-mono font-bold text-token-primary tabular-nums">
           <span ref={loopMainRef} className="text-5xl sm:text-6xl font-black">
             {initial.loopMain}
           </span>
           <span
             ref={loopTenthRef}
-            className={`text-xl sm:text-2xl ml-1 font-bold ${
+            className={`text-xl sm:text-2xl ms-1 font-bold ${
               isLight ? "text-[#466645]" : "text-[#9dd3a4]"
             }`}
           >
@@ -278,7 +289,7 @@ const TimerDial = memo(function TimerDial({
 
         {/* Total elapsed workout footer inside the ring */}
         <div
-          className={`mt-3 flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
+          className={`mt-3 flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg border ${
             isLight
               ? "bg-[#ffffff] text-[#4b463f] border-[#cdc5bc]"
               : "bg-[#161d19]/80 text-token-secondary/80 border-token"
@@ -288,7 +299,7 @@ const TimerDial = memo(function TimerDial({
             className={`h-3 w-3 ${isLight ? "text-[#466645]" : "text-[#d9c3a5]"}`}
           />
           <span>
-            Total: <span ref={totalRef}>{initial.total}</span>
+            مجموع: <span ref={totalRef} dir="ltr" className="inline-block">{initial.total}</span>
           </span>
         </div>
       </div>
@@ -313,15 +324,15 @@ const LapHistory = memo(function LapHistory({
           <ListOrdered
             className={`h-4 w-4 ${isLight ? "text-[#466645]" : "text-[#9dd3a4]"}`}
           />
-          <span>Logged Exercise Loops ({laps.length})</span>
+          <span>دورهای ثبت‌شده ({faNumber(laps.length)})</span>
         </span>
         <button
           type="button"
           onClick={onClear}
-          className="text-[11px] font-mono text-token-muted hover:text-[#ffb4ab] flex items-center gap-1 transition-colors cursor-pointer"
+          className="text-xs font-mono text-token-muted hover:text-[#ffb4ab] flex items-center gap-1 transition-colors cursor-pointer"
         >
           <Trash2 className="h-3 w-3" />
-          <span>Clear History</span>
+          <span>پاک کردن تاریخچه</span>
         </button>
       </div>
 
@@ -333,20 +344,20 @@ const LapHistory = memo(function LapHistory({
           >
             <div className="flex items-center gap-2.5">
               <span
-                className={`h-6 w-6 rounded-lg font-mono font-bold text-[11px] flex items-center justify-center border ${
+                className={`h-6 w-6 rounded-lg font-mono font-bold text-xs flex items-center justify-center border ${
                   isLight
                     ? "bg-[#c5eabf]/50 text-[#466645] border-[#466645]/30"
                     : "bg-[#74a87c]/15 text-[#9dd3a4] border-[#74a87c]/25"
                 }`}
               >
-                #{lap.lapNumber}
+                {faNumber(lap.lapNumber)}
               </span>
               <div>
                 <span className="font-semibold text-token-primary block">
-                  Exercise #{lap.lapNumber}
+                  دور {faNumber(lap.lapNumber)}
                 </span>
-                <span className="text-[10px] text-token-muted font-mono">
-                  Logged at {lap.timestamp}
+                <span className="text-xs text-token-muted font-mono">
+                  ثبت در ساعت {fa(lap.timestamp)}
                 </span>
               </div>
             </div>
@@ -355,7 +366,7 @@ const LapHistory = memo(function LapHistory({
                 isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
               }`}
             >
-              {lap.formattedDuration}
+              <span dir="ltr">{faClockText(lap.formattedDuration)}</span>
             </span>
           </div>
         ))}
@@ -400,19 +411,18 @@ export const Timer: React.FC = () => {
               className={`h-2 w-2 rounded-full ${isLight ? "bg-[#466645]" : "bg-[#74a87c]"}`}
             />
             <span
-              className={`text-[11px] font-mono tracking-widest uppercase ${
+              className={`text-xs font-mono ${
                 isLight ? "text-[#466645]" : "text-[#9dd3a4]"
               }`}
             >
-              Interval Engine
+              تایمر تناوبی
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-token-primary tracking-tight mt-0.5 font-serif-editorial">
-            Dual-Loop Timer
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-token-primary mt-0.5 font-serif-editorial">
+            تایمر دو حلقه‌ای
           </h1>
           <p className="text-xs text-token-muted mt-1">
-            Continuous forward stopwatch. The second loop tracks individual sets
-            without duration limits.
+            یک کورنومتر پیوسته. حلقهٔ دوم زمان هر ست را بدون محدودیت ثبت می‌کنه.
           </p>
         </div>
 
@@ -420,7 +430,7 @@ export const Timer: React.FC = () => {
         <button
           type="button"
           onClick={toggleSound}
-          aria-label={soundEnabled ? "Disable loop chime" : "Enable loop chime"}
+          aria-label={soundEnabled ? "قطع صدای زنگ" : "وصل صدای زنگ"}
           className={`p-3 rounded-2xl border transition-all cursor-pointer ${
             soundEnabled
               ? isLight
@@ -428,7 +438,7 @@ export const Timer: React.FC = () => {
                 : "bg-[#74a87c]/15 border-[#74a87c]/30 text-[#9dd3a4]"
               : "bg-surface border-token text-token-muted hover:text-token-primary"
           }`}
-          title={soundEnabled ? "Chime sound is enabled" : "Chime sound muted"}
+          title={soundEnabled ? "صدای زنگ روشنه" : "صدای زنگ خاموشه"}
         >
           {soundEnabled ? (
             <Volume2 className="h-5 w-5" />
@@ -461,15 +471,15 @@ export const Timer: React.FC = () => {
           <button
             type="button"
             onClick={loopExercise}
-            className={`w-full sm:w-auto min-h-[52px] px-6 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] cursor-pointer ${
+            className={`order-2 w-full sm:w-auto min-h-[52px] px-6 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] cursor-pointer ${
               isLight
                 ? "bg-[#ffffff] hover:bg-[#f7f3ea] border border-[#1d1b18] text-[#1c1c16]"
                 : "bg-[#d9c3a5]/15 hover:bg-[#d9c3a5]/25 border border-[#d9c3a5]/40 text-[#d9c3a5] backdrop-blur-md"
             }`}
-            title="Complete current exercise and start next loop at 00:00"
+            title="این حرکت را تمام کنید و دور بعدی را از ۰۰:۰۰ شروع کنید"
           >
             <RotateCcw className="h-4 w-4" />
-            <span>Next Exercise / Loop</span>
+            <span>حرکت بعدی / دور جدید</span>
           </button>
 
           {/* Primary Play / Pause Button */}
@@ -477,24 +487,24 @@ export const Timer: React.FC = () => {
             <button
               type="button"
               onClick={stopTimer}
-              className={`w-full sm:w-auto min-h-[52px] px-8 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all active:scale-[0.98] cursor-pointer ${
+              className={`order-1 w-full sm:w-auto min-h-[52px] px-8 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all active:scale-[0.98] cursor-pointer ${
                 isLight
                   ? "bg-[#ba1a1a] hover:bg-[#93000a] text-white shadow-[#ba1a1a]/20"
                   : "bg-[#c47b62] hover:bg-[#b06a53] text-[#0e1511] shadow-[#c47b62]/20"
               }`}
             >
               <Pause className="h-4 w-4 fill-current" />
-              <span>Pause Timer</span>
+              <span>توقف تایمر</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={startTimer}
-              className="w-full sm:w-auto min-h-[52px] px-8 rounded-2xl btn-primary-token text-sm flex items-center justify-center gap-2.5 cursor-pointer"
+              className="order-1 w-full sm:w-auto min-h-[52px] px-8 rounded-2xl btn-primary-token text-sm flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>
-                {hasProgress ? "Resume Flow" : "Start Flow"}
+                {hasProgress ? "ادامه" : "شروع"}
               </span>
             </button>
           )}
@@ -503,11 +513,11 @@ export const Timer: React.FC = () => {
           <button
             type="button"
             onClick={resetTimer}
-            className="w-full sm:w-auto min-h-[52px] px-4 rounded-2xl btn-secondary-token text-xs flex items-center justify-center gap-1.5 cursor-pointer text-token-muted hover:text-token-primary"
-            title="Reset both timers to zero"
+            className="order-3 w-full sm:w-auto min-h-[52px] px-4 rounded-2xl btn-secondary-token text-xs flex items-center justify-center gap-1.5 cursor-pointer text-token-muted hover:text-token-primary"
+            title="هر دو تایمر را به صفر برگردانید"
           >
             <Square className="h-3.5 w-3.5" />
-            <span>Reset</span>
+            <span>بازنشانی</span>
           </button>
         </div>
 

@@ -11,6 +11,8 @@ import {
 } from 'recharts';
 import { CURATED_EXERCISES } from '../../data/exercisesData';
 import { SessionLog } from '../../types/workout';
+import { faNumber, faPercent, weightUnitLabel } from '../../lib/fa';
+import { bodyPartLabel } from '../../lib/faLabels';
 
 interface VolumePieChartProps {
   sessionLogs: SessionLog[];
@@ -63,7 +65,7 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
 
     return Object.entries(volumeByBodyPart)
       .map(([name, value]) => ({
-        name: name.charAt(0).toUpperCase() + name.slice(1),
+        name: bodyPartLabel(name),
         value: Math.round(value),
       }))
       .filter((item) => item.value > 0)
@@ -78,9 +80,9 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
   if (data.length === 0) {
     return (
       <div className="card-token p-6 text-center py-12 space-y-2">
-        <h3 className="text-base font-bold text-token-primary">Volume by Muscle Group</h3>
+        <h3 className="text-base font-bold text-token-primary">حجم تمرین هر عضله</h3>
         <p className="text-xs text-token-muted">
-          No training session logs found yet. Complete a workout to see volume distribution.
+          هنوز جلسه‌ای ثبت نشده. یک تمرین را کامل کنید تا سهم هر عضله را ببینید.
         </p>
       </div>
     );
@@ -90,19 +92,19 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
     <div className="card-token p-5 sm:p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-base font-bold text-token-primary tracking-tight">
-            Volume by Body Part
+          <h3 className="text-base font-bold text-token-primary ">
+            حجم تمرین هر بخش بدن
           </h3>
           <p className="text-xs text-token-muted mt-0.5">
-            Total lifted volume distribution across muscle targets
+            سهم هر عضله از کل وزنه‌هایی که بلند کرده‌اید
           </p>
         </div>
-        <div className="text-right">
-          <span className="text-xs text-token-muted uppercase font-mono block">
-            Total Volume
+        <div className="text-end">
+          <span className="text-xs text-token-muted font-mono block">
+            حجم کل
           </span>
           <span className="text-sm font-mono font-bold text-accent-brand">
-            {totalVolume.toLocaleString()} {weightUnit}
+            {faNumber(totalVolume)} {weightUnitLabel(weightUnit)}
           </span>
         </div>
       </div>
@@ -110,7 +112,7 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
       <div className="h-64 sm:h-72 w-full">
         {!mounted ? (
           <div className="h-full w-full flex items-center justify-center text-token-muted text-xs font-mono animate-pulse bg-surface-tertiary/20 rounded-xl">
-            Loading Volume Chart...
+            در حال بارگذاری نمودار…
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -141,10 +143,10 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
                     ? Math.round(((item.value as number) / totalVolume) * 100)
                     : 0;
                   return (
-                    <div className="bg-surface border border-token rounded-xl p-3 shadow-xl text-xs font-mono">
+                    <div dir="rtl" className="bg-surface border border-token rounded-xl p-3 shadow-xl text-xs font-mono">
                       <p className="font-bold text-token-primary">{item.name}</p>
                       <p className="text-accent-brand mt-1">
-                        {Number(item.value).toLocaleString()} {weightUnit} ({percentage}%)
+                        {faNumber(Number(item.value))} {weightUnitLabel(weightUnit)} ({faPercent(percentage)})
                       </p>
                     </div>
                   );
@@ -156,7 +158,7 @@ export const VolumePieChart: React.FC<VolumePieChartProps> = ({
               verticalAlign="bottom"
               height={36}
               formatter={(value) => (
-                <span className="text-xs text-token-secondary font-medium capitalize">
+                <span className="text-xs text-token-secondary font-medium">
                   {value}
                 </span>
               )}

@@ -49,7 +49,7 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
   return (
     <div className={`card-token p-5 sm:p-6 space-y-4 border-token relative overflow-hidden transition-all duration-200 ${compact ? 'max-w-md' : ''}`}>
       {/* Background ambient biophilic glow */}
-      <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 ${
+      <div className={`absolute top-0 end-0 w-64 h-64 rounded-full blur-3xl pointer-events-none -me-20 -mt-20 ${
         isLight ? 'bg-[#466645]/8' : 'bg-[#74a87c]/8'
       }`} />
 
@@ -64,16 +64,16 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
             <Leaf className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-token-primary tracking-tight font-serif-editorial">
+            <h2 className="text-base sm:text-lg font-bold text-token-primary font-serif-editorial">
               Sanctuary Equilibrium Gauge
             </h2>
-            <p className="text-[11px] text-token-muted">
+            <p className="text-xs text-token-muted">
               Mindful conditioning & restorative bio-rhythm
             </p>
           </div>
         </div>
 
-        <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+        <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${
           isLight
             ? 'bg-[#c5eabf]/40 text-[#466645] border-[#466645]/30'
             : 'bg-[#74a87c]/15 text-[#9dd3a4] border-[#74a87c]/20'
@@ -164,10 +164,10 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
 
           {/* Core Gauge Score */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-2xl font-black font-mono tracking-tight text-token-primary tabular-nums">
+            <span className="text-2xl font-black font-mono text-token-primary tabular-nums">
               {restorativeBalance}%
             </span>
-            <span className={`text-[10px] font-bold tracking-wider uppercase mt-0.5 ${
+            <span className={`text-xs font-bold mt-0.5 ${
               isLight ? 'text-[#466645]' : 'text-[#9dd3a4]'
             }`}>
               Recovery
@@ -189,18 +189,18 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
                 <span className="text-xs font-semibold text-token-primary block">
                   Restorative Balance
                 </span>
-                <span className="text-[10px] text-token-muted">
+                <span className="text-xs text-token-muted">
                   Adaptive bio-equilibrium & nervous recovery
                 </span>
               </div>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <span className={`font-mono text-sm font-bold tabular-nums ${
                 isLight ? 'text-[#466645]' : 'text-[#9dd3a4]'
               }`}>
                 {restorativeBalance}%
               </span>
-              <span className="block text-[9px] text-token-subtle font-mono">
+              <span className="block text-xs text-token-subtle font-mono">
                 Optimal
               </span>
             </div>
@@ -218,18 +218,18 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
                 <span className="text-xs font-semibold text-token-primary block">
                   Movement Strain
                 </span>
-                <span className="text-[10px] text-token-muted">
+                <span className="text-xs text-token-muted">
                   Constructive musculoskeletal exertion
                 </span>
               </div>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <span className={`font-mono text-sm font-bold tabular-nums ${
                 isLight ? 'text-[#c56d36]' : 'text-[#d9c3a5]'
               }`}>
                 {baseStrain}%
               </span>
-              <span className="block text-[9px] text-token-subtle font-mono">
+              <span className="block text-xs text-token-subtle font-mono">
                 {baseStrain > 85 ? 'Elevated' : 'Mindful'}
               </span>
             </div>
@@ -247,24 +247,24 @@ export const SanctuaryGauge: React.FC<SanctuaryGaugeProps> = ({ compact = false 
                 <span className="text-xs font-semibold text-token-primary block">
                   Hydration & Vitality
                 </span>
-                <span className="text-[10px] text-token-muted">
+                <span className="text-xs text-token-muted">
                   Intracellular hydration status
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="text-right">
+              <div className="text-end">
                 <span className="font-mono text-sm font-bold text-token-primary tabular-nums">
                   {hydration}%
                 </span>
-                <span className="block text-[9px] text-token-subtle font-mono">
+                <span className="block text-xs text-token-subtle font-mono">
                   {hydration >= 90 ? 'Replenished' : 'Needs Water'}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setHydrationClicks((prev) => prev + 1)}
-                className={`px-2.5 py-1 text-[10px] font-semibold rounded-lg border transition-all active:scale-95 cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-all active:scale-95 cursor-pointer ${
                   isLight
                     ? 'bg-[#1d1b18] text-[#ffffff] border-[#1d1b18]'
                     : 'bg-[#74a87c]/20 hover:bg-[#74a87c]/30 text-[#9dd3a4] border-[#74a87c]/30'

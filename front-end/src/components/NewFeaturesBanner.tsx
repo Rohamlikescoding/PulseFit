@@ -9,9 +9,9 @@ import { useAuthStore } from '../store/authStore';
 const SEEN_KEY = 'pulsefit-new-features-seen';
 
 const FEATURES = [
-  { icon: Users, title: 'Find a coach', desc: 'Browse coaches matched to your goal from the Routines page.' },
-  { icon: ShieldCheck, title: 'Coach workspace', desc: 'Coaches get their own app to follow client progress.' },
-  { icon: UserPlus, title: 'Optional accounts', desc: 'Create a profile to personalise suggestions. Training still works without one.' },
+  { icon: Users, title: 'پیدا کردن مربی', desc: 'از صفحهٔ برنامه‌ها، مربی‌های متناسب با هدفتون را ببینید.' },
+  { icon: ShieldCheck, title: 'فضای کاری مربی', desc: 'مربی‌ها پنل مخصوص خودشان را دارند تا پیشرفت شاگردها را دنبال کنند.' },
+  { icon: UserPlus, title: 'حساب کاربری اختیاری', desc: 'با ساخت پروفایل، پیشنهادها شخصی‌تر می‌شن. بدون حساب هم می‌تونید تمرین کنید.' },
 ];
 
 export const NewFeaturesBanner: React.FC = () => {
@@ -57,16 +57,16 @@ export const NewFeaturesBanner: React.FC = () => {
         onClick={(e) => e.stopPropagation()}
         className="card-token w-full max-w-md p-6 space-y-5 glow-sanctuary relative"
       >
-        <button type="button" onClick={dismiss} aria-label="Close" className="absolute top-3 right-3 p-2 rounded-xl text-token-muted hover:text-token-primary cursor-pointer">
+        <button type="button" onClick={dismiss} aria-label="بستن" className="absolute top-3 end-3 p-2 rounded-xl text-token-muted hover:text-token-primary cursor-pointer">
           <X className="h-4 w-4" />
         </button>
 
-        <div className="space-y-1 pr-8">
-          <span className="text-[11px] font-mono tracking-widest uppercase text-[#9dd3a4] flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5" /> What’s new
+        <div className="space-y-1 pe-8">
+          <span className="text-xs font-mono text-[#9dd3a4] flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5" /> تازه‌ها
           </span>
-          <h2 id="new-features-title" className="text-xl font-extrabold tracking-tight font-serif-editorial">
-            Coaches &amp; accounts are here
+          <h2 id="new-features-title" className="text-xl font-extrabold font-serif-editorial">
+            مربی و حساب کاربری اضافه شد
           </h2>
         </div>
 
@@ -86,10 +86,10 @@ export const NewFeaturesBanner: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
           <Link href="/login" onClick={dismiss} className="flex-1 min-h-[48px] rounded-2xl btn-primary-token text-sm flex items-center justify-center gap-2">
-            <LogIn className="h-4 w-4" /> Log in
+            <LogIn className="h-4 w-4" /> ورود
           </Link>
           <button type="button" onClick={dismiss} className="min-h-[48px] px-5 rounded-2xl btn-secondary-token text-xs cursor-pointer">
-            Maybe later
+            بعداً
           </button>
         </div>
       </div>

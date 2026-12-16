@@ -32,7 +32,7 @@ export const Notification: React.FC<NotificationProps> = ({
             <Bell className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-token-primary tracking-tight">{title}</h3>
+            <h3 className="text-sm font-semibold text-token-primary ">{title}</h3>
             <p className="text-xs text-token-secondary leading-relaxed">{message}</p>
           </div>
         </div>
@@ -41,7 +41,7 @@ export const Notification: React.FC<NotificationProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close notification"
+            aria-label="بستن اعلان"
             className="text-token-muted hover:text-token-primary p-1 rounded-lg transition-colors"
           >
             <X className="h-4 w-4" />
@@ -50,7 +50,7 @@ export const Notification: React.FC<NotificationProps> = ({
       </div>
 
       {actions && actions.length > 0 && (
-        <div className="mt-4 flex items-center justify-end gap-2">
+        <div className="mt-4 flex items-center justify-start gap-2">
           {actions.map((action, idx) => {
             let style =
               'px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all active:scale-95';

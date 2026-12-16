@@ -36,17 +36,17 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
     end?: boolean;
     icon: React.FC<{ className?: string }>;
   }[] = [
-    { id: "main", to: "/", end: true, label: "Sanctuary", icon: Leaf },
-    { id: "workouts", to: "/workouts", label: "Routines", icon: Dumbbell },
-    { id: "timer", to: "/timer", label: "Timer", icon: Timer },
-    { id: "dashboard", to: "/dashboard", label: "Analytics", icon: BarChart3 },
+    { id: "main", to: "/", end: true, label: "خانه", icon: Leaf },
+    { id: "workouts", to: "/workouts", label: "برنامه‌ها", icon: Dumbbell },
+    { id: "timer", to: "/timer", label: "تایمر", icon: Timer },
+    { id: "dashboard", to: "/dashboard", label: "آمار", icon: BarChart3 },
   ];
 
   return (
     <nav
       role="navigation"
-      aria-label="Bottom Navigation"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md px-2 py-1.5 bg-surface/95 border border-token shadow-2xl backdrop-blur-2xl rounded-2xl transition-all md:hidden"
+      aria-label="ناوبری پایین"
+      className="fixed bottom-4 inset-x-0 mx-auto z-40 w-[calc(100%-2rem)] max-w-md px-2 py-1.5 bg-surface/95 border border-token shadow-2xl backdrop-blur-2xl rounded-2xl transition-all md:hidden"
     >
       <div className="grid grid-cols-4 gap-1 items-center" role="tablist">
         {tabs.map((tab) => {
@@ -98,7 +98,7 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
                 />
                 {showDot && (
                   <span
-                    className={`absolute -top-1 -right-1 h-2 w-2 rounded-full ring-2 ring-surface ${
+                    className={`absolute -top-1 -end-1 h-2 w-2 rounded-full ring-2 ring-surface ${
                       tab.id === "timer"
                         ? isLight
                           ? "bg-[#466645] animate-pulse"
@@ -110,7 +110,7 @@ export const FloatingBar: React.FC<FloatingBarProps> = ({
                   />
                 )}
               </div>
-              <span className="text-[11px] tracking-tight mt-1 leading-none select-none font-medium">
+              <span className="text-xs mt-1 leading-none select-none font-medium">
                 {tab.label}
               </span>
             </Link>

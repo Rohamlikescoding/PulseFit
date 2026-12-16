@@ -8,6 +8,8 @@ import { ExerciseDetailModal } from './ExerciseDetailModal';
 import { ExerciseSearchSkeleton } from './skeleton/PageSkeleton';
 import { Check, Dumbbell, Globe, Info, Key, Loader2, Search, X } from 'lucide-react';
 import { resolveGifUrl } from '../lib/exerciseAnimation';
+import { faNumber } from '../lib/fa';
+import { bodyPartLabel, equipmentLabel, muscleLabel } from '../lib/faLabels';
 
 interface ExerciseSearchModalProps {
   isOpen: boolean;
@@ -52,7 +54,7 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
         }
       } catch (err: any) {
         if (isMounted) {
-          setErrorMessage('Could not load exercises. Using local exercise library.');
+          setErrorMessage('بارگذاری حرکت‌ها انجام نشد. از فهرست داخلی استفاده می‌شه.');
           setIsLoading(false);
         }
       }
@@ -78,28 +80,28 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
         <div className="p-4 sm:p-5 border-b border-token flex items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 id="exercise-search-title" className="text-xl font-bold text-token-primary tracking-tight font-serif-editorial">
-                Select Exercise
+              <h2 id="exercise-search-title" className="text-xl font-bold text-token-primary font-serif-editorial">
+                انتخاب حرکت
               </h2>
               {apiStatus.source === 'workoutapi' ? (
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#74a87c]/15 text-[#9dd3a4] border border-[#74a87c]/30 flex items-center gap-1">
                   <Globe className="h-3 w-3" />
-                  <span>WorkoutAPI Live</span>
+                  <span>اتصال زندهٔ WorkoutAPI</span>
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[#74a87c]/10 text-[#9dd3a4] border border-[#74a87c]/25 flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[#74a87c]/10 text-[#9dd3a4] border border-[#74a87c]/25 flex items-center gap-1">
                   <Key className="h-3 w-3 text-[#d9c3a5]" />
-                  <span>WorkoutAPI Ready</span>
+                  <span>فهرست داخلی حرکت‌ها</span>
                 </span>
               )}
             </div>
             <p className="text-xs text-token-muted mt-0.5">
-              Browse exercises with animated demonstrations (configured for docs.workoutapi.com)
+              حرکت‌ها را با انیمیشن اجرا ببینید و انتخاب کنید
             </p>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label="بستن پنجره"
             className="p-2 rounded-xl text-token-muted hover:text-token-primary hover:bg-surface-secondary transition-colors"
           >
             <X className="h-5 w-5" />
@@ -109,21 +111,21 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
         {/* Search Input & Category Filters */}
         <div className="p-4 sm:p-5 border-b border-token space-y-3 bg-surface-secondary/50">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-token-muted" />
+            <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-token-muted" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search exercises, target muscles, equipment..."
-              className="w-full pl-10 pr-4 py-2.5 input-token rounded-xl text-sm"
+              placeholder="جستجوی حرکت، عضله یا وسیله…"
+              className="w-full ps-10 pe-4 py-2.5 input-token rounded-xl text-sm"
               autoFocus
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-token-muted hover:text-token-primary p-1 text-xs"
+                className="absolute end-3 top-1/2 -translate-y-1/2 text-token-muted hover:text-token-primary p-1 text-xs"
               >
-                Clear
+                پاک کردن
               </button>
             )}
           </div>
@@ -135,13 +137,13 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                 key={bp}
                 type="button"
                 onClick={() => setSelectedBodyPart(bp)}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap capitalize transition-all font-medium ${
+                className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-medium ${
                   selectedBodyPart === bp
                     ? 'btn-primary-token shadow-sm'
                     : 'btn-secondary-token text-xs'
                 }`}
               >
-                {bp}
+                {bodyPartLabel(bp)}
               </button>
             ))}
           </div>
@@ -153,7 +155,7 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
             <div className="space-y-3 py-1">
               <div className="flex items-center gap-2 text-xs text-token-muted px-1 font-mono">
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#74a87c]" />
-                <span>Searching botanical exercise catalog...</span>
+                <span>در حال جستجوی حرکت‌ها…</span>
               </div>
               <ExerciseSearchSkeleton count={4} />
             </div>
@@ -166,9 +168,9 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
               <div className="h-10 w-10 mx-auto rounded-full bg-surface-secondary flex items-center justify-center text-token-muted">
                 <Dumbbell className="h-5 w-5" />
               </div>
-              <p className="text-sm font-semibold text-token-primary">No exercises found</p>
+              <p className="text-sm font-semibold text-token-primary">حرکتی پیدا نشد</p>
               <p className="text-xs text-token-muted">
-                Try searching for "bench", "curl", "squat", or select "all" body parts.
+                «پرس سینه»، «جلو بازو» یا «اسکوات» را جستجو کنید، یا همهٔ بخش‌های بدن را انتخاب کنید.
               </p>
             </div>
           ) : (
@@ -186,8 +188,8 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setPreviewExercise(exercise)}
-                        className="relative h-14 w-14 shrink-0 rounded-xl overflow-hidden bg-surface-tertiary border border-token hover:border-accent-token flex items-center justify-center transition-all cursor-pointer group text-left"
-                        title="Click to view full instructions & animated demonstration"
+                        className="relative h-14 w-14 shrink-0 rounded-xl overflow-hidden bg-surface-tertiary border border-token hover:border-accent-token flex items-center justify-center transition-all cursor-pointer group text-start"
+                        title="راهنمای کامل و نمایش انیمیشنی حرکت را ببینید"
                       >
                         {exercise.gifUrl ? (
                           <img
@@ -209,23 +211,23 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setPreviewExercise(exercise)}
-                          className="text-left font-semibold text-token-primary hover:text-accent-brand text-sm truncate block transition-colors cursor-pointer group"
-                          title="Click to view exercise form guide & details"
+                          className="text-start font-semibold text-token-primary hover:text-accent-brand text-sm truncate block transition-colors cursor-pointer group"
+                          title="راهنمای اجرا و جزئیات حرکت را ببینید"
                         >
                           <span className="truncate">{exercise.name}</span>
                         </button>
                         <div className="flex items-center gap-2 text-xs text-token-muted mt-0.5">
-                          <span className="capitalize">{exercise.bodyPart}</span>
+                          <span>{bodyPartLabel(exercise.bodyPart)}</span>
                           {exercise.target && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="capitalize text-token-subtle">{exercise.target}</span>
+                              <span className="text-token-subtle">{muscleLabel(exercise.target)}</span>
                             </>
                           )}
                           {exercise.equipment && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="capitalize text-token-subtle">{exercise.equipment}</span>
+                              <span className="text-token-subtle">{equipmentLabel(exercise.equipment)}</span>
                             </>
                           )}
                         </div>
@@ -237,7 +239,7 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                         type="button"
                         onClick={() => setPreviewExercise(exercise)}
                         className="p-2 rounded-xl bg-surface hover:bg-surface-tertiary border border-token text-token-secondary hover:text-accent-brand transition-colors cursor-pointer"
-                        title="View exercise instructions, animated GIF & form cues"
+                        title="راهنمای اجرا، انیمیشن و نکته‌های حرکت را ببینید"
                       >
                         <Info className="h-4 w-4" />
                       </button>
@@ -258,10 +260,10 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                         {isSelected ? (
                           <>
                             <Check className="h-3.5 w-3.5" />
-                            <span>Added</span>
+                            <span>اضافه شد</span>
                           </>
                         ) : (
-                          <span>Add</span>
+                          <span>افزودن</span>
                         )}
                       </button>
                     </div>
@@ -276,7 +278,7 @@ export const ExerciseSearchModal: React.FC<ExerciseSearchModalProps> = ({
                     onClick={() => setVisibleCount((c) => c + 15)}
                     className="px-4 py-2 rounded-xl btn-secondary-token text-xs font-semibold hover:border-token-strong transition-colors cursor-pointer"
                   >
-                    Load More Exercises ({exercises.length - visibleCount} more)
+                    نمایش حرکت‌های بیشتر ({faNumber(exercises.length - visibleCount)} مورد دیگر)
                   </button>
                 </div>
               )}

@@ -16,7 +16,7 @@ export const TimerSkeleton: React.FC = () => {
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading Zen Timer - zen interval timer"
+      aria-label="در حال بارگذاری تایمر"
       className="max-w-4xl mx-auto space-y-6"
     >
       <div className="card-token p-6 sm:p-10 flex flex-col items-center justify-center space-y-8 border-token bg-surface-secondary/40">
@@ -50,7 +50,7 @@ export const TimerSkeleton: React.FC = () => {
           <div className="h-12 w-12 rounded-2xl bg-surface-tertiary animate-pulse motion-reduce:animate-none" />
         </div>
       </div>
-      <span className="sr-only">Loading zen interval timer...</span>
+      <span className="sr-only">در حال بارگذاری تایمر…</span>
     </div>
   );
 };

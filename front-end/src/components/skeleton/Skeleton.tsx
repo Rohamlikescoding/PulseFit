@@ -25,7 +25,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading..."
+      aria-label="در حال بارگذاری…"
       className={`animate-pulse bg-surface-tertiary/75 border border-token-subtle ${variantClasses} ${className}`}
       style={{
         width: typeof width === 'number' ? `${width}px` : width,
@@ -34,7 +34,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
       }}
       {...props}
     >
-      <span className="sr-only">Loading content...</span>
+      <span className="sr-only">در حال بارگذاری…</span>
     </div>
   );
 };
@@ -54,7 +54,7 @@ export const SkeletonText: React.FC<{
           style={i === lines - 1 ? { width: lastLineWidth } : undefined}
         />
       ))}
-      <span className="sr-only">Loading text...</span>
+      <span className="sr-only">در حال بارگذاری…</span>
     </div>
   );
 };

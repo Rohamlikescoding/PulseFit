@@ -137,7 +137,7 @@ export const useTimerStore = create<TimerStoreState>((set, get) => ({
       lapNumber: state.currentExerciseNumber,
       durationMs: currentLoopElapsed,
       formattedDuration: formatLapTime(currentLoopElapsed),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
     };
 
     set({

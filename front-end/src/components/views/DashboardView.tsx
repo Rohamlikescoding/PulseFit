@@ -22,6 +22,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { formatDisplayDate } from "../../lib/schedule";
+import { faNumber, weightUnitLabel } from "../../lib/fa";
 import { DashboardViewSkeleton } from "../skeleton/PageSkeleton";
 
 interface DashboardViewProps {
@@ -120,7 +121,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               className="px-3.5 py-1.5 rounded-xl btn-primary-token text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Retry</span>
+              <span>تلاش دوباره</span>
             </button>
           )}
         </div>
@@ -129,19 +130,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span
-            className={`text-[11px] font-mono tracking-widest uppercase block ${
-              isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-            }`}
-          >
-            Botanical Sanctuaria · Biophilic Intelligence
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-token-primary tracking-tight mt-0.5 font-serif-editorial">
-            Equilibrium & Performance Analytics
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-token-primary mt-0.5 font-serif-editorial">
+            آمار و پیشرفت تمرین
           </h1>
           <p className="text-xs text-token-muted mt-1">
-            Dynamic biophilic metrics computed from all persisted personal
-            training session records.
+            این آمار از روی همهٔ جلسه‌های ثبت‌شدهٔ شما حساب می‌شه.
           </p>
         </div>
       </div>
@@ -152,49 +145,49 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 2. Aggregate Stat Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <div className="card-token p-4">
-          <span className="text-[11px] font-mono font-semibold uppercase text-token-muted block mb-1">
-            Total Sessions
+          <span className="text-xs font-mono font-semibold text-token-muted block mb-1">
+            کل جلسه‌ها
           </span>
           <span className="text-2xl font-black font-mono text-token-primary tabular-nums">
-            {sessionLogs.length}
+            {faNumber(sessionLogs.length)}
           </span>
         </div>
 
         <div className="card-token p-4">
-          <span className="text-[11px] font-mono font-semibold uppercase text-token-muted block mb-1">
-            Cumulative Load
+          <span className="text-xs font-mono font-semibold text-token-muted block mb-1">
+            مجموع حجم تمرین
           </span>
           <span
             className={`text-2xl font-black font-mono tabular-nums ${
               isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
             }`}
           >
-            {Math.round(totalVolume).toLocaleString()}
+            {faNumber(Math.round(totalVolume))}
           </span>
-          <span className="text-[10px] text-token-muted font-mono ml-1">
-            {settings.weightUnit}
+          <span className="text-xs text-token-muted font-mono ms-1">
+            {weightUnitLabel(settings.weightUnit)}
           </span>
         </div>
 
         <div className="card-token p-4">
-          <span className="text-[11px] font-mono font-semibold uppercase text-token-muted block mb-1">
-            Total Sets
+          <span className="text-xs font-mono font-semibold text-token-muted block mb-1">
+            کل ست‌ها
           </span>
           <span className="text-2xl font-black font-mono text-token-primary tabular-nums">
-            {totalSets.toLocaleString()}
+            {faNumber(totalSets)}
           </span>
         </div>
 
         <div className="card-token p-4">
-          <span className="text-[11px] font-mono font-semibold uppercase text-token-muted block mb-1">
-            Total Reps
+          <span className="text-xs font-mono font-semibold text-token-muted block mb-1">
+            کل تکرارها
           </span>
           <span
             className={`text-2xl font-black font-mono tabular-nums ${
               isLight ? "text-[#466645]" : "text-[#9dd3a4]"
             }`}
           >
-            {totalReps.toLocaleString()}
+            {faNumber(totalReps)}
           </span>
         </div>
       </div>
@@ -227,11 +220,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <SettingsIcon className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-token-primary tracking-tight font-serif-editorial">
-              Sanctuary Preferences & Environment
+            <h2 className="text-lg font-bold text-token-primary font-serif-editorial">
+              تنظیمات
             </h2>
             <p className="text-xs text-token-muted">
-              Biophilic theme modes, measurement standards, and audio pacing
+              حالت نمایش، واحد وزن و صدای تایمر
             </p>
           </div>
         </div>
@@ -243,7 +236,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <Scale
                 className={`h-3.5 w-3.5 ${isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"}`}
               />
-              <span>Weight Unit</span>
+              <span>واحد وزن</span>
             </label>
             <div className="flex items-center gap-1.5 bg-surface-secondary p-1 border border-token rounded-xl">
               <button
@@ -255,7 +248,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     : "text-token-secondary hover:text-token-primary"
                 }`}
               >
-                Kilograms (kg)
+                کیلوگرم
               </button>
               <button
                 type="button"
@@ -266,7 +259,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     : "text-token-secondary hover:text-token-primary"
                 }`}
               >
-                Pounds (lb)
+                پوند
               </button>
             </div>
           </div>
@@ -277,7 +270,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <Volume2
                 className={`h-3.5 w-3.5 ${isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"}`}
               />
-              <span>Exercise Chime Alerts</span>
+              <span>زنگ تایمر</span>
             </label>
             <div className="flex items-center gap-1.5 bg-surface-secondary p-1 border border-token rounded-xl">
               <button
@@ -291,7 +284,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     : "text-token-secondary hover:text-token-primary"
                 }`}
               >
-                Chime On
+                روشن
               </button>
               <button
                 type="button"
@@ -304,7 +297,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     : "text-token-secondary hover:text-token-primary"
                 }`}
               >
-                Mute
+                بی‌صدا
               </button>
             </div>
           </div>
@@ -315,49 +308,49 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <Sun
                 className={`h-3.5 w-3.5 ${isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"}`}
               />
-              <span>Environment</span>
+              <span>حالت نمایش</span>
             </label>
             <div className="flex items-center gap-1.5 bg-surface-secondary p-1 border border-token rounded-xl">
               <button
                 type="button"
                 onClick={() => updateSettings({ theme: "dark" })}
-                className={`flex-1 py-2 text-xs capitalize rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                className={`flex-1 py-2 text-xs rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
                   settings.theme === "dark"
                     ? activeBtnClass
                     : "text-token-secondary hover:text-token-primary"
                 }`}
-                title="Botanical Sanctuaria (Dark Pine Slate)"
+                title="حالت تیره، با رنگ‌های سبز جنگلی"
               >
                 <Moon className="h-3.5 w-3.5" />
-                <span>Dark</span>
+                <span>تیره</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => updateSettings({ theme: "light" })}
-                className={`flex-1 py-2 text-xs capitalize rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                className={`flex-1 py-2 text-xs rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
                   settings.theme === "light"
                     ? activeBtnClass
                     : "text-token-secondary hover:text-token-primary"
                 }`}
-                title="Botanical Sanctuaria (Light Chalk)"
+                title="حالت روشن، با رنگ‌های گرم و ملایم"
               >
                 <Sun className="h-3.5 w-3.5" />
-                <span>Light</span>
+                <span>روشن</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => updateSettings({ theme: "system" })}
-                className={`flex-1 py-2 text-xs capitalize rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                className={`flex-1 py-2 text-xs rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
                   settings.theme === "system"
                     ? activeBtnClass
                     : "text-token-secondary hover:text-token-primary"
                 }`}
-                title="Auto-detect system theme"
+                title="هماهنگ با تنظیم دستگاه"
               >
                 <Laptop className="h-3.5 w-3.5" />
-                <span>System</span>
+                <span>خودکار</span>
               </button>
             </div>
           </div>
@@ -366,7 +359,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Demo reset button */}
         <div className="pt-4 border-t border-token flex items-center justify-between">
           <div className="text-xs text-token-muted">
-            Reset to sample routine and curated mindful movement logs
+            بازگشت به برنامه و تمرین‌های نمونه
           </div>
           <button
             type="button"
@@ -376,15 +369,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <RefreshCw
               className={`h-3.5 w-3.5 ${isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"}`}
             />
-            <span>Restore Demo Dataset</span>
+            <span>بازگرداندن داده‌های نمونه</span>
           </button>
         </div>
       </div>
 
       {/* 6. Session Logs History List */}
       <div className="space-y-4">
-        <h2 className="text-base font-bold text-token-primary tracking-tight">
-          Recent Training History ({sessionLogs.length})
+        <h2 className="text-base font-bold text-token-primary ">
+          تمرین‌های اخیر ({faNumber(sessionLogs.length)})
         </h2>
 
         <div className="space-y-3">
@@ -404,21 +397,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <h4 className="text-sm font-bold text-token-primary">
                     {log.workoutDayName ||
                       log.routineName ||
-                      "Completed Workout"}
+                      "تمرین انجام‌شده"}
                   </h4>
                   <div className="flex items-center gap-2 text-xs text-token-muted mt-0.5">
                     <span>{formatDisplayDate(log.date)}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{exCount} Exercises</span>
+                    <span>{faNumber(exCount)} حرکت</span>
                     <span aria-hidden="true">·</span>
-                    <span>{logSets} Sets</span>
+                    <span>{faNumber(logSets)} ست</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => deleteSessionLog(log.id)}
-                  aria-label="Delete session log"
+                  aria-label="حذف جلسهٔ تمرین"
                   className="p-2 rounded-xl text-token-muted hover:text-[#ffb4ab] hover:bg-[#ffb4ab]/10 transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />

@@ -1,6 +1,12 @@
 import { CURATED_EXERCISES } from '../data/exercisesData';
 import { Exercise } from '../types/workout';
 import { animationUrl } from './exerciseAnimation';
+import { normalizeDigits, normalizePersianLetters } from './fa';
+import { bodyPartLabel, equipmentLabel, muscleLabel } from './faLabels';
+
+/** Search normalizer: lower-case, Persian letters/digits unified, ZWNJ removed (سه‌سر == سهسر). */
+const norm = (s: string) =>
+  normalizeDigits(normalizePersianLetters(s)).replace(/\u200c/g, '').toLowerCase();
 
 // In-memory client cache
 const cache = new Map<string, Exercise[]>();
@@ -15,7 +21,7 @@ export async function fetchExercises(params: {
   q?: string;
   bodyPart?: string;
 }): Promise<Exercise[]> {
-  const query = (params.q || '').trim().toLowerCase();
+  const query = norm((params.q || '').trim());
   const bodyPart = (params.bodyPart || '').trim().toLowerCase();
   const cacheKey = `${query}|${bodyPart}`;
 
@@ -33,7 +39,11 @@ export async function fetchExercises(params: {
   if (query) {
     const terms = query.split(' ').filter(Boolean);
     results = results.filter((item) => {
-      const searchable = `${item.name} ${item.bodyPart} ${item.target || ''} ${item.equipment || ''}`.toLowerCase();
+      // Search both the Persian display text and the original English keys.
+      const searchable = norm(
+        `${item.name} ${item.bodyPart} ${item.target || ''} ${item.equipment || ''} ` +
+          `${bodyPartLabel(item.bodyPart)} ${muscleLabel(item.target)} ${equipmentLabel(item.equipment)}`,
+      );
       return terms.every((t) => searchable.includes(t));
     });
   }
@@ -59,7 +69,7 @@ export async function fetchExerciseById(id: string): Promise<Exercise | null> {
   const match =
     CURATED_EXERCISES.find((e) => e.id === id) ||
     CURATED_EXERCISES.find((e) => e.id.toLowerCase() === id.toLowerCase()) ||
-    CURATED_EXERCISES.find((e) => e.name.toLowerCase().includes(id.toLowerCase())) ||
+    CURATED_EXERCISES.find((e) => norm(e.name).includes(norm(id))) ||
     null;
 
   if (match) {

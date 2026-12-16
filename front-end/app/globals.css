@@ -78,6 +78,8 @@
 
     --color-chart-grid: #242c27;
     --color-chart-axis: #8b9389;
+
+    --font-sans: 'Vazirmatn', 'Vazir', Tahoma, 'Segoe UI', sans-serif;
   }
 
   html.light,
@@ -159,25 +161,61 @@
     --color-chart-axis: #7c766e;
   }
 
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     background-color: var(--color-bg-app);
     color: var(--color-text-primary);
-    font-family: 'Plus Jakarta Sans', 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.8;
+    letter-spacing: 0;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
+  /* Persian joins letters: tracking must always be zero. */
+  *, ::before, ::after {
+    letter-spacing: 0 !important;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.35;
+  }
+
+  /* Display headings: same family, heavier weight (Persian has no true serif pairing). */
   .font-serif-editorial {
-    font-family: 'Newsreader', Georgia, serif;
-    font-feature-settings: 'cv01', 'cv02';
+    font-family: var(--font-sans);
+    font-weight: 800;
+    line-height: 1.3;
   }
 
   .font-space {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-sans);
   }
 
+  /* Numbers: Vazirmatn digits, aligned in columns. */
   .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* iOS Safari zooms into inputs under 16px. */
+  input, select, textarea {
+    font-size: max(1rem, 16px);
+    font-family: inherit;
+  }
+
+  /* Latin-only values stay left-to-right inside the RTL page. */
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="password"],
+  .ltr-field {
+    direction: ltr;
+    text-align: start;
   }
 }
 

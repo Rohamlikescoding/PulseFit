@@ -35,7 +35,7 @@ export const TimerView: React.FC<TimerViewProps> = ({
               className="px-3.5 py-1.5 rounded-xl btn-primary-token text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Retry</span>
+              <span>تلاش دوباره</span>
             </button>
           )}
         </div>

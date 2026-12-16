@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { WEEKDAY_NAMES, WEEKDAY_SHORT } from '../lib/schedule';
+import { fa, faNumber, WEEK_ORDER } from '../lib/fa';
 import { Exercise, PlannedExercise, Routine, Weekday, WorkoutDay } from '../types/workout';
 import { ExerciseSearchModal } from './ExerciseSearchModal';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
-import { AlertCircle, ArrowLeft, Check, Dumbbell, Info, Minus, Plus, Trash2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Dumbbell, Info, Minus, Plus, Trash2 } from 'lucide-react';
 import { resolveGifUrl } from '../lib/exerciseAnimation';
 
 interface RoutineBuilderProps {
@@ -27,19 +28,19 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
   );
 
   const [selectedWeekdays, setSelectedWeekdays] = useState<Weekday[]>(
-    initialRoutine?.days.map((d) => d.weekday) || [1, 3, 5]
+    initialRoutine?.days.map((d) => d.weekday) || [6, 1, 3]
   );
 
   const [dayConfigs, setDayConfigs] = useState<Record<Weekday, WorkoutDay>>(() => {
     const map: Record<Weekday, WorkoutDay> = {} as any;
     const defaultLabels: Record<Weekday, string> = {
-      0: 'Sunday Conditioning',
-      1: 'Monday Upper Power',
-      2: 'Tuesday Lower Power',
-      3: 'Wednesday Core & Back',
-      4: 'Thursday Hypertrophy Push',
-      5: 'Friday Hypertrophy Pull',
-      6: 'Saturday Full Body',
+      0: 'تمرین استقامتی',
+      1: 'قدرت بالاتنه',
+      2: 'قدرت پایین‌تنه',
+      3: 'شکم و پشت',
+      4: 'حجم‌دهی: حرکت‌های فشاری',
+      5: 'حجم‌دهی: حرکت‌های کششی',
+      6: 'تمام بدن',
     };
 
     [0, 1, 2, 3, 4, 5, 6].forEach((wd) => {
@@ -50,7 +51,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
       } else {
         map[weekday] = {
           weekday,
-          name: defaultLabels[weekday] || `${WEEKDAY_NAMES[weekday]} Workout`,
+          name: defaultLabels[weekday] || `تمرین ${WEEKDAY_NAMES[weekday]}`,
           exercises: [],
         };
       }
@@ -59,7 +60,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
   });
 
   const [activeTabWeekday, setActiveTabWeekday] = useState<Weekday>(
-    selectedWeekdays[0] ?? 1
+    selectedWeekdays[0] ?? 6
   );
 
   const [modalTargetWeekday, setModalTargetWeekday] = useState<Weekday | null>(null);
@@ -76,7 +77,9 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
         setActiveTabWeekday(next[0]);
       }
     } else {
-      const next = [...selectedWeekdays, weekday].sort((a, b) => a - b);
+      const next = [...selectedWeekdays, weekday].sort(
+        (a, b) => WEEK_ORDER.indexOf(a as never) - WEEK_ORDER.indexOf(b as never),
+      );
       setSelectedWeekdays(next);
       setActiveTabWeekday(weekday);
     }
@@ -169,16 +172,16 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
             type="button"
             onClick={onCancel}
             className="p-2 rounded-xl btn-secondary-token"
-            aria-label="Back to routines"
+            aria-label="بازگشت به برنامه‌ها"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowRight className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-token-primary tracking-tight font-serif-editorial">
-              {initialRoutine ? 'Edit Routine' : 'Create New Routine'}
+            <h1 className="text-xl sm:text-2xl font-extrabold text-token-primary font-serif-editorial">
+              {initialRoutine ? 'ویرایش برنامه' : 'ساخت برنامهٔ جدید'}
             </h1>
             <p className="text-xs text-token-muted mt-0.5">
-              Set weekly frequency, schedule weekdays, and customize daily exercise targets.
+              تعداد روزهای هفته، روزهای تمرین و حرکت‌های هر روز را تنظیم کنید.
             </p>
           </div>
         </div>
@@ -187,14 +190,14 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Step 1: Routine Name & Frequency Setup */}
         <div className="card-token p-5 sm:p-6 space-y-5">
-          <h2 className="text-base font-bold text-token-primary tracking-tight">
-            1. Schedule Configuration
+          <h2 className="text-base font-bold text-token-primary ">
+            {fa(1)}. زمان‌بندی برنامه
           </h2>
 
           {/* Routine Name */}
           <div className="space-y-1.5">
             <label htmlFor="routine-name" className="text-xs font-semibold text-token-secondary">
-              Routine Name
+              نام برنامه
             </label>
             <input
               id="routine-name"
@@ -206,7 +209,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                 setName(e.target.value);
                 if (!nameTouched) setNameTouched(true);
               }}
-              placeholder="e.g., Push / Pull / Legs Hypertrophy, 4-Day Strength"
+              placeholder="مثلاً: پوش / پول / لگ، قدرتی ۴ روزه"
               className={`w-full px-4 py-2.5 input-token rounded-xl text-sm ${
                 nameTouched && !hasValidName ? 'border-[#ffb4ab] text-[#ffb4ab] bg-[#ffb4ab]/10' : ''
               }`}
@@ -214,7 +217,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
             {nameTouched && !hasValidName && (
               <p className="text-xs text-[#ffb4ab] flex items-center gap-1 mt-1 font-medium">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                <span>Routine title must contain at least 2 characters.</span>
+                <span>عنوان برنامه باید حداقل ۲ حرف باشه.</span>
               </p>
             )}
           </div>
@@ -224,10 +227,10 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-token-secondary">
-                  (a) Days Per Week
+                  تعداد روز در هفته
                 </label>
                 <span className="text-xs font-mono font-bold text-accent-brand">
-                  {daysPerWeek} days
+                  {faNumber(daysPerWeek)} روز
                 </span>
               </div>
               <div className="flex items-center gap-1.5 bg-surface-secondary p-1.5 border border-token rounded-2xl">
@@ -242,7 +245,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                         : 'text-token-secondary hover:text-token-primary hover:bg-surface-tertiary'
                     }`}
                   >
-                    {num}
+                    {faNumber(num)}
                   </button>
                 ))}
               </div>
@@ -252,19 +255,19 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-token-secondary">
-                  (b) Which Weekdays
+                  کدام روزها
                 </label>
                 <span
                   className={`text-xs font-mono font-medium ${
                     isValidDaysCount ? 'text-[#9dd3a4]' : 'text-[#d9c3a5]'
                   }`}
                 >
-                  {selectedWeekdays.length} of {daysPerWeek} selected
+                  {faNumber(selectedWeekdays.length)} از {faNumber(daysPerWeek)} روز انتخاب شده
                 </span>
               </div>
 
               <div className="grid grid-cols-7 gap-1 bg-surface-secondary p-1.5 border border-token rounded-2xl">
-                {[0, 1, 2, 3, 4, 5, 6].map((wd) => {
+                {WEEK_ORDER.map((wd) => {
                   const weekday = wd as Weekday;
                   const isSelected = selectedWeekdays.includes(weekday);
 
@@ -272,8 +275,11 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                     <button
                       key={weekday}
                       type="button"
+                      aria-pressed={isSelected}
+                      aria-label={WEEKDAY_NAMES[weekday]}
+                      title={WEEKDAY_NAMES[weekday]}
                       onClick={() => toggleWeekday(weekday)}
-                      className={`py-2 text-[11px] font-bold rounded-xl transition-all ${
+                      className={`py-2 text-xs font-bold rounded-xl transition-all ${
                         isSelected
                           ? 'btn-primary-token shadow-sm'
                           : 'text-token-secondary hover:text-token-primary hover:bg-surface-tertiary'
@@ -292,8 +298,8 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
             <div className="flex items-center gap-2 p-3 rounded-xl bg-accent-subtle border border-accent-token text-[#d9c3a5] text-xs">
               <AlertCircle className="h-4 w-4 shrink-0 text-[#d9c3a5]" />
               <span>
-                Please select exactly <strong>{daysPerWeek}</strong> weekday
-                {daysPerWeek > 1 ? 's' : ''} to match your target frequency (currently {selectedWeekdays.length} selected).
+                دقیقاً <strong>{faNumber(daysPerWeek)}</strong> روز را انتخاب کنید تا با
+                تعداد روز هدفتون یکی باشه (الان {faNumber(selectedWeekdays.length)} روز انتخاب شده).
               </span>
             </div>
           )}
@@ -304,11 +310,11 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
           <div className="card-token p-5 sm:p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-token pb-4">
               <div>
-                <h2 className="text-base font-bold text-token-primary tracking-tight">
-                  2. Per-Day Exercise Setup
+                <h2 className="text-base font-bold text-token-primary ">
+                  {fa(2)}. حرکت‌های هر روز
                 </h2>
                 <p className="text-xs text-token-muted mt-0.5">
-                  Configure exercises and target sets for each scheduled day.
+                  برای هر روز تمرین، حرکت‌ها و تعداد ست هدف را تنظیم کنید.
                 </p>
               </div>
 
@@ -330,9 +336,9 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                           : 'btn-secondary-token'
                       }`}
                     >
-                      <span>{WEEKDAY_SHORT[wd]}</span>
-                      <span className={`text-[10px] font-mono px-1 rounded ${isActive ? 'bg-[#0e1511]/25 text-[#0e1511]' : 'bg-surface-tertiary text-token-secondary'}`}>
-                        {exCount}
+                      <span>{WEEKDAY_NAMES[wd]}</span>
+                      <span className={`text-xs font-mono px-1 rounded ${isActive ? 'bg-[#0e1511]/25 text-[#0e1511]' : 'bg-surface-tertiary text-token-secondary'}`}>
+                        {faNumber(exCount)}
                       </span>
                     </button>
                   );
@@ -347,7 +353,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1">
                     <label className="text-xs font-semibold text-token-secondary block mb-1">
-                      Workout Title for {WEEKDAY_NAMES[activeTabWeekday]}
+                      عنوان تمرین {WEEKDAY_NAMES[activeTabWeekday]}
                     </label>
                     <input
                       type="text"
@@ -366,7 +372,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                       className="w-full sm:w-auto px-4 py-2.5 text-xs btn-primary-token rounded-xl flex items-center justify-center gap-2 shadow-sm"
                     >
                       <Plus className="h-4 w-4" />
-                      <span>Add Exercise</span>
+                      <span>افزودن حرکت</span>
                     </button>
                   </div>
                 </div>
@@ -379,10 +385,10 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                         <Dumbbell className="h-5 w-5" />
                       </div>
                       <p className="text-sm font-semibold text-token-primary">
-                        No exercises assigned to {WEEKDAY_NAMES[activeTabWeekday]} yet
+                        هنوز حرکتی برای {WEEKDAY_NAMES[activeTabWeekday]} انتخاب نشده
                       </p>
                       <p className="text-xs text-token-muted">
-                        Click "Add Exercise" above to search the exercise database and configure sets.
+                        روی «افزودن حرکت» بزنید تا از فهرست حرکت‌ها انتخاب کنید و ست‌ها را تنظیم کنید.
                       </p>
                     </div>
                   ) : (
@@ -395,8 +401,8 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                           <button
                             type="button"
                             onClick={() => setPreviewExerciseId(planned.exerciseId)}
-                            className="relative h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-surface-tertiary border border-token hover:border-accent-token flex items-center justify-center transition-all cursor-pointer group text-left"
-                            title="Click to view full instructions & animated demonstration"
+                            className="relative h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-surface-tertiary border border-token hover:border-accent-token flex items-center justify-center transition-all cursor-pointer group text-start"
+                            title="راهنمای کامل و نمایش انیمیشنی حرکت را ببینید"
                           >
                             {planned.gifUrl ? (
                               <img
@@ -417,20 +423,20 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                             <button
                               type="button"
                               onClick={() => setPreviewExerciseId(planned.exerciseId)}
-                              className="text-left font-bold text-token-primary hover:text-accent-brand text-sm truncate block transition-colors cursor-pointer group"
-                              title="Click to view exercise form guide & details"
+                              className="text-start font-bold text-token-primary hover:text-accent-brand text-sm truncate block transition-colors cursor-pointer group"
+                              title="راهنمای اجرا و جزئیات حرکت را ببینید"
                             >
                               <span className="truncate">{planned.name}</span>
                             </button>
                             <div className="flex items-center gap-2 text-xs text-token-muted mt-0.5">
-                              <span>Target sets for routine</span>
+                              <span>تعداد ست هدف</span>
                               <button
                                 type="button"
                                 onClick={() => setPreviewExerciseId(planned.exerciseId)}
-                                className="text-[11px] text-accent-brand hover:underline flex items-center gap-1 font-medium"
+                                className="text-xs text-accent-brand hover:underline flex items-center gap-1 font-medium"
                               >
                                 <Info className="h-3 w-3" />
-                                <span>View Guide</span>
+                                <span>دیدن راهنما</span>
                               </button>
                             </div>
                           </div>
@@ -439,12 +445,12 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                         {/* Sets Stepper & Delete */}
                         <div className="flex items-center gap-3 shrink-0">
                           <div className="flex items-center gap-1.5 bg-surface border border-token rounded-xl p-1 shadow-sm">
-                            <span className="text-[11px] font-semibold text-token-muted px-1">
-                              SETS
+                            <span className="text-xs font-semibold text-token-muted px-1">
+                              ست
                             </span>
                             <button
                               type="button"
-                              aria-label="Decrease target sets"
+                              aria-label="کم کردن تعداد ست"
                               onClick={() =>
                                 handleUpdateTargetSets(
                                   activeTabWeekday,
@@ -457,11 +463,11 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                               <Minus className="h-3 w-3" />
                             </button>
                             <span className="w-7 text-center font-mono font-bold text-sm text-accent-brand">
-                              {planned.targetSets}
+                              {faNumber(planned.targetSets)}
                             </span>
                             <button
                               type="button"
-                              aria-label="Increase target sets"
+                              aria-label="زیاد کردن تعداد ست"
                               onClick={() =>
                                 handleUpdateTargetSets(
                                   activeTabWeekday,
@@ -478,7 +484,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRemoveExercise(activeTabWeekday, idx)}
-                            aria-label={`Remove ${planned.name}`}
+                            aria-label={`حذف ${planned.name}`}
                             className="p-2 rounded-xl text-token-muted hover:text-[#ffb4ab] hover:bg-[#ffb4ab]/10 transition-colors cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -494,21 +500,21 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
         )}
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="px-5 py-2.5 rounded-xl text-xs btn-secondary-token"
-          >
-            Cancel
-          </button>
+        <div className="flex items-center justify-start gap-3 pt-2">
           <button
             type="submit"
             disabled={!isValidDaysCount || !hasValidName}
             className="px-6 py-2.5 rounded-xl text-xs btn-primary-token flex items-center gap-2"
           >
             <Check className="h-4 w-4" />
-            <span>Save Routine</span>
+            <span>ذخیرهٔ برنامه</span>
+          </button>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="px-5 py-2.5 rounded-xl text-xs btn-secondary-token"
+          >
+            انصراف
           </button>
         </div>
       </form>
