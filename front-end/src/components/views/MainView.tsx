@@ -28,6 +28,7 @@ import {
 import { useRouter } from "next/navigation";
 import { MainViewSkeleton } from "../skeleton/PageSkeleton";
 import { ExerciseDetailModal } from "../ExerciseDetailModal";
+import HeroBanner from "../HeroBanner";
 import { prefetchExerciseDetail } from "../../lib/queryClient";
 import {
   BarsIcon,
@@ -165,6 +166,9 @@ export const MainView: React.FC<MainViewProps> = ({
           {formatDisplayDate(new Date())}
         </p>
       </header>
+
+      {/* Welcome hero: greeting, athlete artwork and pulse mark. */}
+      <HeroBanner className="mt-4" />
 
       {/* The screen's one raised surface: today's session. */}
       <section

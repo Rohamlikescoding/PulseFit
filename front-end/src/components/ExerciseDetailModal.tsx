@@ -22,11 +22,11 @@ import {
   RotateCcw,
   Sparkles,
   Target,
-  Trophy,
   Wind,
   X,
   Zap,
 } from 'lucide-react';
+import { BarsIcon, StackIcon, StatCard, TrophyIcon } from './StatCard';
 import { resolveGifUrl } from '../lib/exerciseAnimation';
 import { faNumber, weightUnitLabel } from '../lib/fa';
 import {
@@ -470,48 +470,47 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                 </div>
               )}
 
-              {/* 5. User's Personal Best & History */}
+              {/* 5. User's Personal Best & History — same stat-card language as the home page. */}
               {personalStats && personalStats.sessionsCount > 0 && (
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between border-b border-token pb-2">
-                    <span className="text-xs font-bold text-token-primary flex items-center gap-1.5">
-                      <Trophy className="h-4 w-4 text-accent-brand" />
-                      <span>رکورد شما در {exercise.name}</span>
-                    </span>
-                    <span className="text-xs font-mono text-token-muted">
+                <section aria-label="رکورد شما" className="space-y-3 pt-2">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="min-w-0 truncate text-sm font-bold text-token-primary">
+                      رکورد شما در {exercise.name}
+                    </h3>
+                    <p className="shrink-0 text-xs text-token-muted tabular-nums">
                       {faNumber(personalStats.sessionsCount)} جلسه ثبت شده
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-xs font-mono text-token-muted block">
-                        بهترین رکورد
-                      </span>
-                      <span className="text-sm font-black font-mono text-accent-brand mt-0.5 block">
-                        {faNumber(personalStats.maxWeight, { maxFraction: 1 })} {weightUnitLabel(settings.weightUnit)}
-                      </span>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-xs font-mono text-token-muted block">
-                        کل ست‌ها
-                      </span>
-                      <span className="text-sm font-black font-mono text-token-primary mt-0.5 block">
-                        {faNumber(personalStats.totalSets)}
-                      </span>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-surface-secondary border border-token">
-                      <span className="text-xs font-mono text-token-muted block">
-                        حجم کل
-                      </span>
-                      <span className="text-sm font-black font-mono text-token-primary mt-0.5 block">
-                        {faNumber(personalStats.totalVolume)} {weightUnitLabel(settings.weightUnit)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                  <dl className="grid grid-cols-2 gap-3">
+                    <StatCard
+                      className="col-span-2"
+                      title="بهترین رکورد"
+                      value={faNumber(personalStats.maxWeight, { maxFraction: 1 })}
+                      caption={weightUnitLabel(settings.weightUnit)}
+                      icon={<TrophyIcon />}
+                      tone="warning"
+                      backdrop="trophy"
+                    />
+                    <StatCard
+                      size="sm"
+                      title="کل ست‌ها"
+                      value={personalStats.totalSets}
+                      icon={<StackIcon />}
+                      tone="success"
+                      backdrop="stack"
+                    />
+                    <StatCard
+                      size="sm"
+                      title="حجم کل"
+                      value={faNumber(personalStats.totalVolume)}
+                      caption={weightUnitLabel(settings.weightUnit)}
+                      icon={<BarsIcon />}
+                      tone="success"
+                      backdrop="bars"
+                    />
+                  </dl>
+                </section>
               )}
             </>
           ) : null}
