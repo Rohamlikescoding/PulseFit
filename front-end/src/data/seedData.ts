@@ -9,113 +9,113 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export const INITIAL_ROUTINE: Routine = {
   id: 'routine-hypertrophy-split',
-  name: '4-Day Strength & Hypertrophy',
+  name: 'قدرت و حجم‌دهی، ۴ روزه',
   daysPerWeek: 4,
   createdAt: '2026-08-01T08:00:00.000Z',
   days: [
     {
-      weekday: 1, // Monday
-      name: 'Upper Body Power (Chest & Back)',
+      weekday: 6, // Saturday
+      name: 'قدرت بالاتنه (سینه و پشت)',
       exercises: [
         {
           exerciseId: 'db-bench-press',
-          name: 'Dumbbell Bench Press',
+          name: 'پرس سینه با دمبل',
           gifUrl: '/api/exercises/animation?id=db-bench-press',
           targetSets: 4,
         },
         {
           exerciseId: 'db-bent-over-row',
-          name: 'Bent-Over Dumbbell Row',
+          name: 'پارو خم با دمبل',
           gifUrl: '/api/exercises/animation?id=db-bent-over-row',
           targetSets: 4,
         },
         {
           exerciseId: 'db-overhead-press',
-          name: 'Seated Dumbbell Shoulder Press',
+          name: 'پرس سرشانه نشسته با دمبل',
           gifUrl: '/api/exercises/animation?id=db-overhead-press',
           targetSets: 3,
         },
         {
           exerciseId: 'db-bicep-curl',
-          name: 'Dumbbell Bicep Curl',
+          name: 'جلو بازو با دمبل',
           gifUrl: '/api/exercises/animation?id=db-bicep-curl',
           targetSets: 3,
         },
       ],
     },
     {
-      weekday: 2, // Tuesday
-      name: 'Lower Body & Core',
+      weekday: 1, // Monday
+      name: 'پایین‌تنه و میان‌تنه',
       exercises: [
         {
           exerciseId: 'db-goblet-squat',
-          name: 'Goblet Squat',
+          name: 'اسکوات گابلت',
           gifUrl: '/api/exercises/animation?id=db-goblet-squat',
           targetSets: 4,
         },
         {
           exerciseId: 'db-romanian-deadlift',
-          name: 'Dumbbell Romanian Deadlift',
+          name: 'ددلیفت رومانیایی با دمبل',
           gifUrl: '/api/exercises/animation?id=db-romanian-deadlift',
           targetSets: 4,
         },
         {
           exerciseId: 'db-walking-lunge',
-          name: 'Dumbbell Walking Lunge',
+          name: 'لانژ راه‌رفتنی با دمبل',
           gifUrl: '/api/exercises/animation?id=db-walking-lunge',
           targetSets: 3,
         },
         {
           exerciseId: 'db-russian-twist',
-          name: 'Weighted Russian Twist',
+          name: 'چرخش روسی با وزنه',
           gifUrl: '/api/exercises/animation?id=db-russian-twist',
           targetSets: 3,
         },
       ],
     },
     {
-      weekday: 4, // Thursday
-      name: 'Push & Shoulders Hypertrophy',
+      weekday: 3, // Wednesday
+      name: 'حجم‌دهی فشاری و شانه',
       exercises: [
         {
           exerciseId: 'db-incline-bench-press',
-          name: 'Incline Dumbbell Press',
+          name: 'پرس بالاسینه با دمبل',
           gifUrl: '/api/exercises/animation?id=db-incline-bench-press',
           targetSets: 4,
         },
         {
           exerciseId: 'db-lateral-raise',
-          name: 'Dumbbell Lateral Raise',
+          name: 'نشر جانب با دمبل',
           gifUrl: '/api/exercises/animation?id=db-lateral-raise',
           targetSets: 4,
         },
         {
           exerciseId: 'db-tricep-overhead-extension',
-          name: 'Overhead Tricep Extension',
+          name: 'پشت بازو بالای سر با دمبل',
           gifUrl: '/api/exercises/animation?id=db-overhead-press',
           targetSets: 3,
         },
       ],
     },
     {
-      weekday: 5, // Friday
-      name: 'Pull & Posterior Chain',
+      weekday: 4, // Thursday
+      name: 'حجم‌دهی کششی و زنجیرهٔ پشتی',
       exercises: [
         {
           exerciseId: 'db-single-arm-row',
-          name: 'Single-Arm Dumbbell Row',
+          name: 'پارو تک‌دست با دمبل',
           gifUrl: '/api/exercises/animation?id=db-single-arm-row',
           targetSets: 4,
         },
         {
           exerciseId: 'db-bulgarian-split-squat',
-          name: 'Bulgarian Split Squat',
+          name: 'اسکوات بلغاری',
           gifUrl: '/api/exercises/animation?id=db-goblet-squat',
           targetSets: 3,
         },
         {
           exerciseId: 'db-hammer-curl',
-          name: 'Dumbbell Hammer Curl',
+          name: 'جلو بازو چکشی با دمبل',
           gifUrl: '/api/exercises/animation?id=db-hammer-curl',
           targetSets: 3,
         },
@@ -133,7 +133,7 @@ export function generateInitialSessionLogs(): SessionLog[] {
   const baseDate = new Date(); // relative to today
   const routine = INITIAL_ROUTINE;
 
-  // Let's create logs for the past 8 weeks on scheduled days (Mon 1, Tue 2, Thu 4, Fri 5)
+  // Let's create logs for the past 8 weeks on scheduled days (Sat 6, Mon 1, Wed 3, Thu 4; Friday is the weekend)
   for (let daysAgo = 56; daysAgo >= 1; daysAgo--) {
     const d = new Date(baseDate);
     d.setDate(baseDate.getDate() - daysAgo);

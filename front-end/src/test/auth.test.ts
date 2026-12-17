@@ -24,7 +24,7 @@ describe('local session', () => {
     await authApi.signup(signup);
     const dup = await authApi.signup(signup);
     expect(dup.ok).toBe(false);
-    if (!dup.ok) expect(dup.fields?.email).toMatch(/already exists/);
+    if (!dup.ok) expect(dup.fields?.email).toMatch(/قبلاً حساب ساخته شده/);
     const bad = await authApi.signup({ ...signup, email: 'nope' });
     expect(bad.ok).toBe(false);
   });

@@ -23,14 +23,14 @@ export default function RootError({
         </div>
 
         <div className="space-y-2">
-          <span className="text-[11px] font-mono tracking-widest uppercase text-red-400 block font-semibold">
-            System Equilibrium Interrupted
+          <span className="text-xs font-mono text-red-400 block font-semibold">
+            خطای برنامه
           </span>
           <h1 className="text-2xl font-bold font-serif-editorial text-token-primary">
-            Something went wrong
+            مشکلی پیش اومد
           </h1>
           <p className="text-xs text-token-secondary leading-relaxed">
-            {error?.message || 'An unexpected runtime issue occurred. Your workout data in storage remains safe.'}
+            {error?.message || 'یک خطای غیرمنتظره رخ داد. اطلاعات تمرین شما سر جاش سالمه.'}
           </p>
         </div>
 
@@ -41,14 +41,14 @@ export default function RootError({
             className="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-primary-token text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-md"
           >
             <RotateCcw className="h-4 w-4" />
-            <span>Try Again</span>
+            <span>تلاش دوباره</span>
           </button>
           <Link
             href="/"
             className="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-secondary-token text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Home className="h-4 w-4" />
-            <span>Return to Sanctuary</span>
+            <span>بازگشت به خانه</span>
           </Link>
         </div>
       </div>

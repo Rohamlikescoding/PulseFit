@@ -16,7 +16,7 @@ export const WorkoutsSkeleton: React.FC = () => {
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading Routines & Floor - workouts and routines"
+      aria-label="در حال بارگذاری برنامه‌ها"
       className="max-w-4xl mx-auto space-y-6 pb-28"
     >
       {/* Header */}
@@ -90,7 +90,7 @@ export const WorkoutsSkeleton: React.FC = () => {
         <div className="h-4 w-40 rounded bg-surface-tertiary animate-pulse motion-reduce:animate-none" />
         <div className="card-token p-5 border-token bg-surface-secondary/50 h-28 rounded-2xl animate-pulse motion-reduce:animate-none" />
       </div>
-      <span className="sr-only">Loading workouts schedule and routines...</span>
+      <span className="sr-only">در حال بارگذاری برنامه‌های تمرین…</span>
     </div>
   );
 };

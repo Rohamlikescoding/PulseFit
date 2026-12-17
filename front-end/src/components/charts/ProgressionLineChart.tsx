@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import { CURATED_EXERCISES } from '../../data/exercisesData';
 import { formatDisplayDate } from '../../lib/schedule';
+import { faNumber, formatJalaliDate, weightUnitLabel } from '../../lib/fa';
 import { SessionLog } from '../../types/workout';
 
 interface ProgressionLineChartProps {
@@ -57,6 +58,7 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
     const points: {
       date: string;
       displayDate: string;
+      axisLabel: string;
       maxWeight: number;
       totalVolume: number;
       setsCount: number;
@@ -77,6 +79,7 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
       points.push({
         date: log.date,
         displayDate: formatDisplayDate(log.date),
+        axisLabel: formatJalaliDate(log.date, { day: true, month: 'long' }),
         maxWeight: Math.round(maxWeight * 10) / 10,
         totalVolume: Math.round(totalVolume),
         setsCount: matchEx.sets.length,
@@ -91,11 +94,11 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
       {/* Controls Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-bold text-token-primary tracking-tight">
-            Exercise Progression Over Time
+          <h3 className="text-base font-bold text-token-primary ">
+            پیشرفت هر حرکت در طول زمان
           </h3>
           <p className="text-xs text-token-muted mt-0.5">
-            Track strength load and volume increases across completed sessions
+            افزایش وزنه و حجم تمرین در جلسه‌های انجام‌شده
           </p>
         </div>
 
@@ -124,7 +127,7 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
                   : 'text-token-secondary hover:text-token-primary'
               }`}
             >
-              Max Weight
+              بیشترین وزنه
             </button>
             <button
               type="button"
@@ -135,7 +138,7 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
                   : 'text-token-secondary hover:text-token-primary'
               }`}
             >
-              Total Volume
+              حجم کل
             </button>
           </div>
         </div>
@@ -144,17 +147,17 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
       {chartData.length === 0 ? (
         <div className="text-center py-12 px-4 border border-dashed border-token rounded-2xl bg-surface-secondary/40">
           <p className="text-sm font-semibold text-token-primary">
-            No session logs found for this exercise
+            برای این حرکت هنوز چیزی ثبت نشده
           </p>
           <p className="text-xs text-token-muted mt-1">
-            Perform this exercise in a workout to begin tracking progression.
+            این حرکت را در یک تمرین انجام بدید تا روند پیشرفتش ثبت بشه.
           </p>
         </div>
       ) : (
-        <div className="h-64 sm:h-72 w-full pt-2">
+        <div dir="ltr" className="h-64 sm:h-72 w-full pt-2">
           {!mounted ? (
             <div className="h-full w-full flex items-center justify-center text-token-muted text-xs font-mono animate-pulse bg-surface-tertiary/20 rounded-xl">
-              Loading Progression Chart...
+              در حال بارگذاری نمودار…
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -164,13 +167,14 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
             >
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-chart-grid)" vertical={false} />
               <XAxis
-                dataKey="displayDate"
+                dataKey="axisLabel"
                 stroke="var(--color-chart-axis)"
                 tick={{ fill: 'var(--color-chart-axis)', fontSize: 11 }}
                 tickLine={false}
               />
               <YAxis
                 stroke="var(--color-chart-axis)"
+                tickFormatter={(v) => faNumber(Number(v))}
                 tick={{ fill: 'var(--color-chart-axis)', fontSize: 11 }}
                 tickLine={false}
               />
@@ -179,13 +183,13 @@ export const ProgressionLineChart: React.FC<ProgressionLineChartProps> = ({
                   if (active && payload && payload.length) {
                     const data = payload[0].payload;
                     return (
-                      <div className="bg-surface border border-token rounded-xl p-3 shadow-xl text-xs font-mono">
+                      <div dir="rtl" className="bg-surface border border-token rounded-xl p-3 shadow-xl text-xs font-mono">
                         <p className="font-bold text-token-primary">{data.displayDate}</p>
                         <p className="text-accent-brand mt-1">
-                          Max Weight: {data.maxWeight} {weightUnit}
+                          بیشترین وزنه: {faNumber(data.maxWeight, { maxFraction: 1 })} {weightUnitLabel(weightUnit)}
                         </p>
                         <p className="text-[#9dd3a4] mt-0.5">
-                          Total Volume: {data.totalVolume} {weightUnit} ({data.setsCount} sets)
+                          حجم کل: {faNumber(data.totalVolume)} {weightUnitLabel(weightUnit)} ({faNumber(data.setsCount)} ست)
                         </p>
                       </div>
                     );

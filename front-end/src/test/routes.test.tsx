@@ -33,10 +33,10 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('heading', { name: /Mindful Training Sanctuary/i })
+          screen.getByRole('heading', { name: /تمرین آگاهانه/ })
         ).toBeInTheDocument();
       });
-      expect(screen.getByText(/Active Routine Split/i)).toBeInTheDocument();
+      expect(screen.getByText(/برنامهٔ فعال/)).toBeInTheDocument();
     });
 
     it('renders the Workouts & Routines page on route "/workouts"', async () => {
@@ -45,10 +45,10 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('heading', { name: /Workouts & Routines/i })
+          screen.getByRole('heading', { name: /تمرین‌ها و برنامه‌ها/ })
         ).toBeInTheDocument();
       });
-      expect(screen.getByText(/Create New Routine/i)).toBeInTheDocument();
+      expect(screen.getByText(/ساخت برنامهٔ جدید/)).toBeInTheDocument();
     });
 
     it('renders the Zen Timer page on route "/timer"', async () => {
@@ -57,10 +57,10 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Interval Engine/i)
+          screen.getByText(/تایمر تناوبی/)
         ).toBeInTheDocument();
       });
-      expect(screen.getByRole('button', { name: /Start Flow/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^شروع$/ })).toBeInTheDocument();
     });
 
     it('renders the Dashboard & Analytics page on route "/dashboard"', async () => {
@@ -69,10 +69,10 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('heading', { name: /Equilibrium & Performance Analytics/i })
+          screen.getByRole('heading', { name: /آمار و پیشرفت تمرین/ })
         ).toBeInTheDocument();
       });
-      expect(screen.getByText(/52-Week Training Consistency/i)).toBeInTheDocument();
+      expect(screen.getByText(/نقشهٔ فعالیت تمرین/)).toBeInTheDocument();
     });
   });
 
@@ -82,25 +82,25 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       setMockPathname('/');
       const { rerender } = render(<Nav key="/" />);
 
-      const overviewLink = screen.getByRole('link', { name: /Overview/i });
+      const overviewLink = screen.getByRole('link', { name: /خانه/ });
       expect(overviewLink).toHaveClass('font-bold');
 
       // Click routines
       setMockPathname('/workouts');
       rerender(<Nav key="/workouts" />);
-      const routinesLink = screen.getByRole('link', { name: /^Routines$/i });
+      const routinesLink = screen.getByRole('link', { name: /^برنامه‌ها$/ });
       expect(routinesLink).toHaveClass('font-bold');
 
       // Click timer
       setMockPathname('/timer');
       rerender(<Nav key="/timer" />);
-      const timerLink = screen.getByRole('link', { name: /^Timer$/i });
+      const timerLink = screen.getByRole('link', { name: /^تایمر$/ });
       expect(timerLink).toHaveClass('font-bold');
 
       // Click dashboard
       setMockPathname('/dashboard');
       rerender(<Nav key="/dashboard" />);
-      const dashboardLink = screen.getByRole('link', { name: /^Analytics$/i });
+      const dashboardLink = screen.getByRole('link', { name: /^آمار$/ });
       expect(dashboardLink).toHaveClass('font-bold');
     });
 
@@ -108,22 +108,22 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       setMockPathname('/');
       const { rerender } = render(<FloatingBar key="/" />);
 
-      const sanctuaryTab = screen.getByRole('tab', { name: /Sanctuary/i });
+      const sanctuaryTab = screen.getByRole('tab', { name: /خانه/ });
       expect(sanctuaryTab).toHaveClass('font-bold');
 
       setMockPathname('/workouts');
       rerender(<FloatingBar key="/workouts" />);
-      const routinesTab = screen.getByRole('tab', { name: /Routines/i });
+      const routinesTab = screen.getByRole('tab', { name: /برنامه‌ها/ });
       expect(routinesTab).toHaveClass('font-bold');
 
       setMockPathname('/timer');
       rerender(<FloatingBar key="/timer" />);
-      const timerTab = screen.getByRole('tab', { name: /Timer/i });
+      const timerTab = screen.getByRole('tab', { name: /تایمر/ });
       expect(timerTab).toHaveClass('font-bold');
 
       setMockPathname('/dashboard');
       rerender(<FloatingBar key="/dashboard" />);
-      const analyticsTab = screen.getByRole('tab', { name: /Analytics/i });
+      const analyticsTab = screen.getByRole('tab', { name: /آمار/ });
       expect(analyticsTab).toHaveClass('font-bold');
     });
   });
@@ -133,10 +133,10 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
     it('shows the Not Found page for invalid paths with a link back home', () => {
       render(<NotFound />);
 
-      expect(screen.getByText(/404 · Uncharted Pathway/i)).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: /Page Not Found/i })).toBeInTheDocument();
+      expect(screen.getByText(/خطای ۴۰۴/)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /صفحه پیدا نشد/ })).toBeInTheDocument();
 
-      const homeLink = screen.getByRole('link', { name: /Return Home/i });
+      const homeLink = screen.getByRole('link', { name: /بازگشت به خانه/ });
       expect(homeLink).toBeInTheDocument();
       expect(homeLink).toHaveAttribute('href', '/');
     });
@@ -148,15 +148,15 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       const resetMock = vi.fn();
       render(<RootError error={new Error('Simulated network disruption')} reset={resetMock} />);
 
-      expect(screen.getByText(/System Equilibrium Interrupted/i)).toBeInTheDocument();
+      expect(screen.getByText(/خطای برنامه/)).toBeInTheDocument();
       expect(screen.getByText(/Simulated network disruption/i)).toBeInTheDocument();
 
-      const retryButton = screen.getByRole('button', { name: /Try Again/i });
+      const retryButton = screen.getByRole('button', { name: /تلاش دوباره/ });
       expect(retryButton).toBeInTheDocument();
       fireEvent.click(retryButton);
       expect(resetMock).toHaveBeenCalledTimes(1);
 
-      const returnLink = screen.getByRole('link', { name: /Return to Sanctuary/i });
+      const returnLink = screen.getByRole('link', { name: /بازگشت به خانه/ });
       expect(returnLink).toHaveAttribute('href', '/');
     });
 
@@ -164,8 +164,8 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       const resetMock = vi.fn();
       render(<WorkoutsError error={new Error('Failed to load routine')} reset={resetMock} />);
 
-      expect(screen.getByRole('heading', { name: /Unable to Load Routines & Floor/i })).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Try Again/i });
+      expect(screen.getByRole('heading', { name: /برنامه‌ها بارگذاری نشد/ })).toBeInTheDocument();
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       fireEvent.click(retryBtn);
       expect(resetMock).toHaveBeenCalledTimes(1);
     });
@@ -174,8 +174,8 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       const resetMock = vi.fn();
       render(<DashboardError error={new Error('Failed to load chart metrics')} reset={resetMock} />);
 
-      expect(screen.getByRole('heading', { name: /Unable to Load Analytics/i })).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Try Again/i });
+      expect(screen.getByRole('heading', { name: /آمار بارگذاری نشد/ })).toBeInTheDocument();
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       fireEvent.click(retryBtn);
       expect(resetMock).toHaveBeenCalledTimes(1);
     });
@@ -195,17 +195,17 @@ describe('PulseFit Sanctuary Next.js App Router & Component Suite', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/Exercise Details & Form Guide/i)).toBeInTheDocument();
+        expect(screen.getByText(/جزئیات و راهنمای اجرا/)).toBeInTheDocument();
       });
 
-      const gifImg = await screen.findByAltText(/Dumbbell Bench Press demonstration/i);
+      const gifImg = await screen.findByAltText(/نمایش حرکت پرس سینه با دمبل/);
       fireEvent.error(gifImg);
 
       await waitFor(() => {
-        expect(screen.getByText(/Demonstration Animation Offline/i)).toBeInTheDocument();
+        expect(screen.getByText(/انیمیشن حرکت در دسترس نیست/)).toBeInTheDocument();
       });
 
-      const reloadBtn = screen.getByRole('button', { name: /Reload GIF Animation/i });
+      const reloadBtn = screen.getByRole('button', { name: /بارگذاری دوبارهٔ انیمیشن/ });
       expect(reloadBtn).toBeInTheDocument();
       await user.click(reloadBtn);
     });

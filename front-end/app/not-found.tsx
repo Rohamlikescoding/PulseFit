@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Compass, Home, Dumbbell, Timer } from 'lucide-react';
 
 export const metadata = {
-  title: 'PulseFit Sanctuary — Page Not Found',
+  title: 'پالس‌فیت | صفحه پیدا نشد',
 };
 
 export default function NotFound() {
@@ -14,14 +14,14 @@ export default function NotFound() {
       </div>
 
       <div className="space-y-2">
-        <span className="text-[11px] font-mono tracking-widest uppercase text-token-muted block">
-          404 · Uncharted Pathway
+        <span className="text-xs font-mono text-token-muted block">
+          خطای ۴۰۴
         </span>
-        <h1 className="text-3xl font-extrabold font-serif-editorial text-token-primary tracking-tight">
-          Page Not Found
+        <h1 className="text-3xl font-extrabold font-serif-editorial text-token-primary ">
+          صفحه پیدا نشد
         </h1>
         <p className="text-xs sm:text-sm text-token-muted leading-relaxed">
-          The sanctuary path you are seeking does not exist or has been shifted. Choose a destination below to continue your training flow.
+          این صفحه وجود نداره یا جابه‌جا شده. یکی از گزینه‌های زیر را انتخاب کنید و تمرین را ادامه بدید.
         </p>
       </div>
 
@@ -31,21 +31,21 @@ export default function NotFound() {
           className="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-primary-token flex items-center justify-center gap-2 text-xs font-bold"
         >
           <Home className="w-4 h-4" />
-          <span>Return Home</span>
+          <span>بازگشت به خانه</span>
         </Link>
         <Link
           href="/workouts"
           className="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-secondary-token flex items-center justify-center gap-2 text-xs font-semibold"
         >
           <Dumbbell className="w-4 h-4 text-[#d9c3a5]" />
-          <span>Go to Routines</span>
+          <span>رفتن به برنامه‌ها</span>
         </Link>
         <Link
           href="/timer"
           className="w-full sm:w-auto px-5 py-2.5 rounded-xl btn-secondary-token flex items-center justify-center gap-2 text-xs font-semibold"
         >
           <Timer className="w-4 h-4 text-[#74a87c]" />
-          <span>Zen Timer</span>
+          <span>تایمر</span>
         </Link>
       </div>
     </div>

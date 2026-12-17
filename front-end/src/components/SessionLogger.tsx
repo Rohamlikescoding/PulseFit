@@ -7,6 +7,7 @@ import { SetGrid } from './SetGrid';
 import { AlertCircle, CheckCircle, Timer, X } from 'lucide-react';
 import { CURATED_EXERCISES } from '../data/exercisesData';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
+import { faNumber, weightUnitLabel } from '../lib/fa';
 
 interface SessionLoggerProps {
   onFinish: () => void;
@@ -63,18 +64,18 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
       <div className="card-token p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-mono font-semibold text-accent-brand uppercase tracking-wider">
-              {currentRoutine?.name || 'Workout Routine'}
+            <span className="text-xs font-mono font-semibold text-accent-brand ">
+              {currentRoutine?.name || 'برنامهٔ تمرین'}
             </span>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-token-primary tracking-tight mt-0.5 font-serif-editorial">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-token-primary mt-0.5 font-serif-editorial">
               {activeSession.dayName}
             </h1>
             <div className="flex items-center gap-2 text-xs text-token-muted mt-1">
-              <span>{activeSession.exercises.length} Exercises</span>
+              <span>{faNumber(activeSession.exercises.length)} حرکت</span>
               <span aria-hidden="true">·</span>
-              <span>{totalSetsCount} Total Sets</span>
+              <span>{faNumber(totalSetsCount)} ست در کل</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono">Weight Unit: {settings.weightUnit}</span>
+              <span className="font-mono">واحد وزن: {weightUnitLabel(settings.weightUnit)}</span>
             </div>
           </div>
 
@@ -86,14 +87,14 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
               className="px-3.5 py-2 rounded-xl text-xs btn-secondary-token flex items-center gap-2"
             >
               <Timer className="h-4 w-4 text-accent-brand" />
-              <span>Interval Timer</span>
+              <span>تایمر تناوبی</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowCancelPrompt(true)}
               className="p-2 rounded-xl text-token-muted hover:text-[#ffb4ab] hover:bg-[#ffb4ab]/10 transition-colors"
-              aria-label="Discard workout"
+              aria-label="لغو تمرین"
             >
               <X className="h-5 w-5" />
             </button>
@@ -105,7 +106,7 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
           <div className="p-4 rounded-2xl bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-token-primary flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
             <div className="flex items-center gap-2 text-xs text-token-secondary">
               <AlertCircle className="h-4 w-4 text-[#ffb4ab] shrink-0" />
-              <span>Are you sure you want to discard this in-progress workout session?</span>
+              <span>مطمئنید که می‌خواید این تمرین در حال انجام را لغو کنید؟</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
@@ -113,7 +114,7 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
                 onClick={() => setShowCancelPrompt(false)}
                 className="px-3 py-1.5 text-xs btn-secondary-token rounded-lg"
               >
-                Keep Training
+                ادامهٔ تمرین
               </button>
               <button
                 type="button"
@@ -123,7 +124,7 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
                 }}
                 className="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#93000a] text-[#ffdad6] hover:bg-[#690005] transition-colors"
               >
-                Discard
+                لغو تمرین
               </button>
             </div>
           </div>
@@ -160,10 +161,10 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
       </div>
 
       {/* Sticky Bottom Finish Workout Bar */}
-      <div className="fixed bottom-20 left-0 right-0 p-4 bg-gradient-to-t from-app via-app/95 to-transparent z-30 pointer-events-none transition-colors">
+      <div className="fixed bottom-20 start-0 end-0 p-4 bg-gradient-to-t from-app via-app/95 to-transparent z-30 pointer-events-none transition-colors">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4 pointer-events-auto">
           <div className="hidden sm:block text-xs text-token-muted font-mono">
-            {totalSetsCount} sets logged
+            {faNumber(totalSetsCount)} ست ثبت شده
           </div>
 
           <button
@@ -172,7 +173,7 @@ export const SessionLogger: React.FC<SessionLoggerProps> = ({
             className="w-full sm:w-auto px-8 py-3 rounded-2xl btn-primary-token flex items-center justify-center gap-2 shadow-xl"
           >
             <CheckCircle className="h-5 w-5" />
-            <span>Finish & Save Workout Session</span>
+            <span>پایان و ذخیرهٔ تمرین</span>
           </button>
         </div>
       </div>

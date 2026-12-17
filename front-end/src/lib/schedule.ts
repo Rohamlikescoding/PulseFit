@@ -1,16 +1,12 @@
 import { Routine, SessionLog, Weekday, WorkoutDay } from '../types/workout';
 
-export const WEEKDAY_NAMES = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-] as const;
+import { WEEKDAY_NAMES_FA, WEEKDAY_SHORT_FA, formatJalaliDate } from './fa';
 
-export const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+/** Persian weekday names. Index = JS getDay() (0 = Sunday = یکشنبه). */
+export const WEEKDAY_NAMES = WEEKDAY_NAMES_FA;
+
+/** One-letter Persian weekday labels. Index = JS getDay(). */
+export const WEEKDAY_SHORT = WEEKDAY_SHORT_FA;
 
 /**
  * Format Date to ISO string YYYY-MM-DD (local time)
@@ -23,15 +19,12 @@ export function formatDateIso(date: Date): string {
 }
 
 /**
- * Human friendly date display
+ * Human friendly Jalali date display, e.g. «شنبه ۲۲ آذر».
+ * Storage keeps ISO Gregorian dates; only the display is Jalali.
  */
 export function formatDisplayDate(dateInput: string | Date): string {
   const d = typeof dateInput === 'string' ? new Date(`${dateInput}T00:00:00`) : dateInput;
-  return d.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
+  return formatJalaliDate(d, { weekday: true, day: true, month: 'long' });
 }
 
 /**

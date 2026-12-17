@@ -15,9 +15,9 @@ export const Field: React.FC<{
     </label>
     {children}
     {error ? (
-      <p role="alert" className="text-[11px] text-[#ffb4ab]">{error}</p>
+      <p role="alert" className="text-xs text-[#ffb4ab]">{error}</p>
     ) : hint ? (
-      <p className="text-[11px] text-token-muted">{hint}</p>
+      <p className="text-xs text-token-muted">{hint}</p>
     ) : null}
   </div>
 );

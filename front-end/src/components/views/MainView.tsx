@@ -11,22 +11,31 @@ import {
 import { useWorkoutStore } from "../../store/workoutStore";
 import { TabSection } from "../../types/workout";
 import {
-  ArrowRight,
+  fa,
+  faNumber,
+  relativeDayLabel,
+  weightUnitLabel,
+} from "../../lib/fa";
+import {
+  AlertCircle,
+  ArrowLeft,
   Calendar,
   Clock,
   Dumbbell,
-  Leaf,
   Play,
   RotateCcw,
-  Sparkles,
-  Trophy,
-  AlertCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { MainViewSkeleton } from "../skeleton/PageSkeleton";
 import { ExerciseDetailModal } from "../ExerciseDetailModal";
-// import { SanctuaryGauge } from '../SanctuaryGauge';
+import HeroBanner from "../HeroBanner";
 import { prefetchExerciseDetail } from "../../lib/queryClient";
+import {
+  BarsIcon,
+  CheckCircleIcon,
+  FlameIcon,
+  StatCard,
+} from "../StatCard";
 
 interface MainViewProps {
   onNavigateTab?: (tab: TabSection) => void;
@@ -67,13 +76,6 @@ export const MainView: React.FC<MainViewProps> = ({
     activeSession,
     isHydrated,
   } = useWorkoutStore();
-
-  const isLight =
-    settings.theme === "light" ||
-    (settings.theme === "system" &&
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches);
 
   const activeRoutine = useMemo(() => {
     return (
@@ -133,290 +135,174 @@ export const MainView: React.FC<MainViewProps> = ({
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-7 pb-28">
+    <div className="mx-auto w-full max-w-3xl">
       {error && (
-        <div className="card-token p-4 sm:p-5 border border-red-500/30 bg-red-500/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-red-300">
+        <div className="mb-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-[color:var(--color-error)] bg-[color:var(--color-error-container)]/10 p-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-5 w-5 text-red-400 shrink-0" />
-            <span className="text-xs sm:text-sm font-medium">{error}</span>
+            <AlertCircle className="h-5 w-5 shrink-0 text-[color:var(--color-error)]" />
+            <span className="text-sm font-medium text-[color:var(--color-error)]">
+              {error}
+            </span>
           </div>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="px-3.5 py-1.5 rounded-xl btn-primary-token text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[color:var(--color-error)] px-3.5 text-xs font-semibold text-[color:var(--color-error)] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Retry</span>
+              <span>تلاش دوباره</span>
             </button>
           )}
         </div>
       )}
 
-      {/* Header greeting */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span
-            className={`text-[11px] font-mono tracking-widest uppercase block ${
-              isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-            }`}
-          >
-            Daily Movement Craft
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5 text-token-primary font-serif-editorial">
-            Mindful Training Sanctuary
-          </h1>
-        </div>
-        <div className="text-xs font-mono text-token-muted bg-surface-secondary/80 px-3.5 py-1.5 rounded-xl border border-token self-start sm:self-auto">
+      {/* Screen head: the day, once. */}
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 className="text-base font-semibold text-token-secondary">
+          تمرین آگاهانه
+        </h1>
+        <p className="text-sm text-token-muted tabular-nums">
           {formatDisplayDate(new Date())}
-        </div>
-      </div>
+        </p>
+      </header>
 
-      {/* Hero Mindful Streak & Overview Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {/* Mindful Streak Card */}
-        <div className="sm:col-span-2 card-token p-6 border-token flex flex-col justify-between relative overflow-hidden">
-          <div className="flex items-start justify-between gap-4 relative z-10">
-            <div>
-              <div
-                className={`flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider ${
-                  isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-                }`}
-              >
-                <Leaf className="h-4 w-4 fill-current" />
-                <span>Mindful Conditioning Streak</span>
-              </div>
-              <div className="flex items-baseline gap-3 mt-2">
-                <span className="text-5xl sm:text-6xl font-black font-mono tracking-tight text-token-primary tabular-nums">
-                  {streak}
-                </span>
-                <span
-                  className={`text-base sm:text-lg font-bold ${
-                    isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
-                  }`}
-                >
-                  {streak === 1 ? "Conscious Session" : "Consistent Sessions"}
-                </span>
-              </div>
-            </div>
+      {/* Welcome hero: greeting, athlete artwork and pulse mark. */}
+      <HeroBanner className="mt-4" />
 
-            <div
-              className={`h-14 w-14 rounded-2xl flex items-center justify-center border shadow-sm ${
-                isLight
-                  ? "bg-[#c5eabf]/40 text-[#466645] border-[#466645]/30"
-                  : "bg-[#74a87c]/15 text-[#9dd3a4] border-[#74a87c]/25"
-              }`}
-            >
-              <Trophy className="h-7 w-7" />
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-token flex items-center justify-between text-xs text-token-secondary relative z-10">
-            <span>
-              {streak > 0
-                ? `${streak} consecutive scheduled sessions sustained with mindful balance.`
-                : "Begin your conscious conditioning streak with today’s scheduled movement."}
-            </span>
-            <span
-              className={`font-mono shrink-0 font-semibold ml-2 ${
-                isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-              }`}
-            >
-              Biophilic Rhythm
-            </span>
-          </div>
-        </div>
-
-        {/* Volume & Completed Count Stat Card */}
-        <div className="card-token p-6 flex flex-col justify-between space-y-4 border-token">
-          <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-token-muted block mb-1">
-              Sanctuary Sessions
-            </span>
-            <span className="text-3xl font-black font-mono text-token-primary tabular-nums">
-              {sessionLogs.length}
-            </span>
-            <span className="text-xs text-token-muted block mt-0.5">
-              Persisted workouts
-            </span>
-          </div>
-
-          <div className="border-t border-token pt-3">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-token-muted block mb-1">
-              Cumulative Load
-            </span>
-            <span
-              className={`text-xl font-bold font-mono tabular-nums ${
-                isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
-              }`}
-            >
-              {Math.round(totalLifetimeVolume).toLocaleString()}{" "}
-              <span className="text-xs text-token-muted">
-                {settings.weightUnit}
-              </span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Sanctuary Metrics Equilibrium Gauge (Custom Component) */}
-      {/* <SanctuaryGauge /> */}
-
-      {/* TODAY'S WORKOUT OR NEXT WORKOUT (Focal Anchor) */}
-      <div className="card-token p-6 sm:p-7 space-y-5 border-token">
+      {/* The screen's one raised surface: today's session. */}
+      <section
+        aria-labelledby="today-heading"
+        className="card-token mt-4 p-5 sm:p-7"
+      >
         {todaysWorkout ? (
-          /* Today is a workout day */
-          <div className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`flex h-3 w-3 rounded-full animate-pulse ${
-                    isLight ? "bg-[#466645]" : "bg-[#74a87c]"
-                  }`}
-                />
-                <span
-                  className={`text-xs font-mono font-bold uppercase tracking-wider ${
-                    isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-                  }`}
-                >
-                  Today's Training Sanctuary
-                </span>
-              </div>
-              <div className="text-xs font-mono text-token-muted">
-                {formatDisplayDate(new Date())}
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-token-primary tracking-tight font-serif-editorial">
-                {todaysWorkout.name}
-              </h2>
-              <p className="text-xs text-token-secondary mt-1">
-                Routine:{" "}
-                <strong className="text-token-primary">
+          <div>
+            <h2
+              id="today-heading"
+              className="text-2xl font-bold text-token-primary sm:text-3xl"
+            >
+              {todaysWorkout.name}
+            </h2>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-token-secondary">
+              <span>
+                برنامه:{" "}
+                <strong className="font-semibold text-token-primary">
                   {activeRoutine?.name}
-                </strong>{" "}
-                · {todaysWorkout.exercises.length} planned movements
-              </p>
+                </strong>
+              </span>
+              <span className="tabular-nums">
+                {faNumber(todaysWorkout.exercises.length)} حرکت
+              </span>
             </div>
 
-            {/* Exercise preview chips with clean unboxed style */}
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <ul className="mt-5 border-t border-token">
               {todaysWorkout.exercises.map((ex, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setSelectedExerciseId(ex.exerciseId)}
-                  onMouseEnter={() => prefetchExerciseDetail(ex.exerciseId)}
-                  onFocus={() => prefetchExerciseDetail(ex.exerciseId)}
-                  className="px-3.5 py-2 rounded-xl bg-surface-secondary hover:bg-surface-tertiary border border-token text-xs font-medium text-token-secondary hover:text-token-primary flex items-center gap-2 transition-colors cursor-pointer group text-left min-h-[44px]"
-                  title="Click to view form guide, biomechanics & animation"
-                >
-                  <Dumbbell
-                    className={`h-3.5 w-3.5 ${
-                      isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
-                    } group-hover:scale-110 transition-transform`}
-                  />
-                  <span>{ex.name}</span>
-                  <span className="text-token-muted font-mono text-[11px]">
-                    ({ex.targetSets} sets)
-                  </span>
-                </button>
+                <li key={i} className="border-b border-token">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExerciseId(ex.exerciseId)}
+                    onMouseEnter={() => prefetchExerciseDetail(ex.exerciseId)}
+                    onFocus={() => prefetchExerciseDetail(ex.exerciseId)}
+                    title="راهنمای اجرا، عضلات درگیر و انیمیشن حرکت را ببینید"
+                    className="group flex min-h-[48px] w-full items-center justify-between gap-3 py-3 text-start text-sm text-token-secondary transition-colors hover:text-token-primary cursor-pointer"
+                  >
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <Dumbbell className="h-4 w-4 shrink-0 text-accent-bamboo" />
+                      <span className="truncate">{ex.name}</span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2 text-xs text-token-muted tabular-nums">
+                      {faNumber(ex.targetSets)} ست
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               {activeSession ? (
                 <button
                   type="button"
                   onClick={() => navigateTo("workouts")}
-                  className="min-h-[52px] px-8 rounded-2xl btn-primary-token flex items-center justify-center gap-2.5 text-sm cursor-pointer"
+                  className="btn-primary-token flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-xl px-6 text-sm cursor-pointer"
                 >
                   <Dumbbell className="h-4 w-4" />
-                  <span>Resume Workout In Session</span>
+                  <span className="whitespace-nowrap">ادامهٔ تمرین</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleStartToday}
-                  className="min-h-[52px] px-8 rounded-2xl btn-primary-token flex items-center justify-center gap-2.5 text-sm cursor-pointer"
+                  className="btn-primary-token flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-xl px-6 text-sm cursor-pointer"
                 >
                   <Play className="h-4 w-4 fill-current" />
-                  <span>Begin Today's Session</span>
+                  <span>شروع تمرین امروز</span>
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => navigateTo("timer")}
-                className="min-h-[52px] px-6 rounded-2xl btn-secondary-token text-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-secondary-token flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-sm cursor-pointer"
               >
-                <Clock
-                  className={`h-4 w-4 ${isLight ? "text-[#466645]" : "text-[#d9c3a5]"}`}
-                />
-                <span>Open Zen Flow Timer</span>
+                <Clock className="h-4 w-4" />
+                <span>باز کردن تایمر</span>
               </button>
             </div>
           </div>
         ) : (
-          /* Today is a mindful restorative rest day */
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-token-muted flex items-center gap-2">
-                <Calendar
-                  className={`h-4 w-4 ${isLight ? "text-[#466645]" : "text-[#74a87c]"}`}
-                />
-                <span>Restorative Rest Day · Upcoming Training</span>
-              </span>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="flex items-center gap-2 text-xs font-semibold text-token-muted">
+                <Calendar className="h-4 w-4 text-accent-brand" />
+                <span>امروز روز استراحت است</span>
+              </p>
               {nextWorkout && (
-                <span
-                  className={`text-xs font-mono font-bold px-2.5 py-1 rounded-lg border ${
-                    isLight
-                      ? "bg-[#c5eabf]/40 text-[#466645] border-[#466645]/30"
-                      : "bg-[#74a87c]/15 text-[#9dd3a4] border-[#74a87c]/25"
-                  }`}
-                >
-                  In {nextWorkout.daysAway} day
-                  {nextWorkout.daysAway > 1 ? "s" : ""}
+                <span className="rounded-lg border border-accent-token bg-accent-subtle px-2.5 py-1 text-xs font-semibold text-token-primary tabular-nums">
+                  {relativeDayLabel(nextWorkout.daysAway)}
                 </span>
               )}
             </div>
 
             {nextWorkout ? (
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-token-primary tracking-tight font-serif-editorial">
+              <div className="mt-4">
+                <p className="text-xs text-token-muted">تمرین بعدی</p>
+                <h2
+                  id="today-heading"
+                  className="mt-1.5 text-2xl font-bold text-token-primary sm:text-3xl"
+                >
                   {nextWorkout.day.name}
                 </h2>
-                <div className="flex items-center gap-2 text-xs text-token-secondary mt-1">
-                  <span>{formatDisplayDate(nextWorkout.date)}</span>
-                  <span aria-hidden="true">·</span>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-token-secondary">
+                  <span className="tabular-nums">
+                    {formatDisplayDate(nextWorkout.date)}
+                  </span>
                   <span>{WEEKDAY_NAMES[nextWorkout.day.weekday]}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    {nextWorkout.day.exercises.length} movements planned
+                  <span className="tabular-nums">
+                    {faNumber(nextWorkout.day.exercises.length)} حرکت
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap mt-4">
+                <ul className="mt-5 border-t border-token">
                   {nextWorkout.day.exercises.map((ex, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setSelectedExerciseId(ex.exerciseId)}
-                      className="px-3.5 py-2 rounded-xl bg-surface-secondary hover:bg-surface-tertiary border border-token text-xs font-medium text-token-secondary hover:text-token-primary flex items-center gap-2 transition-colors cursor-pointer group text-left min-h-[44px]"
-                      title="Inspect form guide & demonstration"
-                    >
-                      <Dumbbell
-                        className={`h-3.5 w-3.5 ${
-                          isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
-                        }`}
-                      />
-                      <span>{ex.name}</span>
-                    </button>
+                    <li key={i} className="border-b border-token">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExerciseId(ex.exerciseId)}
+                        title="راهنمای اجرا و نمایش حرکت را ببینید"
+                        className="group flex min-h-[48px] w-full items-center justify-between gap-3 py-3 text-start text-sm text-token-secondary transition-colors hover:text-token-primary cursor-pointer"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <Dumbbell className="h-4 w-4 shrink-0 text-accent-bamboo" />
+                          <span className="truncate">{ex.name}</span>
+                        </span>
+                        <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-token-muted" />
+                      </button>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="pt-4 flex items-center gap-3">
+                <div className="mt-5">
                   <button
                     type="button"
                     onClick={() => {
@@ -426,111 +312,142 @@ export const MainView: React.FC<MainViewProps> = ({
                       );
                       navigateTo("workouts");
                     }}
-                    className="min-h-[48px] px-6 rounded-2xl btn-secondary-token text-xs flex items-center gap-2 cursor-pointer"
+                    className="btn-secondary-token flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-sm cursor-pointer"
                   >
-                    <span>Train Early (Start Now)</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>شروع زودتر از موعد</span>
+                    <ArrowLeft className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
             ) : (
-              <div>
-                <p className="text-sm font-semibold text-token-primary">
-                  No upcoming workouts scheduled
-                </p>
-                <p className="text-xs text-token-muted mt-1">
-                  Activate or create a training routine in the Routines section
-                  to schedule training days.
+              <div className="mt-4">
+                <h2
+                  id="today-heading"
+                  className="text-xl font-bold text-token-primary"
+                >
+                  هنوز تمرینی برنامه‌ریزی نشده
+                </h2>
+                <p className="mt-2 text-sm text-token-secondary">
+                  از بخش برنامه‌ها یک برنامهٔ تمرینی بسازید یا فعال کنید تا
+                  روزهای تمرین مشخص شوند.
                 </p>
                 <button
                   type="button"
                   onClick={() => navigateTo("workouts")}
-                  className="mt-4 min-h-[48px] px-5 py-2.5 rounded-2xl btn-primary-token text-xs cursor-pointer"
+                  className="btn-primary-token mt-4 flex min-h-[48px] items-center justify-center rounded-xl px-5 text-sm cursor-pointer"
                 >
-                  Configure Routines
+                  تنظیم برنامه‌ها
                 </button>
               </div>
             )}
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Routine & Session Overview */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Active Routine Card */}
-        <div className="card-token p-5 sm:p-6 flex flex-col justify-between space-y-4 border-token">
-          <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-token-muted block mb-1">
-              Active Routine Split
-            </span>
-            <h3 className="text-xl font-bold text-token-primary tracking-tight font-serif-editorial">
-              {lastUsedRoutine?.name || "No routine active"}
+      {/* Stats: three cards from the stat-card idea — each card repeats its own icon as the faded backdrop. */}
+      <section aria-label="آمار تمرین" className="mt-8">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard
+            title="ریتم تمرین"
+            value={streak}
+            caption="جلسهٔ پیاپی"
+            icon={<FlameIcon />}
+            tone="warning"
+            backdrop="flame"
+          />
+          <StatCard
+            title="جلسه‌های ثبت‌شده"
+            value={sessionLogs.length}
+            icon={<CheckCircleIcon />}
+            tone="success"
+            backdrop="check"
+          />
+          <StatCard
+            title="مجموع حجم تمرین"
+            value={Math.round(totalLifetimeVolume)}
+            caption={weightUnitLabel(settings.weightUnit)}
+            icon={<BarsIcon />}
+            tone="success"
+            backdrop="bars"
+          />
+        </dl>
+
+        <p className="mt-4 text-center text-xs text-token-muted">
+          {streak > 0
+            ? `${fa(streak)} جلسهٔ برنامه‌ای را پشت سر هم انجام دادید.`
+            : "با تمرین امروز، رشتهٔ تمرین‌هایتان را شروع کنید."}
+        </p>
+      </section>
+
+      {/* Program and last session: two rows, not two more cards. */}
+      <section
+        aria-label="برنامه و آخرین جلسه"
+        className="mt-8 border-t border-token"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-token-muted">
+              برنامهٔ فعال
+            </p>
+            <h3 className="mt-1 truncate text-base font-semibold text-token-primary">
+              {lastUsedRoutine?.name || "برنامهٔ فعالی نیست"}
             </h3>
-            <p className="text-xs text-token-secondary mt-1">
-              {lastUsedRoutine
-                ? `${lastUsedRoutine.daysPerWeek} training days per week · ${lastUsedRoutine.days.length} workouts configured`
-                : "Configure routines in workouts tab"}
+            <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-token-secondary tabular-nums">
+              {lastUsedRoutine ? (
+                <>
+                  <span>{fa(lastUsedRoutine.daysPerWeek)} روز تمرین در هفته</span>
+                  <span>{fa(lastUsedRoutine.days.length)} جلسه تعریف شده</span>
+                </>
+              ) : (
+                <span>از بخش برنامه‌ها یک برنامه تنظیم کنید</span>
+              )}
             </p>
           </div>
-
-          <div className="flex items-center justify-between border-t border-token pt-3">
-            <button
-              type="button"
-              onClick={() => navigateTo("workouts")}
-              className={`text-xs font-semibold hover:underline flex items-center gap-1.5 transition-opacity cursor-pointer ${
-                isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-              }`}
-            >
-              <span>Manage Routines & Split</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigateTo("workouts")}
+            className="flex min-h-[40px] shrink-0 items-center gap-1.5 text-xs font-semibold text-accent-brand hover:underline cursor-pointer"
+          >
+            <span>مدیریت برنامه‌ها</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </button>
         </div>
 
-        {/* Latest Completed Session Summary */}
-        <div className="card-token p-5 sm:p-6 flex flex-col justify-between space-y-4 border-token">
-          <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-token-muted block mb-1">
-              Most Recent Completed Session
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-token py-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-token-muted">
+              آخرین جلسهٔ ثبت‌شده
+            </p>
             {lastSessionLog ? (
-              <div>
-                <h3 className="text-xl font-bold text-token-primary tracking-tight font-serif-editorial">
+              <>
+                <h3 className="mt-1 truncate text-base font-semibold text-token-primary">
                   {lastSessionLog.workoutDayName ||
                     lastSessionLog.routineName ||
-                    "Completed Workout"}
+                    "تمرین انجام‌شده"}
                 </h3>
-                <div className="flex items-center gap-2 text-xs text-token-secondary mt-1">
+                <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-token-secondary tabular-nums">
                   <span>{formatDisplayDate(lastSessionLog.date)}</span>
-                  <span aria-hidden="true">·</span>
                   <span>
-                    {lastSessionLog.exercises.length} Exercises Recorded
+                    {faNumber(lastSessionLog.exercises.length)} حرکت ثبت شده
                   </span>
-                </div>
-              </div>
+                </p>
+              </>
             ) : (
-              <p className="text-xs text-token-muted mt-2">
-                No past sessions recorded yet.
+              <p className="mt-1 text-sm text-token-muted">
+                هنوز جلسه‌ای ثبت نشده.
               </p>
             )}
           </div>
-
-          <div className="flex items-center justify-between border-t border-token pt-3">
-            <button
-              type="button"
-              onClick={() => navigateTo("dashboard")}
-              className={`text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                isLight
-                  ? "text-[#466645] hover:text-[#1c1c16]"
-                  : "text-token-secondary hover:text-[#9dd3a4]"
-              }`}
-            >
-              <span>View Sanctuary Analytics</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigateTo("dashboard")}
+            className="flex min-h-[40px] shrink-0 items-center gap-1.5 text-xs font-semibold text-token-secondary transition-colors hover:text-accent-brand cursor-pointer"
+          >
+            <span>دیدن آمار تمرین‌ها</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </button>
         </div>
-      </div>
+      </section>
 
       {/* Exercise Detail Modal */}
       {selectedExerciseId && (

@@ -274,7 +274,7 @@ export const useWorkoutStore = create<WorkoutStoreState>()(
         const newLog: SessionLog = {
           id: `session-${Date.now()}`,
           routineId: session.routineId,
-          routineName: routine?.name || 'Workout',
+          routineName: routine?.name || 'تمرین',
           workoutDayName: session.dayName,
           date: todayIso,
           completedAt: new Date().toISOString(),

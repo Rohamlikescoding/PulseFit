@@ -11,7 +11,7 @@ import { SESSION_STORAGE_KEY, SESSION_TTL_SECONDS, type Session } from './sessio
 const USERS_KEY = 'pf_users';
 const ITERATIONS = 100_000;
 
-export const COACH_DISPLAY_NAME = 'Head Coach';
+export const COACH_DISPLAY_NAME = 'مربی ارشد';
 const COACH = {
   username: process.env.NEXT_PUBLIC_COACH_USERNAME || 'admin',
   password: process.env.NEXT_PUBLIC_COACH_PASSWORD || 'admin123',

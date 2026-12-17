@@ -30,4 +30,4 @@ export function checkCoachCredentials(username: string, password: string): boole
   return userOk && passOk;
 }
 
-export const COACH_DISPLAY_NAME = 'Head Coach';
+export const COACH_DISPLAY_NAME = 'مربی ارشد';

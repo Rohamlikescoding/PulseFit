@@ -16,7 +16,7 @@ export const DashboardSkeleton: React.FC = () => {
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading Analytics & Equilibrium - performance analytics"
+      aria-label="در حال بارگذاری آمار"
       className="max-w-5xl mx-auto space-y-6 pb-28"
     >
       {/* Header */}
@@ -75,7 +75,7 @@ export const DashboardSkeleton: React.FC = () => {
           ))}
         </div>
       </div>
-      <span className="sr-only">Loading analytics dashboard data...</span>
+      <span className="sr-only">در حال بارگذاری آمار تمرین…</span>
     </div>
   );
 };

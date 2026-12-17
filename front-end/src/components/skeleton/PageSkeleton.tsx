@@ -19,7 +19,7 @@ export const DashboardViewSkeleton = DashboardSkeleton;
 
 export const ExerciseSearchSkeleton: React.FC<{ count?: number }> = ({ count = 4 }) => {
   return (
-    <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading exercises...">
+    <div className="space-y-3" role="status" aria-busy="true" aria-label="در حال بارگذاری حرکت‌ها…">
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
@@ -38,19 +38,19 @@ export const ExerciseSearchSkeleton: React.FC<{ count?: number }> = ({ count = 4
           <Skeleton height={32} width={70} className="rounded-xl shrink-0" />
         </div>
       ))}
-      <span className="sr-only">Searching exercises catalog...</span>
+      <span className="sr-only">در حال جستجوی حرکت‌ها…</span>
     </div>
   );
 };
 
 export const ExerciseDetailSkeleton: React.FC = () => {
   return (
-    <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading exercise form guide...">
+    <div className="space-y-6" role="status" aria-busy="true" aria-label="در حال بارگذاری راهنمای حرکت…">
       {/* Media placeholder with static aspect-ratio container */}
       <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-surface-tertiary/70 border border-token flex items-center justify-center animate-pulse motion-reduce:animate-none">
         <div className="flex flex-col items-center gap-2 text-token-muted">
           <Leaf className="w-8 h-8 text-[#74a87c]/40 animate-pulse motion-reduce:animate-none" />
-          <span className="text-xs font-mono">Synchronizing Demonstration...</span>
+          <span className="text-xs font-mono">در حال بارگذاری نمایش حرکت…</span>
         </div>
       </div>
 

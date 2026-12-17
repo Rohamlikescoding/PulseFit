@@ -48,10 +48,10 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Overview/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Sanctuary/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Routines/i })).toBeInTheDocument();
+      expect(screen.getByText('پالس‌فیت')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /خانه/ })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /خانه/ })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /برنامه‌ها/ })).toBeInTheDocument();
     });
 
     it('renders top Nav and floating bottom bar on Workouts & Routines page', () => {
@@ -64,9 +64,9 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /^Routines$/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Routines/i })).toBeInTheDocument();
+      expect(screen.getByText('پالس‌فیت')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^برنامه‌ها$/ })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /برنامه‌ها/ })).toBeInTheDocument();
     });
 
     it('renders top Nav and floating bottom bar on Zen Timer page', () => {
@@ -79,9 +79,9 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /^Timer$/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Timer/i })).toBeInTheDocument();
+      expect(screen.getByText('پالس‌فیت')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^تایمر$/ })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /تایمر/ })).toBeInTheDocument();
     });
 
     it('renders top Nav and floating bottom bar on Dashboard & Analytics page', () => {
@@ -94,9 +94,9 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
         </div>
       );
 
-      expect(screen.getByText('PulseFit')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /^Analytics$/i })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: /Analytics/i })).toBeInTheDocument();
+      expect(screen.getByText('پالس‌فیت')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /^آمار$/ })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /آمار/ })).toBeInTheDocument();
     });
   });
 
@@ -104,28 +104,28 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
   describe('2. Skeleton Layout Fidelity & Accessibility', () => {
     it('renders HomeSkeleton with accessible status and progress', () => {
       render(<HomeSkeleton />);
-      const skeletonRegion = screen.getByRole('status', { name: /Loading Overview/i });
+      const skeletonRegion = screen.getByRole('status', { name: /در حال بارگذاری صفحهٔ خانه/ });
       expect(skeletonRegion).toBeInTheDocument();
       expect(skeletonRegion).toHaveAttribute('aria-busy', 'true');
     });
 
     it('renders WorkoutsSkeleton with accessible status and progress', () => {
       render(<WorkoutsSkeleton />);
-      const skeletonRegion = screen.getByRole('status', { name: /Loading Routines & Floor/i });
+      const skeletonRegion = screen.getByRole('status', { name: /در حال بارگذاری برنامه‌ها/ });
       expect(skeletonRegion).toBeInTheDocument();
       expect(skeletonRegion).toHaveAttribute('aria-busy', 'true');
     });
 
     it('renders TimerSkeleton with accessible status and progress', () => {
       render(<TimerSkeleton />);
-      const skeletonRegion = screen.getByRole('status', { name: /Loading Zen Timer/i });
+      const skeletonRegion = screen.getByRole('status', { name: /در حال بارگذاری تایمر/ });
       expect(skeletonRegion).toBeInTheDocument();
       expect(skeletonRegion).toHaveAttribute('aria-busy', 'true');
     });
 
     it('renders DashboardSkeleton with accessible status and progress', () => {
       render(<DashboardSkeleton />);
-      const skeletonRegion = screen.getByRole('status', { name: /Loading Analytics & Equilibrium/i });
+      const skeletonRegion = screen.getByRole('status', { name: /در حال بارگذاری آمار/ });
       expect(skeletonRegion).toBeInTheDocument();
       expect(skeletonRegion).toHaveAttribute('aria-busy', 'true');
     });
@@ -135,22 +135,22 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
   describe('3. Adaptive PageSkeleton Routing Support', () => {
     it('renders HomeSkeleton for root path "/"', () => {
       render(<PageSkeleton forcePath="/" />);
-      expect(screen.getByRole('status', { name: /Loading Overview/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری صفحهٔ خانه/ })).toBeInTheDocument();
     });
 
     it('renders WorkoutsSkeleton for path "/workouts"', () => {
       render(<PageSkeleton forcePath="/workouts" />);
-      expect(screen.getByRole('status', { name: /Loading Routines & Floor/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری برنامه‌ها/ })).toBeInTheDocument();
     });
 
     it('renders TimerSkeleton for path "/timer"', () => {
       render(<PageSkeleton forcePath="/timer" />);
-      expect(screen.getByRole('status', { name: /Loading Zen Timer/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری تایمر/ })).toBeInTheDocument();
     });
 
     it('renders DashboardSkeleton for path "/dashboard"', () => {
       render(<PageSkeleton forcePath="/dashboard" />);
-      expect(screen.getByRole('status', { name: /Loading Analytics & Equilibrium/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری آمار/ })).toBeInTheDocument();
     });
   });
 
@@ -158,22 +158,22 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
   describe('4. In-View Skeleton Integration', () => {
     it('renders skeleton loading in MainView when isLoading is true', () => {
       render(<MainView isLoading={true} />);
-      expect(screen.getByRole('status', { name: /Loading Overview/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری صفحهٔ خانه/ })).toBeInTheDocument();
     });
 
     it('renders skeleton loading in WorkoutsView when isLoading is true', () => {
       render(<WorkoutsView isLoading={true} />);
-      expect(screen.getByRole('status', { name: /Loading Routines & Floor/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری برنامه‌ها/ })).toBeInTheDocument();
     });
 
     it('renders skeleton loading in TimerView when isLoading is true', () => {
       render(<TimerView isLoading={true} />);
-      expect(screen.getByRole('status', { name: /Loading Zen Timer/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری تایمر/ })).toBeInTheDocument();
     });
 
     it('renders skeleton loading in DashboardView when isLoading is true', () => {
       render(<DashboardView isLoading={true} />);
-      expect(screen.getByRole('status', { name: /Loading Analytics & Equilibrium/i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری آمار/ })).toBeInTheDocument();
     });
   });
 
@@ -181,12 +181,12 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
   describe('5. Modal Skeleton Integration', () => {
     it('renders ExerciseSearchSkeleton during search query processing', () => {
       render(<ExerciseSearchSkeleton count={3} />);
-      expect(screen.getByRole('status', { name: /Loading exercises\.\.\./i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری حرکت‌ها/ })).toBeInTheDocument();
     });
 
     it('renders ExerciseDetailSkeleton when loading exercise instructions', () => {
       render(<ExerciseDetailSkeleton />);
-      expect(screen.getByRole('status', { name: /Loading exercise form guide\.\.\./i })).toBeInTheDocument();
+      expect(screen.getByRole('status', { name: /در حال بارگذاری راهنمای حرکت/ })).toBeInTheDocument();
     });
   });
 
@@ -197,7 +197,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       render(<MainView error="Workout API request timed out" onRetry={retryMock} />);
 
       expect(screen.getByText('Workout API request timed out')).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Retry/i });
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       expect(retryBtn).toBeInTheDocument();
       retryBtn.click();
       expect(retryMock).toHaveBeenCalledTimes(1);
@@ -208,7 +208,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       render(<WorkoutsView error="Failed to sync routines" onRetry={retryMock} />);
 
       expect(screen.getByText('Failed to sync routines')).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Retry/i });
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       expect(retryBtn).toBeInTheDocument();
       retryBtn.click();
       expect(retryMock).toHaveBeenCalledTimes(1);
@@ -219,7 +219,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       render(<TimerView error="Audio Context buffer initialization failed" onRetry={retryMock} />);
 
       expect(screen.getByText('Audio Context buffer initialization failed')).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Retry/i });
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       expect(retryBtn).toBeInTheDocument();
       retryBtn.click();
       expect(retryMock).toHaveBeenCalledTimes(1);
@@ -230,7 +230,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       render(<DashboardView error="Analytics data corrupt" onRetry={retryMock} />);
 
       expect(screen.getByText('Analytics data corrupt')).toBeInTheDocument();
-      const retryBtn = screen.getByRole('button', { name: /Retry/i });
+      const retryBtn = screen.getByRole('button', { name: /تلاش دوباره/ });
       expect(retryBtn).toBeInTheDocument();
       retryBtn.click();
       expect(retryMock).toHaveBeenCalledTimes(1);
@@ -243,8 +243,8 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       useWorkoutStore.setState({ routines: [], activeRoutineId: null });
       render(<WorkoutsView />);
 
-      expect(screen.getByText('No Workout Routines Created')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Create Your First Routine/i })).toBeInTheDocument();
+      expect(screen.getByText('هنوز برنامه‌ای نساخته‌اید')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /ساخت اولین برنامه/ })).toBeInTheDocument();
     });
   });
 
@@ -269,7 +269,7 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
 
       const data = await queryClient.fetchQuery({
         queryKey: ['exercises', 'list', 'curl', 'all'],
-        queryFn: () => exerciseApi.fetchExercises({ q: 'curl' }),
+        queryFn: () => exerciseApi.fetchExercises({ q: 'جلو بازو' }),
         staleTime: 5 * 60 * 1000,
       });
 
@@ -332,11 +332,11 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
   // 10. Search Queries & API Fallbacks
   describe('10. Search Queries and API Fallbacks', () => {
     it('returns different results for bench query vs squat query', async () => {
-      const benchResults = await exerciseApi.fetchExercises({ q: 'bench' });
-      const squatResults = await exerciseApi.fetchExercises({ q: 'squat' });
+      const benchResults = await exerciseApi.fetchExercises({ q: 'پرس سینه' });
+      const squatResults = await exerciseApi.fetchExercises({ q: 'اسکوات' });
 
-      expect(benchResults.some((ex) => ex.name.toLowerCase().includes('bench'))).toBe(true);
-      expect(squatResults.some((ex) => ex.name.toLowerCase().includes('squat'))).toBe(true);
+      expect(benchResults.some((ex) => ex.name.toLowerCase().includes('پرس سینه'))).toBe(true);
+      expect(squatResults.some((ex) => ex.name.toLowerCase().includes('اسکوات'))).toBe(true);
       expect(benchResults).not.toEqual(squatResults);
     });
 
@@ -345,9 +345,9 @@ describe('Unified Layout & Biophilic Skeleton Loading System', () => {
       const origFetch = global.fetch;
       global.fetch = vi.fn().mockRejectedValueOnce(new Error('Network offline'));
 
-      const fallbackData = await exerciseApi.fetchExercises({ q: 'curl' });
+      const fallbackData = await exerciseApi.fetchExercises({ q: 'جلو بازو' });
       expect(fallbackData.length).toBeGreaterThan(0);
-      expect(fallbackData.some((ex) => ex.name.toLowerCase().includes('curl'))).toBe(true);
+      expect(fallbackData.some((ex) => ex.name.toLowerCase().includes('جلو بازو'))).toBe(true);
 
       global.fetch = origFetch;
     });
