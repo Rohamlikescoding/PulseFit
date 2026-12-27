@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 // Web Audio API beep synthesizer for exercise loop transitions
-function playLoopChime() {
+export function playLoopChime() {
   if (typeof window === 'undefined') return;
   try {
     const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
@@ -44,6 +44,8 @@ export interface ExerciseLap {
   timestamp: string;
 }
 
+const GOAL_KEY = 'timer-goal-ms';
+
 interface TimerStoreState {
   // Global Running State
   isRunning: boolean;
@@ -60,6 +62,11 @@ interface TimerStoreState {
 
   // Sound chime on loop
   soundEnabled: boolean;
+
+  // Deadline for the outer ring (0 = none). Survives a reset.
+  goalMs: number;
+  setGoal: (ms: number) => void;
+  loadGoal: () => void;
 
   // Actions
   startTimer: () => void;
@@ -89,6 +96,24 @@ export const useTimerStore = create<TimerStoreState>((set, get) => ({
   exerciseLaps: [],
 
   soundEnabled: true,
+
+  goalMs: 3600000,
+  setGoal: (ms) => {
+    set({ goalMs: ms });
+    try {
+      window.localStorage.setItem(GOAL_KEY, String(ms));
+    } catch {
+      // Storage can be blocked; the deadline then lasts for this visit only.
+    }
+  },
+  loadGoal: () => {
+    try {
+      const saved = window.localStorage.getItem(GOAL_KEY);
+      if (saved !== null && Number.isFinite(Number(saved))) set({ goalMs: Number(saved) });
+    } catch {
+      // Keep the default.
+    }
+  },
 
   // Start Timer: starts both Overall timer and the Exercise Loop timer simultaneously
   startTimer: () => {

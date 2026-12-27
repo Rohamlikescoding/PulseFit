@@ -92,7 +92,9 @@
     --color-focus: #d9c3a5;
     --color-focus-offset: #0e1511;
 
-    --font-sans: var(--font-vazirmatn), 'Vazir', Tahoma, 'Segoe UI', sans-serif;
+    --font-sans: 'Estedad Variable', var(--font-vazirmatn), 'Vazir', Tahoma, 'Segoe UI', sans-serif;
+    /* Monospace fonts have no good Persian glyphs; numbers line up with tabular-nums instead. */
+    --font-mono: var(--font-sans);
   }
 
   html[data-theme="light"] {
@@ -248,19 +250,36 @@
 }
 
 /* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+:root { --scroll-thumb: #74a87c; }
+html[data-theme="light"] { --scroll-thumb: #466645; }
+
+/* App: a floating pill in the ring's green */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border-strong);
+  background: color-mix(in srgb, var(--scroll-thumb) 55%, transparent);
+  background-clip: padding-box;
+  border: 3px solid transparent;
   border-radius: 9999px;
+  min-height: 48px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:active { background-color: var(--scroll-thumb); border-width: 2px; }
+
+/* Timer lap list: slimmer, on a faint track, clear of the rounded corners */
+.timer-scroll { overscroll-behavior: contain; }
+.timer-scroll::-webkit-scrollbar { width: 8px; }
+.timer-scroll::-webkit-scrollbar-track {
+  margin-block: 12px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--scroll-thumb) 12%, transparent);
+}
+.timer-scroll::-webkit-scrollbar-thumb { border-width: 1px; min-height: 28px; }
+
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 }
 
 /* Semantic Utility Classes */
