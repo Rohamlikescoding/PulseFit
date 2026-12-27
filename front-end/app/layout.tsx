@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 import { Vazirmatn } from 'next/font/google';
+import '@fontsource-variable/estedad';
 import './globals.css';
 import { Providers } from './providers';
 import { AppShell } from '../src/components/AppShell';
 import { ScrollToTop } from '../src/components/ScrollToTop';
 
-// Self-hosted at build time: no render-blocking request to fonts.googleapis.com,
-// no font swap shift. The variable feeds --font-sans in globals.css.
+// Estedad (imported above, self-hosted) is the app font. Vazirmatn stays as its
+// fallback, so it is not preloaded.
 const vazirmatn = Vazirmatn({
   subsets: ['arabic', 'latin'],
   display: 'swap',
+  preload: false,
   variable: '--font-vazirmatn',
   fallback: ['Vazir', 'Tahoma', 'Segoe UI', 'sans-serif'],
 });

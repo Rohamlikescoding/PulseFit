@@ -1,7 +1,8 @@
 "use client";
 
 import React, { memo, useEffect, useRef, useState } from "react";
-import { useTimerStore, type ExerciseLap } from "../store/timerStore";
+import { playLoopChime, useTimerStore, type ExerciseLap } from "../store/timerStore";
+import { trackArcPath, waveArcPath } from "../lib/waveRing";
 import { useWorkoutStore } from "../store/workoutStore";
 import { fa, faNumber } from "../lib/fa";
 import {
@@ -32,14 +33,39 @@ const BREATH_PHASE_FA = {
 
 const INNER_RADIUS = 88;
 const OUTER_RADIUS = 110;
-const INNER_CIRC = 2 * Math.PI * INNER_RADIUS;
 const OUTER_CIRC = 2 * Math.PI * OUTER_RADIUS;
+const WAVE_AMPLITUDE = 5;
+const WAVE_FREQUENCY = 22;
+const RELAX_MS = 600;
+
+const RING_COLORS = {
+  light: { active: "#466645", track: "#e4ded2" },
+  dark: { active: "#8fc797", track: "#2f4235" },
+};
+
+/** HH:MM:SS in Persian digits, rounded up so it reaches zero exactly at the deadline. */
+const faCountdown = (ms: number) => {
+  const t = Math.ceil(ms / 1000);
+  return fa(`${pad2(Math.floor(t / 3600))}:${pad2(Math.floor(t / 60) % 60)}:${pad2(t % 60)}`);
+};
+
+/** Accepts Persian, Arabic and Latin digits. */
+const parseDigits = (s: string) =>
+  Number(
+    s
+      .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+      .replace(/\D/g, ""),
+  );
 
 interface ClockSnapshot {
+  loopMs: number;
+  mainMs: number;
+  goalMs: number;
+  minutes: string;
   loopMain: string; // MM:SS
   loopTenth: string; // .t
   total: string; // [HH:]MM:SS.t
-  innerOffset: number;
   outerOffset: number;
 }
 
@@ -57,13 +83,17 @@ function readClock(now: number): ClockSnapshot {
   const m = Math.floor((mainMs % 3600000) / 60000);
   const sec = Math.floor((mainMs % 60000) / 1000);
   const t = Math.floor((mainMs % 1000) / 100);
+  const goalShare = s.goalMs > 0 ? Math.min(1, mainMs / s.goalMs) : 0;
 
   return {
+    loopMs,
+    mainMs,
+    goalMs: s.goalMs,
+    minutes: fa(Math.floor(loopMs / 60000)),
     loopMain: fa(`${pad2(Math.floor(loopMs / 60000))}:${pad2(Math.floor((loopMs % 60000) / 1000))}`),
     loopTenth: `٫${fa(Math.floor((loopMs % 1000) / 100))}`,
     total: faClockText(`${h > 0 ? `${pad2(h)}:` : ""}${pad2(m)}:${pad2(sec)}.${t}`),
-    innerOffset: INNER_CIRC - ((loopMs % 60000) / 60000) * INNER_CIRC,
-    outerOffset: OUTER_CIRC - ((mainMs % 60000) / 60000) * OUTER_CIRC,
+    outerOffset: OUTER_CIRC * (1 - goalShare),
   };
 }
 
@@ -79,6 +109,7 @@ const StatusLine = memo(function StatusLine({
   isLight: boolean;
 }) {
   const isRunning = useTimerStore((s) => s.isRunning);
+  const hasProgress = useTimerStore((s) => s.mainAccumulatedMs > 0);
   const [phase, setPhase] = useState<"Inhale" | "Hold" | "Exhale" | "Pause">(
     "Inhale",
   );
@@ -101,7 +132,7 @@ const StatusLine = memo(function StatusLine({
 
   return breathingMode ? (
     <div
-      className={`mt-2 flex items-center gap-1.5 text-xs font-semibold zen-breath-pulse ${
+      className={`flex items-center gap-1.5 text-xs font-semibold zen-breath-pulse ${
         isLight ? "text-[#c56d36]" : "text-[#d9c3a5]"
       }`}
     >
@@ -109,8 +140,8 @@ const StatusLine = memo(function StatusLine({
       <span>ریتم تنفس: {BREATH_PHASE_FA[phase]} ({fa(4)} ثانیه)</span>
     </div>
   ) : (
-    <span className="text-xs text-token-muted font-medium mt-1">
-      {isRunning ? "حرکت پیوسته" : "آمادهٔ شروع"}
+    <span className="text-xs text-token-muted font-medium">
+      {isRunning ? "حرکت پیوسته" : hasProgress ? "متوقف شده" : "آمادهٔ شروع"}
     </span>
   );
 });
@@ -130,42 +161,100 @@ const TimerDial = memo(function TimerDial({
   currentExerciseNumber: number;
   breathingMode: boolean;
 }) {
+  const minutesRef = useRef<HTMLSpanElement>(null);
   const loopMainRef = useRef<HTMLSpanElement>(null);
   const loopTenthRef = useRef<HTMLSpanElement>(null);
   const totalRef = useRef<HTMLSpanElement>(null);
-  const innerArcRef = useRef<SVGCircleElement>(null);
+  const remainingRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<SVGPathElement>(null);
+  const waveRef = useRef<SVGPathElement>(null);
   const outerArcRef = useRef<SVGCircleElement>(null);
-  const isRunning = useTimerStore((s) => s.isRunning);
+  const colors = isLight ? RING_COLORS.light : RING_COLORS.dark;
 
   // Snapshot used for the first paint only; later values are written via refs.
   const [initial] = useState(() => readClock(Date.now()));
 
   useEffect(() => {
     let raf = 0;
-    let last = "";
+    let previous = readClock(Date.now());
+    // After a lap or reset, the old waves relax into a smooth circle.
+    let relax: { progress: number; at: number } | null = null;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
+    const write = (el: Element | null, text: string) => {
+      if (el && el.textContent !== text) el.textContent = text;
+    };
 
     const paint = () => {
-      const c = readClock(Date.now());
-      // Cheap change detection: skip all DOM writes if nothing visible changed.
-      const key = `${c.loopMain}${c.loopTenth}|${c.total}`;
-      if (key === last) return;
-      last = key;
-      if (loopMainRef.current) loopMainRef.current.textContent = c.loopMain;
-      if (loopTenthRef.current) loopTenthRef.current.textContent = c.loopTenth;
-      if (totalRef.current) totalRef.current.textContent = c.total;
-      innerArcRef.current?.setAttribute("stroke-dashoffset", String(c.innerOffset));
+      const now = Date.now();
+      const c = readClock(now);
+
+      if (c.loopMs < previous.loopMs && !calm?.matches) {
+        relax = { progress: (previous.loopMs % 60000) / 60000, at: now };
+      }
+      // Chime once, only when the running clock itself crosses the deadline.
+      if (c.goalMs === previous.goalMs && previous.mainMs < c.goalMs && c.mainMs >= c.goalMs) {
+        if (useTimerStore.getState().soundEnabled) playLoopChime();
+      }
+
+      let progress = (c.loopMs % 60000) / 60000;
+      let depth = 1;
+      if (relax) {
+        const x = (now - relax.at) / RELAX_MS;
+        if (x < 1) {
+          progress = relax.progress;
+          depth = 1 - x * x * (3 - 2 * x);
+        } else relax = null;
+      }
+
+      waveRef.current?.setAttribute(
+        "d",
+        waveArcPath({
+          progress,
+          waveAmplitude: WAVE_AMPLITUDE * depth,
+          waveFrequency: WAVE_FREQUENCY,
+          radius: INNER_RADIUS,
+          center: 130,
+          wiggle: !calm?.matches,
+        }),
+      );
+      const track = trackRef.current;
+      if (track) {
+        track.setAttribute("d", trackArcPath(progress, INNER_RADIUS, 130));
+        // At each new minute the full ring fades from the active to the track color.
+        const fade = c.loopMs >= 60000 ? Math.max(0, 1 - progress / 0.04) : 0;
+        track.style.stroke = `color-mix(in srgb, ${colors.active} ${Math.round(fade * 100)}%, ${colors.track})`;
+      }
+
+      if (c.minutes !== minutesRef.current?.textContent && !calm?.matches) {
+        minutesRef.current?.animate?.(
+          [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+          { duration: 300, easing: "ease-out" },
+        );
+      }
+      write(minutesRef.current, c.minutes);
+      write(loopMainRef.current, c.loopMain);
+      write(loopTenthRef.current, c.loopTenth);
+      write(totalRef.current, c.total);
+      write(
+        remainingRef.current,
+        c.goalMs <= 0
+          ? "برای حلقهٔ بیرونی یک مهلت وارد کن"
+          : c.mainMs >= c.goalMs
+            ? "به مهلت رسیدی"
+            : `مانده تا مهلت: ${faCountdown(c.goalMs - c.mainMs)}`,
+      );
       outerArcRef.current?.setAttribute("stroke-dashoffset", String(c.outerOffset));
+      previous = c;
     };
 
     const loop = () => {
       paint();
-      if (useTimerStore.getState().isRunning) raf = requestAnimationFrame(loop);
+      if (useTimerStore.getState().isRunning || relax) raf = requestAnimationFrame(loop);
     };
-    // Re-sync whenever the store changes (start/pause/lap/reset); the frame
-    // loop only runs while the timer is actually running.
+    // Re-sync whenever the store changes (start/pause/lap/reset/deadline).
     const sync = () => {
       cancelAnimationFrame(raf);
-      last = "";
       loop();
     };
 
@@ -175,36 +264,15 @@ const TimerDial = memo(function TimerDial({
       unsubscribe();
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [colors]);
 
   return (
+    <div className="w-full flex flex-col items-center gap-2">
     <div className="relative flex items-center justify-center py-4 select-none">
       <svg
-        className="w-72 h-72 sm:w-80 sm:h-80 -rotate-90 transform"
+        className="w-72 h-72 sm:w-80 sm:h-80 -rotate-90"
         viewBox="0 0 260 260"
       >
-        <defs>
-          <linearGradient id="innerLoopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            {isLight ? (
-              <>
-                <stop offset="0%" stopColor="#c56d36" />
-                <stop offset="60%" stopColor="#466645" />
-                <stop offset="100%" stopColor="#2d4c2d" />
-              </>
-            ) : (
-              <>
-                <stop offset="0%" stopColor="#d9c3a5" />
-                <stop offset="60%" stopColor="#74a87c" />
-                <stop offset="100%" stopColor="#9dd3a4" />
-              </>
-            )}
-          </linearGradient>
-          <filter id="zenGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-
         {/* Outer ring background (total workout) */}
         <circle
           cx="130"
@@ -226,32 +294,33 @@ const TimerDial = memo(function TimerDial({
           strokeDashoffset={initial.outerOffset}
           strokeLinecap="round"
           fill="transparent"
-          className="transition-all duration-300"
+          className="transition-[stroke-dashoffset] duration-300"
         />
 
-        {/* Inner ring background (current exercise / set loop) */}
-        <circle
-          cx="130"
-          cy="130"
-          r={INNER_RADIUS}
-          stroke={isLight ? "#f7f3ea" : "#1a211d"}
-          strokeWidth="9"
-          fill="transparent"
-        />
-        {/* Inner ring active arc */}
-        <circle
-          ref={innerArcRef}
-          cx="130"
-          cy="130"
-          r={INNER_RADIUS}
-          stroke="url(#innerLoopGrad)"
-          strokeWidth="9"
-          strokeDasharray={INNER_CIRC}
-          strokeDashoffset={initial.innerOffset}
+        {/* Set ring: smooth track plus the wavy filled arc */}
+        <path
+          ref={trackRef}
+          d={trackArcPath((initial.loopMs % 60000) / 60000, INNER_RADIUS, 130)}
+          stroke={colors.track}
+          strokeWidth="7"
           strokeLinecap="round"
-          fill="transparent"
-          filter={isRunning && !isLight ? "url(#zenGlow)" : undefined}
-          className="transition-all duration-300"
+          fill="none"
+        />
+        <path
+          ref={waveRef}
+          d={waveArcPath({
+            progress: (initial.loopMs % 60000) / 60000,
+            waveAmplitude: WAVE_AMPLITUDE,
+            waveFrequency: WAVE_FREQUENCY,
+            radius: INNER_RADIUS,
+            center: 130,
+          })}
+          stroke={colors.active}
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          shapeRendering="geometricPrecision"
+          fill="none"
         />
       </svg>
 
@@ -270,22 +339,23 @@ const TimerDial = memo(function TimerDial({
           <span>دور {faNumber(currentExerciseNumber)}</span>
         </div>
 
-        {/* Big loop timer (MM:SS.s) */}
-        <div dir="ltr" className="flex items-baseline justify-center font-mono font-bold text-token-primary tabular-nums">
-          <span ref={loopMainRef} className="text-5xl sm:text-6xl font-black">
-            {initial.loopMain}
+        {/* Whole minutes, with the exact set time underneath */}
+        <span
+          ref={minutesRef}
+          className="text-5xl sm:text-6xl font-black font-mono leading-none text-token-primary tabular-nums"
+        >
+          {initial.minutes}
+        </span>
+        <span className={`text-xs font-bold ${isLight ? "text-[#466645]" : "text-[#9dd3a4]"}`}>
+          دقیقه
+        </span>
+        <div className="flex items-center gap-2 mt-1">
+          <span dir="ltr" className="font-mono text-xs font-bold text-token-primary tabular-nums">
+            <span ref={loopMainRef}>{initial.loopMain}</span>
+            <span ref={loopTenthRef}>{initial.loopTenth}</span>
           </span>
-          <span
-            ref={loopTenthRef}
-            className={`text-xl sm:text-2xl ms-1 font-bold ${
-              isLight ? "text-[#466645]" : "text-[#9dd3a4]"
-            }`}
-          >
-            {initial.loopTenth}
-          </span>
+          <StatusLine breathingMode={breathingMode} isLight={isLight} />
         </div>
-
-        <StatusLine breathingMode={breathingMode} isLight={isLight} />
 
         {/* Total elapsed workout footer inside the ring */}
         <div
@@ -303,6 +373,49 @@ const TimerDial = memo(function TimerDial({
           </span>
         </div>
       </div>
+    </div>
+      <div ref={remainingRef} className="text-xs font-bold text-token-muted" />
+    </div>
+  );
+});
+
+/** Hours and minutes for the outer ring's deadline. */
+const GoalInput = memo(function GoalInput() {
+  const goalMs = useTimerStore((s) => s.goalMs);
+  const setGoal = useTimerStore((s) => s.setGoal);
+  const loadGoal = useTimerStore((s) => s.loadGoal);
+
+  useEffect(() => loadGoal(), [loadGoal]);
+
+  const hours = Math.floor(goalMs / 3600000);
+  const minutes = Math.floor(goalMs / 60000) % 60;
+  const update = (h: number, m: number) => setGoal((h * 60 + m) * 60000);
+  const inputClass =
+    "w-16 text-center rounded-xl border border-token bg-surface py-2 text-sm text-token-primary";
+
+  return (
+    <div className="flex items-center justify-center gap-2 text-xs text-token-muted">
+      <span>مهلت:</span>
+      <input
+        aria-label="ساعت مهلت"
+        inputMode="numeric"
+        maxLength={2}
+        className={inputClass}
+        value={fa(hours)}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => update(parseDigits(e.target.value), minutes)}
+      />
+      <span>ساعت</span>
+      <input
+        aria-label="دقیقهٔ مهلت"
+        inputMode="numeric"
+        maxLength={2}
+        className={inputClass}
+        value={fa(minutes)}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => update(hours, parseDigits(e.target.value))}
+      />
+      <span>دقیقه</span>
     </div>
   );
 });
@@ -336,7 +449,7 @@ const LapHistory = memo(function LapHistory({
         </button>
       </div>
 
-      <div className="divide-y divide-token/40 max-h-48 overflow-y-auto rounded-2xl bg-surface-secondary/70 border border-token">
+      <div className="divide-y divide-token/40 max-h-48 overflow-y-auto timer-scroll rounded-2xl bg-surface-secondary/70 border border-token">
         {laps.map((lap) => (
           <div
             key={lap.id}
@@ -458,6 +571,8 @@ export const Timer: React.FC = () => {
               : "from-[#74a87c]/8 via-transparent to-transparent"
           }`}
         />
+
+        <GoalInput />
 
         <TimerDial
           isLight={isLight}
