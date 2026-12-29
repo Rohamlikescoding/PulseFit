@@ -31,11 +31,14 @@ const BREATH_PHASE_FA = {
   Pause: "مکث",
 } as const;
 
-const INNER_RADIUS = 88;
+// Proportions measured from the reference animation: the wave sits just inside the track.
+const INNER_RADIUS = 95;
+const WAVE_RADIUS = 90.2;
+const RING_STROKE = 9;
 const OUTER_RADIUS = 110;
 const OUTER_CIRC = 2 * Math.PI * OUTER_RADIUS;
-const WAVE_AMPLITUDE = 5;
-const WAVE_FREQUENCY = 22;
+const WAVE_AMPLITUDE = 4.6;
+const WAVE_FREQUENCY = 18;
 const RELAX_MS = 600;
 
 const RING_COLORS = {
@@ -213,7 +216,7 @@ const TimerDial = memo(function TimerDial({
           progress,
           waveAmplitude: WAVE_AMPLITUDE * depth,
           waveFrequency: WAVE_FREQUENCY,
-          radius: INNER_RADIUS,
+          radius: WAVE_RADIUS,
           center: 130,
           wiggle: !calm?.matches,
         }),
@@ -221,9 +224,6 @@ const TimerDial = memo(function TimerDial({
       const track = trackRef.current;
       if (track) {
         track.setAttribute("d", trackArcPath(progress, INNER_RADIUS, 130));
-        // At each new minute the full ring fades from the active to the track color.
-        const fade = c.loopMs >= 60000 ? Math.max(0, 1 - progress / 0.04) : 0;
-        track.style.stroke = `color-mix(in srgb, ${colors.active} ${Math.round(fade * 100)}%, ${colors.track})`;
       }
 
       if (c.minutes !== minutesRef.current?.textContent && !calm?.matches) {
@@ -302,7 +302,7 @@ const TimerDial = memo(function TimerDial({
           ref={trackRef}
           d={trackArcPath((initial.loopMs % 60000) / 60000, INNER_RADIUS, 130)}
           stroke={colors.track}
-          strokeWidth="7"
+          strokeWidth={RING_STROKE}
           strokeLinecap="round"
           fill="none"
         />
@@ -312,11 +312,11 @@ const TimerDial = memo(function TimerDial({
             progress: (initial.loopMs % 60000) / 60000,
             waveAmplitude: WAVE_AMPLITUDE,
             waveFrequency: WAVE_FREQUENCY,
-            radius: INNER_RADIUS,
+            radius: WAVE_RADIUS,
             center: 130,
           })}
           stroke={colors.active}
-          strokeWidth="7"
+          strokeWidth={RING_STROKE}
           strokeLinecap="round"
           strokeLinejoin="round"
           shapeRendering="geometricPrecision"
