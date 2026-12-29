@@ -8,6 +8,8 @@ export interface WaveRingShape {
   waveFrequency: number;
   radius: number;
   center: number;
+  /** Drives the wave flow when it differs from the sweep (the finished ring as it fades). */
+  flow?: number;
   /** Set to false to hold the waves still (reduced motion). */
   wiggle?: boolean;
 }
@@ -26,12 +28,12 @@ const point = (c: number, r: number, a: number) =>
  * The filled arc. Angle 0 is 3 o’clock; the SVG is rotated so it starts at 12 and runs clockwise.
  * The waves keep one depth from end to end and flow counter-clockwise, against the sweep.
  */
-export function waveArcPath({ progress, waveAmplitude, waveFrequency, radius, center, wiggle = true }: WaveRingShape): string {
+export function waveArcPath({ progress, waveAmplitude, waveFrequency, radius, center, wiggle = true, flow = progress }: WaveRingShape): string {
   const p = clamp(progress);
   if (p < 0.001) return "";
   const n = Math.round(waveFrequency);
   // Tied to progress (timer time), so the waves stop when the timer stops.
-  const phase = wiggle ? TAU * CYCLES_PER_MINUTE * p : 0;
+  const phase = wiggle ? TAU * CYCLES_PER_MINUTE * flow : 0;
   const steps = Math.ceil(p * 720);
   let d = "";
   for (let i = 0; i <= steps; i++) {

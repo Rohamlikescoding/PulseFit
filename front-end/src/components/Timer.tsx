@@ -40,6 +40,8 @@ const OUTER_CIRC = 2 * Math.PI * OUTER_RADIUS;
 const WAVE_AMPLITUDE = 4.6;
 const WAVE_FREQUENCY = 18;
 const RELAX_MS = 600;
+/** How long the finished ring takes to fade after each minute. */
+const LAP_FADE_MS = 1800;
 
 const RING_COLORS = {
   light: { active: "#466645", track: "#e4ded2" },
@@ -171,6 +173,7 @@ const TimerDial = memo(function TimerDial({
   const remainingRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<SVGPathElement>(null);
   const waveRef = useRef<SVGPathElement>(null);
+  const fadeRef = useRef<SVGPathElement>(null);
   const outerArcRef = useRef<SVGCircleElement>(null);
   const colors = isLight ? RING_COLORS.light : RING_COLORS.dark;
 
@@ -221,6 +224,27 @@ const TimerDial = memo(function TimerDial({
           wiggle: !calm?.matches,
         }),
       );
+      // At each new minute the full ring dissolves over the new arc instead of vanishing.
+      const into = c.loopMs % 60000;
+      const x = c.loopMs >= 60000 && !relax ? Math.min(1, into / LAP_FADE_MS) : 1;
+      const fade = fadeRef.current;
+      if (fade) {
+        fade.setAttribute(
+          "d",
+          x < 1
+            ? waveArcPath({
+                progress: 1,
+                flow: into / 60000,
+                waveAmplitude: WAVE_AMPLITUDE,
+                waveFrequency: WAVE_FREQUENCY,
+                radius: WAVE_RADIUS,
+                center: 130,
+                wiggle: !calm?.matches,
+              })
+            : "",
+        );
+        fade.style.opacity = String(1 - x * x * (3 - 2 * x));
+      }
       const track = trackRef.current;
       if (track) {
         track.setAttribute("d", trackArcPath(progress, INNER_RADIUS, 130));
@@ -228,8 +252,8 @@ const TimerDial = memo(function TimerDial({
 
       if (c.minutes !== minutesRef.current?.textContent && !calm?.matches) {
         minutesRef.current?.animate?.(
-          [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
-          { duration: 300, easing: "ease-out" },
+          [{ opacity: 0.3, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+          { duration: 500, easing: "ease-out" },
         );
       }
       write(minutesRef.current, c.minutes);
@@ -304,6 +328,14 @@ const TimerDial = memo(function TimerDial({
           stroke={colors.track}
           strokeWidth={RING_STROKE}
           strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          ref={fadeRef}
+          stroke={colors.active}
+          strokeWidth={RING_STROKE}
+          strokeLinecap="round"
+          strokeLinejoin="round"
           fill="none"
         />
         <path
